@@ -247,3 +247,14 @@ jobs:
           name: Kilogram-Windows-x64
           path: artifact\
           retention-days: 7
+
+      - name: Publish release.
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artifact/* \
+            --title "Kilogram $GITHUB_REF_NAME" \
+            --notes "Windows x64 build of Kilogram on Telegram Desktop 7.3.5." \
+          || gh release upload "$GITHUB_REF_NAME" artifact/* --clobber
