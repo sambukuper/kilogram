@@ -11,6 +11,7 @@
 #include <cmath>
 #include <cstring>
 #include <algorithm>
+#include <mutex>
 
 namespace Ayu {
 namespace {
@@ -21,7 +22,10 @@ public:
 	: _gain(std::move(gain)) {
 	}
 
+	// WHY: audio threads dereference this pointer every 10 ms, so a swap
+	// must wait out in-flight callbacks or they call a destroyed transport.
 	void setRealTransport(webrtc::AudioTransport *transport) {
+		const auto lock = std::lock_guard(_transportMutex);
 		_realTransport = transport;
 	}
 
@@ -36,6 +40,7 @@ public:
 			uint32_t currentMicLevel,
 			bool keyPressed,
 			uint32_t &newMicLevel) override {
+		const auto lock = std::lock_guard(_transportMutex);
 		if (!_realTransport) {
 			newMicLevel = currentMicLevel;
 			return 0;
@@ -62,6 +67,7 @@ public:
 			size_t &nSamplesOut,
 			int64_t *elapsed_time_ms,
 			int64_t *ntp_time_ms) override {
+		const auto lock = std::lock_guard(_transportMutex);
 		if (!_realTransport) {
 			nSamplesOut = 0;
 			return 0;
@@ -93,6 +99,7 @@ public:
 			void *audio_data,
 			int64_t *elapsed_time_ms,
 			int64_t *ntp_time_ms) override {
+		const auto lock = std::lock_guard(_transportMutex);
 		if (_realTransport) {
 			_realTransport->PullRenderData(
 				bits_per_sample,
@@ -107,6 +114,7 @@ public:
 
 private:
 	std::shared_ptr<std::atomic<float>> _gain;
+	std::mutex _transportMutex;
 	webrtc::AudioTransport *_realTransport = nullptr;
 };
 
