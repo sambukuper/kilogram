@@ -486,7 +486,7 @@ void BuildCallHotkey(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 					return;
 				}
 				FileDialog::GetOpenPath(
-					window->widget(),
+					window->widget().get(),
 					caption,
 					u"Audio files (*.mp3 *.wav *.ogg *.m4a *.flac)"_q,
 					[=](FileDialog::OpenResult &&result) {
