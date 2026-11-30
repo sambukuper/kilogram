@@ -1,13 +1,13 @@
-workflow: Linux. ref: refs/heads/dev sha: dddacfac84eb11a6dbda6ab7b319ae7fbf984a19 run: 46526791040
+workflow: Linux. ref: refs/tags/v26.12.1 sha: dddacfac84eb11a6dbda6ab7b319ae7fbf984a19 run: 46526791067
 === first errors ===
 2322:FAILED: [code=1] Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_general.cpp.o 
 2325:/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/settings/settings_general.cpp:489:55: error: could not convert ‘((Window::Controller*)window)->Window::Controller::widget()’ from ‘gsl::not_null<MainWindow*>’ to ‘QPointer<QWidget>’
 === log lines 2282-2442 ===
 [1763/2989] Automatic RCC for Resources/qrc/telegram/export.qrc
-[1764/2989] Automatic RCC for Resources/qrc/ayu/ayu.qrc
-[1765/2989] Automatic RCC for shaders/shaders.qrc
-[1766/2989] Automatic RCC for Resources/qrc/telegram/bot_webview_shell.qrc
-[1767/2989] Automatic RCC for Resources/qrc/telegram/sounds.qrc
+[1764/2989] Automatic RCC for shaders/shaders.qrc
+[1765/2989] Automatic RCC for Resources/qrc/telegram/sounds.qrc
+[1766/2989] Automatic RCC for Resources/qrc/ayu/ayu.qrc
+[1767/2989] Automatic RCC for Resources/qrc/telegram/bot_webview_shell.qrc
 [1768/2989] Automatic RCC for Resources/qrc/telegram/animations.qrc
 [1769/2989] Automatic RCC for Resources/qrc/telegram/telegram.qrc
 [1770/2989] Automatic RCC for models/models.qrc
@@ -20,8 +20,8 @@ In function ‘sqlite3Strlen30’,
 In function ‘sqlite3ColumnSetColl’:
 cc1: note: source object is likely at address zero
 [1772/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/cmake_pch.hxx.gch
-[1773/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/Telegram_autogen/mocs_compilation_Release.cpp.o
-[1774/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_url_handlers.cpp.o
+[1773/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_url_handlers.cpp.o
+[1774/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/Telegram_autogen/mocs_compilation_Release.cpp.o
 [1775/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_lang.cpp.o
 [1776/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/utils/ayu_mapper.cpp.o
 [1777/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/utils/windows_utils.cpp.o
@@ -33,13 +33,13 @@ cc1: note: source object is likely at address zero
 [1783/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/color_cut_quantizer.cpp.o
 [1784/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/color_utils.cpp.o
 [1785/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/palette.cpp.o
-[1786/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_worker.cpp.o
-[1787/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/itunes_search.cpp.o
+[1786/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/itunes_search.cpp.o
+[1787/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_worker.cpp.o
 [1788/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/ayu_userpic.cpp.o
 [1789/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp.o
 [1790/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/ayu_builder.cpp.o
-[1791/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/utils/telegram_helpers.cpp.o
-[1792/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_appearance.cpp.o
+[1791/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_appearance.cpp.o
+[1792/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/utils/telegram_helpers.cpp.o
 [1793/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_settings.cpp.o
 [1794/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_chats.cpp.o
 [1795/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_general.cpp.o
@@ -58,17 +58,17 @@ FAILED: [code=1] Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/set
 [1800/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_ayu.cpp.o
 ninja: build stopped: subcommand failed.
 === last 60 lines ===
-[1757/2989] Automatic RCC for Resources/qrc/emoji_5.qrc
+[1757/2989] Automatic RCC for Resources/qrc/emoji_preview.qrc
 [1758/2989] Automatic RCC for Resources/qrc/emoji_8.qrc
-[1759/2989] Automatic RCC for Resources/qrc/emoji_preview.qrc
+[1759/2989] Automatic RCC for Resources/qrc/emoji_7.qrc
 [1760/2989] Automatic RCC for Resources/qrc/emoji_6.qrc
 [1761/2989] Automatic RCC for Resources/qrc/telegram/export_rich.qrc
 [1762/2989] Automatic RCC for Resources/qrc/telegram/picker.qrc
 [1763/2989] Automatic RCC for Resources/qrc/telegram/export.qrc
-[1764/2989] Automatic RCC for Resources/qrc/ayu/ayu.qrc
-[1765/2989] Automatic RCC for shaders/shaders.qrc
-[1766/2989] Automatic RCC for Resources/qrc/telegram/bot_webview_shell.qrc
-[1767/2989] Automatic RCC for Resources/qrc/telegram/sounds.qrc
+[1764/2989] Automatic RCC for shaders/shaders.qrc
+[1765/2989] Automatic RCC for Resources/qrc/telegram/sounds.qrc
+[1766/2989] Automatic RCC for Resources/qrc/ayu/ayu.qrc
+[1767/2989] Automatic RCC for Resources/qrc/telegram/bot_webview_shell.qrc
 [1768/2989] Automatic RCC for Resources/qrc/telegram/animations.qrc
 [1769/2989] Automatic RCC for Resources/qrc/telegram/telegram.qrc
 [1770/2989] Automatic RCC for models/models.qrc
@@ -81,8 +81,8 @@ In function ‘sqlite3Strlen30’,
 In function ‘sqlite3ColumnSetColl’:
 cc1: note: source object is likely at address zero
 [1772/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/cmake_pch.hxx.gch
-[1773/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/Telegram_autogen/mocs_compilation_Release.cpp.o
-[1774/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_url_handlers.cpp.o
+[1773/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_url_handlers.cpp.o
+[1774/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/Telegram_autogen/mocs_compilation_Release.cpp.o
 [1775/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_lang.cpp.o
 [1776/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/utils/ayu_mapper.cpp.o
 [1777/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/utils/windows_utils.cpp.o
@@ -94,13 +94,13 @@ cc1: note: source object is likely at address zero
 [1783/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/color_cut_quantizer.cpp.o
 [1784/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/color_utils.cpp.o
 [1785/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/palette.cpp.o
-[1786/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_worker.cpp.o
-[1787/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/itunes_search.cpp.o
+[1786/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/itunes_search.cpp.o
+[1787/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_worker.cpp.o
 [1788/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/ayu_userpic.cpp.o
 [1789/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/utils/ayu_profile_values.cpp.o
 [1790/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/ayu_builder.cpp.o
-[1791/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/utils/telegram_helpers.cpp.o
-[1792/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_appearance.cpp.o
+[1791/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_appearance.cpp.o
+[1792/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/utils/telegram_helpers.cpp.o
 [1793/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_settings.cpp.o
 [1794/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_chats.cpp.o
 [1795/2989] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_general.cpp.o
