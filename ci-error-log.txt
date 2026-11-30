@@ -1,0 +1,148 @@
+workflow: Linux. ref: refs/tags/v7.3.5-kg4 sha: 78f182a5093708953478061961ab411eb6f116e8 run: 46357743315
+=== first errors ===
+2218:FAILED: [code=1] Telegram/gen/Telegram_appstream_changelog.timestamp /usr/src/tdesktop/out/Telegram/gen/Telegram_appstream_changelog.timestamp 
+2225:ImportError: /usr/lib64/python3.12/lib-dynload/pyexpat.cpython-312-x86_64-linux-gnu.so: undefined symbol: XML_SetBillionLaughsAttackProtectionMaximumAmplification
+2232:ImportError: /usr/lib64/python3.12/lib-dynload/pyexpat.cpython-312-x86_64-linux-gnu.so: undefined symbol: XML_SetBillionLaughsAttackProtectionMaximumAmplification
+2251:ImportError: No module named expat; use SimpleXMLTreeBuilder instead
+=== log lines 2178-2338 ===
+[1660/2989] QSB: fill.vert
+[1661/2989] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/window/window_slide_animation.cpp.o
+[1662/2989] QSB: incoming_shadow.frag
+[1663/2989] QSB: group_frame.frag
+[1664/2989] QSB: group_frame.vert
+[1665/2989] QSB: noise.frag
+[1666/2989] QSB: incoming_yuv420.frag
+[1667/2989] QSB: nv12_content.frag
+[1668/2989] QSB: nv12.frag
+[1669/2989] QSB: passthrough.vert
+[1670/2989] QSB: pip_argb32.frag
+[1671/2989] QSB: pip_nv12.frag
+[1672/2989] QSB: pip_yuv420.frag
+[1673/2989] QSB: pip_controls.frag
+[1674/2989] QSB: pip_controls.vert
+[1675/2989] QSB: premium_diamond.vert
+[1676/2989] QSB: premium_diamond_sparkle.vert
+[1677/2989] QSB: premium_coin.frag
+[1678/2989] QSB: premium_coin.vert
+[1679/2989] QSB: premium_diamond_sparkle.frag
+[1680/2989] QSB: premium_star.frag
+[1681/2989] QSB: premium_star.vert
+[1682/2989] QSB: premium_diamond.frag
+[1683/2989] QSB: static_content.frag
+[1684/2989] QSB: rounded_corners.frag
+[1685/2989] QSB: thanos_update.comp
+[1686/2989] QSB: thanos.vert
+[1687/2989] Baking model: premium/coin_inner.obj -> premium/coin_inner.binobj
+[1688/2989] QSB: thanos.frag
+[1689/2989] Baking model: premium/coin_logo.obj -> premium/coin_logo.binobj
+[1690/2989] QSB: thanos_init.comp
+[1691/2989] QSB: yuv420_content.frag
+[1692/2989] Baking model: premium/coin_outer.obj -> premium/coin_outer.binobj
+[1693/2989] QSB: yuv420.frag
+[1694/2989] Baking model: premium/coin_stars.obj -> premium/coin_stars.binobj
+[1695/2989] QSB: transparent_content.frag
+[1696/2989] Baking model: premium/star.obj -> premium/star.binobj
+[1697/2989] Generating C++ wrapper for /usr/src/tdesktop/out/Telegram/gen/Telegram_FlatpakPortal.gir (Telegram_FlatpakPortal)
+[1698/2989] Generating C++ wrapper for /usr/src/tdesktop/out/Telegram/gen/Telegram_Logind.gir (Telegram_Logind)
+[1699/2989] Generating AppStream changelog (Telegram)
+FAILED: [code=1] Telegram/gen/Telegram_appstream_changelog.timestamp /usr/src/tdesktop/out/Telegram/gen/Telegram_appstream_changelog.timestamp 
+cd /usr/src/tdesktop/out/Telegram && /usr/bin/python3.12 /usr/src/tdesktop/Telegram/build/changelog2appstream.py -c /usr/src/tdesktop/changelog.txt -m /usr/src/tdesktop/out/Telegram/com.kilogram.desktop.metainfo.xml -n 10 && echo 1> /usr/src/tdesktop/out/Telegram/gen/Telegram_appstream_changelog.timestamp
+Traceback (most recent call last):
+  File "/usr/lib64/python3.12/xml/etree/ElementTree.py", line 1515, in __init__
+    from xml.parsers import expat
+  File "/usr/lib64/python3.12/xml/parsers/expat.py", line 4, in <module>
+    from pyexpat import *
+ImportError: /usr/lib64/python3.12/lib-dynload/pyexpat.cpython-312-x86_64-linux-gnu.so: undefined symbol: XML_SetBillionLaughsAttackProtectionMaximumAmplification
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib64/python3.12/xml/etree/ElementTree.py", line 1518, in __init__
+    import pyexpat as expat
+ImportError: /usr/lib64/python3.12/lib-dynload/pyexpat.cpython-312-x86_64-linux-gnu.so: undefined symbol: XML_SetBillionLaughsAttackProtectionMaximumAmplification
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/tdesktop/Telegram/build/changelog2appstream.py", line 77, in <module>
+    main()
+  File "/usr/src/tdesktop/Telegram/build/changelog2appstream.py", line 72, in main
+    update_metadata(args.metadata_path,
+  File "/usr/src/tdesktop/Telegram/build/changelog2appstream.py", line 56, in update_metadata
+    metadata = ET.parse(metadata_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/xml/etree/ElementTree.py", line 1204, in parse
+    tree.parse(source, parser)
+  File "/usr/lib64/python3.12/xml/etree/ElementTree.py", line 563, in parse
+    parser = XMLParser()
+             ^^^^^^^^^^^
+  File "/usr/lib64/python3.12/xml/etree/ElementTree.py", line 1520, in __init__
+    raise ImportError(
+ImportError: No module named expat; use SimpleXMLTreeBuilder instead
+[1700/2989] Generating C++ wrapper for /usr/src/tdesktop/out/Telegram/gen/Telegram_XdgNotifications.gir (Telegram_XdgNotifications)
+[1701/2989] Generating C++ wrapper for /usr/src/tdesktop/out/Telegram/gen/Telegram_XdpBackground.gir (Telegram_XdpBackground)
+[1702/2989] Building CXX object Telegram/lib_tl/CMakeFiles/lib_tl.dir/Release/tl/tl_basic_types.cpp.o
+[1703/2989] Building CXX object Telegram/CMakeFiles/td_webauthn.dir/Release/SourceFiles/webauthn/cable_core.cpp.o
+[1704/2989] Building CXX object Telegram/CMakeFiles/td_webauthn.dir/Release/SourceFiles/webauthn/cable_scanner_linux.cpp.o
+ninja: build stopped: subcommand failed.
+=== last 60 lines ===
+[1680/2989] QSB: premium_star.frag
+[1681/2989] QSB: premium_star.vert
+[1682/2989] QSB: premium_diamond.frag
+[1683/2989] QSB: static_content.frag
+[1684/2989] QSB: rounded_corners.frag
+[1685/2989] QSB: thanos_update.comp
+[1686/2989] QSB: thanos.vert
+[1687/2989] Baking model: premium/coin_inner.obj -> premium/coin_inner.binobj
+[1688/2989] QSB: thanos.frag
+[1689/2989] Baking model: premium/coin_logo.obj -> premium/coin_logo.binobj
+[1690/2989] QSB: thanos_init.comp
+[1691/2989] QSB: yuv420_content.frag
+[1692/2989] Baking model: premium/coin_outer.obj -> premium/coin_outer.binobj
+[1693/2989] QSB: yuv420.frag
+[1694/2989] Baking model: premium/coin_stars.obj -> premium/coin_stars.binobj
+[1695/2989] QSB: transparent_content.frag
+[1696/2989] Baking model: premium/star.obj -> premium/star.binobj
+[1697/2989] Generating C++ wrapper for /usr/src/tdesktop/out/Telegram/gen/Telegram_FlatpakPortal.gir (Telegram_FlatpakPortal)
+[1698/2989] Generating C++ wrapper for /usr/src/tdesktop/out/Telegram/gen/Telegram_Logind.gir (Telegram_Logind)
+[1699/2989] Generating AppStream changelog (Telegram)
+FAILED: [code=1] Telegram/gen/Telegram_appstream_changelog.timestamp /usr/src/tdesktop/out/Telegram/gen/Telegram_appstream_changelog.timestamp 
+cd /usr/src/tdesktop/out/Telegram && /usr/bin/python3.12 /usr/src/tdesktop/Telegram/build/changelog2appstream.py -c /usr/src/tdesktop/changelog.txt -m /usr/src/tdesktop/out/Telegram/com.kilogram.desktop.metainfo.xml -n 10 && echo 1> /usr/src/tdesktop/out/Telegram/gen/Telegram_appstream_changelog.timestamp
+Traceback (most recent call last):
+  File "/usr/lib64/python3.12/xml/etree/ElementTree.py", line 1515, in __init__
+    from xml.parsers import expat
+  File "/usr/lib64/python3.12/xml/parsers/expat.py", line 4, in <module>
+    from pyexpat import *
+ImportError: /usr/lib64/python3.12/lib-dynload/pyexpat.cpython-312-x86_64-linux-gnu.so: undefined symbol: XML_SetBillionLaughsAttackProtectionMaximumAmplification
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib64/python3.12/xml/etree/ElementTree.py", line 1518, in __init__
+    import pyexpat as expat
+ImportError: /usr/lib64/python3.12/lib-dynload/pyexpat.cpython-312-x86_64-linux-gnu.so: undefined symbol: XML_SetBillionLaughsAttackProtectionMaximumAmplification
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/tdesktop/Telegram/build/changelog2appstream.py", line 77, in <module>
+    main()
+  File "/usr/src/tdesktop/Telegram/build/changelog2appstream.py", line 72, in main
+    update_metadata(args.metadata_path,
+  File "/usr/src/tdesktop/Telegram/build/changelog2appstream.py", line 56, in update_metadata
+    metadata = ET.parse(metadata_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/xml/etree/ElementTree.py", line 1204, in parse
+    tree.parse(source, parser)
+  File "/usr/lib64/python3.12/xml/etree/ElementTree.py", line 563, in parse
+    parser = XMLParser()
+             ^^^^^^^^^^^
+  File "/usr/lib64/python3.12/xml/etree/ElementTree.py", line 1520, in __init__
+    raise ImportError(
+ImportError: No module named expat; use SimpleXMLTreeBuilder instead
+[1700/2989] Generating C++ wrapper for /usr/src/tdesktop/out/Telegram/gen/Telegram_XdgNotifications.gir (Telegram_XdgNotifications)
+[1701/2989] Generating C++ wrapper for /usr/src/tdesktop/out/Telegram/gen/Telegram_XdpBackground.gir (Telegram_XdpBackground)
+[1702/2989] Building CXX object Telegram/lib_tl/CMakeFiles/lib_tl.dir/Release/tl/tl_basic_types.cpp.o
+[1703/2989] Building CXX object Telegram/CMakeFiles/td_webauthn.dir/Release/SourceFiles/webauthn/cable_core.cpp.o
+[1704/2989] Building CXX object Telegram/CMakeFiles/td_webauthn.dir/Release/SourceFiles/webauthn/cable_scanner_linux.cpp.o
+ninja: build stopped: subcommand failed.
