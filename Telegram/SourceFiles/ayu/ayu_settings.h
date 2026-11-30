@@ -387,6 +387,8 @@ public:
 	void setCallMuteSoundEnabled(bool val);
 	void setCallNoiseSuppression(bool val);
 	void setCallMuteSoundVolume(int val);
+	void setCallCustomMuteSound(const QString &val);
+	void setCallCustomDeafenSound(const QString &val);
 	void setPeerCallVolume(uint64_t peerId, int val);
 	[[nodiscard]] int peerCallVolume(uint64_t peerId) const;
 	void setSimpleQuotesAndReplies(bool val);
@@ -521,6 +523,10 @@ public:
 	[[nodiscard]] int callMuteSoundVolume() const { return _callMuteSoundVolume.current(); }
 	[[nodiscard]] rpl::producer<int> callMuteSoundVolumeValue() const { return _callMuteSoundVolume.value(); }
 	[[nodiscard]] rpl::producer<int> callMuteSoundVolumeChanges() const { return _callMuteSoundVolume.changes(); }
+	[[nodiscard]] const QString &callCustomMuteSound() const { return _callCustomMuteSound.current(); }
+	[[nodiscard]] rpl::producer<QString> callCustomMuteSoundValue() const { return _callCustomMuteSound.value(); }
+	[[nodiscard]] const QString &callCustomDeafenSound() const { return _callCustomDeafenSound.current(); }
+	[[nodiscard]] rpl::producer<QString> callCustomDeafenSoundValue() const { return _callCustomDeafenSound.value(); }
 	[[nodiscard]] rpl::producer<bool> simpleQuotesAndRepliesValue() const { return _simpleQuotesAndReplies.value(); }
 	[[nodiscard]] rpl::producer<bool> simpleQuotesAndRepliesChanges() const { return _simpleQuotesAndReplies.changes(); }
 	[[nodiscard]] rpl::producer<bool> hideFastShareValue() const { return _hideFastShare.value(); }
@@ -679,6 +685,8 @@ private:
 	rpl::variable<bool> _callMuteSoundEnabled = true;
 	rpl::variable<bool> _callNoiseSuppression = true;
 	rpl::variable<int> _callMuteSoundVolume = 100;
+	rpl::variable<QString> _callCustomMuteSound;
+	rpl::variable<QString> _callCustomDeafenSound;
 	std::map<uint64_t, int> _peerCallVolumes;
 	rpl::variable<bool> _simpleQuotesAndReplies = false;
 	rpl::variable<bool> _hideFastShare = false;

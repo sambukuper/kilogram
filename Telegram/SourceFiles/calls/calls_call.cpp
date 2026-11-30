@@ -1768,6 +1768,7 @@ void Call::setDeafened(bool deafened) {
 	} else {
 		setPlaybackVolume(_playbackVolume);
 	}
+	AyuFeatures::CallHotkey::PlayDeafenSound(deafened);
 }
 
 Call::~Call() {

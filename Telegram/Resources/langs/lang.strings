@@ -9759,3 +9759,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "ayu_CallDeafenHotkeyHint" = "While a call is active, pressing the hotkey silences incoming audio and mutes your microphone.";
 "ayu_CallMuteSoundEnabled" = "Voice cue on mute / unmute";
 "ayu_CallMuteSoundVolume" = "Voice cue volume";
+"ayu_CallCustomMuteSound" = "Custom mute sound";
+"ayu_CallCustomDeafenSound" = "Custom deafen sound";
+"ayu_CallSoundDefault" = "Default";
+"ayu_CallResetCustomSound" = "Reset to default sound";

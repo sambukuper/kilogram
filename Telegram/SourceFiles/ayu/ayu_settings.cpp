@@ -747,6 +747,18 @@ void AyuSettings::setCallMuteSoundVolume(int val) {
 	save();
 }
 
+void AyuSettings::setCallCustomMuteSound(const QString &val) {
+	if (_callCustomMuteSound.current() == val) return;
+	_callCustomMuteSound = val;
+	save();
+}
+
+void AyuSettings::setCallCustomDeafenSound(const QString &val) {
+	if (_callCustomDeafenSound.current() == val) return;
+	_callCustomDeafenSound = val;
+	save();
+}
+
 void AyuSettings::setSimpleQuotesAndReplies(bool val) {
 	if (_simpleQuotesAndReplies.current() == val) return;
 	_simpleQuotesAndReplies = val;
@@ -1154,6 +1166,8 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"callMuteSoundEnabled", s._callMuteSoundEnabled.current()},
 		{"callNoiseSuppression", s._callNoiseSuppression.current()},
 		{"callMuteSoundVolume", s._callMuteSoundVolume.current()},
+		{"callCustomMuteSound", s._callCustomMuteSound.current()},
+		{"callCustomDeafenSound", s._callCustomDeafenSound.current()},
 		{"simpleQuotesAndReplies", s._simpleQuotesAndReplies.current()},
 		{"hideFastShare", s._hideFastShare.current()},
 		{"replaceBottomInfoWithIcons", s._replaceBottomInfoWithIcons.current()},
@@ -1280,6 +1294,8 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 	s._callMuteSoundEnabled = j.value("callMuteSoundEnabled", defaults._callMuteSoundEnabled.current());
 	s._callNoiseSuppression = j.value("callNoiseSuppression", defaults._callNoiseSuppression.current());
 	s._callMuteSoundVolume = j.value("callMuteSoundVolume", defaults._callMuteSoundVolume.current());
+	s._callCustomMuteSound = j.value("callCustomMuteSound", defaults._callCustomMuteSound.current());
+	s._callCustomDeafenSound = j.value("callCustomDeafenSound", defaults._callCustomDeafenSound.current());
 	s._simpleQuotesAndReplies = j.value("simpleQuotesAndReplies", defaults._simpleQuotesAndReplies.current());
 	s._hideFastShare = j.value("hideFastShare", defaults._hideFastShare.current());
 	s._replaceBottomInfoWithIcons = j.value("replaceBottomInfoWithIcons", defaults._replaceBottomInfoWithIcons.current());

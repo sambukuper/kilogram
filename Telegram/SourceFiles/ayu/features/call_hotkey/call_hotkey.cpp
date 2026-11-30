@@ -37,6 +37,37 @@ base::GlobalShortcut &DeafenShortcutRef() {
 	return QByteArray::fromBase64(value.toUtf8());
 }
 
+struct ToggleSoundTrack {
+	std::unique_ptr<Media::Audio::Track> track;
+	QString path;
+};
+
+void PlayToggleSound(bool off, const QString &customPath) {
+	const auto &settings = AyuSettings::getInstance();
+	if (!settings.callMuteSoundEnabled()) {
+		return;
+	}
+	const auto volume = settings.callMuteSoundVolume();
+	if (volume <= 0) {
+		return;
+	}
+	static ToggleSoundTrack offTrack;
+	static ToggleSoundTrack onTrack;
+	auto &slot = off ? offTrack : onTrack;
+	const auto path = !customPath.isEmpty()
+		? customPath
+		: (off
+			? u":/sounds/mic_muted.mp3"_q
+			: u":/sounds/mic_activated.mp3"_q);
+	if (!slot.track || slot.path != path) {
+		slot.track = Media::Audio::Current().createTrack();
+		slot.track->fillFromFile(path);
+		slot.path = path;
+	}
+	const auto gain = std::clamp(float64(volume) / 100.0, 0.001, 1.0);
+	slot.track->playOnce(gain);
+}
+
 } // namespace
 
 std::shared_ptr<base::GlobalShortcutManager> Manager() {
@@ -49,25 +80,17 @@ std::shared_ptr<base::GlobalShortcutManager> Manager() {
 
 void PlayMuteSound(bool muted) {
 	crl::on_main([=] {
-		const auto &settings = AyuSettings::getInstance();
-		if (!settings.callMuteSoundEnabled()) {
-			return;
-		}
-		const auto volume = settings.callMuteSoundVolume();
-		if (volume <= 0) {
-			return;
-		}
-		static std::unique_ptr<Media::Audio::Track> activatedTrack;
-		static std::unique_ptr<Media::Audio::Track> mutedTrack;
-		auto &track = muted ? mutedTrack : activatedTrack;
-		if (!track) {
-			track = Media::Audio::Current().createTrack();
-			track->fillFromFile(muted
-				? u":/sounds/mic_muted.mp3"_q
-				: u":/sounds/mic_activated.mp3"_q);
-		}
-		const auto gain = std::clamp(float64(volume) / 100.0, 0.001, 1.0);
-		track->playOnce(gain);
+		PlayToggleSound(
+			muted,
+			AyuSettings::getInstance().callCustomMuteSound());
+	});
+}
+
+void PlayDeafenSound(bool deafened) {
+	crl::on_main([=] {
+		PlayToggleSound(
+			deafened,
+			AyuSettings::getInstance().callCustomDeafenSound());
 	});
 }
 

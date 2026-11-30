@@ -17,6 +17,7 @@
 #include "ayu/features/call_hotkey/call_hotkey.h"
 #include "base/global_shortcuts.h"
 #include "core/application.h"
+#include "core/file_utilities.h"
 #include "lang/lang_text_entity.h"
 #include "platform/platform_translate_provider.h"
 #include "settings/settings_builder.h"
@@ -462,6 +463,76 @@ void BuildCallHotkey(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 			return QString::number(val) + u"%"_q;
 		},
 	});
+
+	auto addSoundPicker = [&](
+			const QString &id,
+			rpl::producer<QString> title,
+			const QString &caption,
+			rpl::producer<QString> pathValue,
+			void (AyuSettings::*setter)(const QString &)) {
+		builder.addButton({
+			.id = id,
+			.title = std::move(title),
+			.st = &st::settingsButtonNoIcon,
+			.label = std::move(pathValue)
+				| rpl::map([](const QString &path) {
+					return path.isEmpty()
+						? tr::ayu_CallSoundDefault(tr::now)
+						: QFileInfo(path).fileName();
+				}),
+			.onClick = [=] {
+				const auto window = Core::App().activeWindow();
+				if (!window) {
+					return;
+				}
+				FileDialog::GetOpenPath(
+					window->widget(),
+					caption,
+					u"Audio files (*.mp3 *.wav *.ogg *.m4a *.flac)"_q,
+					[=](FileDialog::OpenResult &&result) {
+						if (!result.paths.isEmpty()) {
+							(AyuSettings::getInstance().*setter)(
+								result.paths.front());
+						}
+					});
+			},
+		});
+	};
+
+	addSoundPicker(
+		u"ayu/callCustomMuteSound"_q,
+		tr::ayu_CallCustomMuteSound(),
+		tr::ayu_CallCustomMuteSound(tr::now),
+		AyuSettings::getInstance().callCustomMuteSoundValue(),
+		&AyuSettings::setCallCustomMuteSound);
+	if (!AyuSettings::getInstance().callCustomMuteSound().isEmpty()) {
+		builder.addButton({
+			.id = u"ayu/callCustomMuteSoundReset"_q,
+			.title = tr::ayu_CallResetCustomSound(),
+			.st = &st::settingsButtonNoIcon,
+			.onClick = [] {
+				AyuSettings::getInstance().setCallCustomMuteSound(
+					QString());
+			},
+		});
+	}
+	addSoundPicker(
+		u"ayu/callCustomDeafenSound"_q,
+		tr::ayu_CallCustomDeafenSound(),
+		tr::ayu_CallCustomDeafenSound(tr::now),
+		AyuSettings::getInstance().callCustomDeafenSoundValue(),
+		&AyuSettings::setCallCustomDeafenSound);
+	if (!AyuSettings::getInstance().callCustomDeafenSound().isEmpty()) {
+		builder.addButton({
+			.id = u"ayu/callCustomDeafenSoundReset"_q,
+			.title = tr::ayu_CallResetCustomSound(),
+			.st = &st::settingsButtonNoIcon,
+			.onClick = [] {
+				AyuSettings::getInstance().setCallCustomDeafenSound(
+					QString());
+			},
+		});
+	}
 }
 
 const auto kMeta = BuildHelper({

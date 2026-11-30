@@ -32,4 +32,7 @@ void ToggleDeafen();
 // mute (muted = true) or unmute/activated (muted = false).
 void PlayMuteSound(bool muted);
 
+// Plays the same style of indicator for deafen on / off.
+void PlayDeafenSound(bool deafened);
+
 } // namespace AyuFeatures::CallHotkey
