@@ -139,17 +139,14 @@ void BuildLinks(SectionBuilder &builder) {
 
 	builder.addSubsectionTitle(tr::ayu_LinksHeader());
 
-	const auto controller = builder.controller();
-
 	builder.addButton({
 		.id = u"ayu/channel"_q,
 		.title = tr::ayu_LinksChannel(),
 		.icon = { &st::menuIconChannel },
 		.label = rpl::single(QString("GitHub")),
 		.onClick = [=] {
-			controller->showPeerByLink(Window::PeerByLinkInfo{
-				.usernameOrId = QString("sambukuper"),
-			});
+			QDesktopServices::openUrl(
+				QString("https://github.com/sambukuper/kilogram"));
 		},
 	});
 	builder.addButton({
@@ -158,9 +155,8 @@ void BuildLinks(SectionBuilder &builder) {
 		.icon = { &st::menuIconChats },
 		.label = rpl::single(QString("Issues")),
 		.onClick = [=] {
-			controller->showPeerByLink(Window::PeerByLinkInfo{
-				.usernameOrId = QString("sambukuper"),
-			});
+			QDesktopServices::openUrl(
+				QString("https://github.com/sambukuper/kilogram/issues"));
 		},
 	});
 	builder.addButton({

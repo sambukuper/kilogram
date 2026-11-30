@@ -119,6 +119,7 @@ QImage getImage(const QString &name) {
 
 void AddCryptoDonate(
 		const QString &name,
+		const QString &asset,
 		const QString &address,
 		not_null<Ui::VerticalLayout*> container) {
 	const auto button = AddDonate(
@@ -126,12 +127,12 @@ void AddCryptoDonate(
 			container,
 			rpl::single(name),
 			st::settingsButton),
-		name);
+		asset);
 	button->setClickedCallback([=] {
 		auto box = Box(
 			Ui::FillDonateQrBox,
 			address,
-			getAsset(name).icon);
+			getAsset(asset).icon);
 		Ui::show(std::move(box));
 	});
 }
@@ -142,27 +143,17 @@ void BuildDonations(SectionBuilder &builder) {
 			const auto container = wctx.container;
 
 			AddSubsectionTitle(container, tr::ayu_SupportHeader());
-			AddDonate(
-				AddButtonWithIcon(
-					container,
-					rpl::single(QString("Boosty")),
-					st::settingsButton),
-				"boosty"
-			)->setClickedCallback([=] {
-				QDesktopServices::openUrl(QString("https://boosty.to/alexeyzavar"));
-			});
-			AddCryptoDonate("TON", QString("UQA4i8U8vP3mYUZSV3KqDQEHPwmhninEqCkkKc7BITQ652de"), container);
-			AddCryptoDonate("Bitcoin", QString("bc1qdk6qq4mzq5yap3fpy0qau3246w3m3uwac9f0xd"), container);
-			AddCryptoDonate("Ethereum", QString("0x405589857C8DFAb45B2027c68ad1e58877FDa347"), container);
-			AddCryptoDonate("Solana", QString("8ZHQpPxpsdRjsWoBcF1dmvRM5dB6zEhJ3jMBFZjYfyHs"), container);
-			AddCryptoDonate("Tron", QString("TRpbajq38qU8joThgAfKJLyEPbNjzsdPJ1"), container);
+			AddCryptoDonate("Solana", "solana", QString("CyAcEFouumgnAqm4Z24frQVgwuRDapLK3FnMtVPRLYKN"), container);
+			AddCryptoDonate("Ethereum", "ethereum", QString("0x064532f115223298bd34551cea3b5563c101a115"), container);
+			AddCryptoDonate("Bitcoin (SegWit)", "bitcoin", QString("bc1ql8k70eavvyllcxafxq6jvsgf47zepzl7d3qegu"), container);
+			AddCryptoDonate("Bitcoin (Taproot)", "bitcoin", QString("bc1pdqzfvxfwwrsn63c96dqzcxsekmufe52hrwgskwxmm64uep7mphuqmafdel"), container);
 			AddSkip(container);
 
 			AddDividerText(container,
 				tr::ayu_SupportDescription2(
 					lt_item,
 					rpl::single(
-						Ui::Text::Link(tr::ayu_SupportDescription1(tr::now), QString("tg://support"))
+						Ui::Text::Link(tr::ayu_SupportDescription1(tr::now), QString("https://github.com/sambukuper/kilogram/issues"))
 					),
 					tr::marked));
 		}, [&](const SearchContext &sctx) {

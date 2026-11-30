@@ -9424,8 +9424,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "ayu_LinksDocumentation" = "Documentation";
 "ayu_CategoriesHeader" = "Categories";
 "ayu_SupportHeader" = "Support";
-"ayu_SupportDescription1" = "Support Development";
-"ayu_SupportDescription2" = "{item} and get an unique badge!";
+"ayu_SupportDescription1" = "GitHub Issues";
+"ayu_SupportDescription2" = "Questions, bug reports and suggestions: {item}";
 "ayu_SupportBoxHeader" = "Support Development";
 "ayu_SupportBoxInfo" = "By supporting the project, you not only contribute to its development but also get a unique badge.";
 "ayu_SupportBoxMakeDonationHeader" = "Make a Donation";
