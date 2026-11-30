@@ -1612,9 +1612,37 @@ void Panel::updateHangupGeometry() {
 	// Screencast - Camera - Cancel/Decline - Answer/Hangup/Redial - Mute.
 	const auto buttonWidth = st::callCancel.button.width;
 	const auto cancelWidth = buttonWidth * (1. - hangupProgress);
-	const auto cancelLeft = (widget()->width() - buttonWidth) / 2
+	const auto anchorLeft = (widget()->width() - buttonWidth) / 2
 		- ((isBusy || incomingWaiting) ? buttonWidth : 0)
 		+ ((isWaitingUser || _conferenceSupported) ? 0 : (buttonWidth / 2));
+	const auto cancelLeft = [&] {
+		if (hangupProgress <= 0.) {
+			return anchorLeft;
+		}
+		auto visibleCount = 1;
+		auto beforeCount = 0;
+		if (_screencast->toggled()) {
+			++visibleCount;
+			++beforeCount;
+		}
+		if (!_camera->isHidden()) {
+			++visibleCount;
+			++beforeCount;
+		}
+		if (_mute->toggled()) {
+			++visibleCount;
+		}
+		if (_deafen->toggled()) {
+			++visibleCount;
+		}
+		if (_addPeople->toggled()) {
+			++visibleCount;
+		}
+		const auto centeredLeft = (widget()->width()
+			- visibleCount * buttonWidth) / 2
+			+ beforeCount * buttonWidth;
+		return anchorLeft + int((centeredLeft - anchorLeft) * hangupProgress);
+	}();
 
 	_cancel->moveToLeft(cancelLeft, _buttonsTop);
 	_decline->moveToLeft(cancelLeft, _buttonsTop);
