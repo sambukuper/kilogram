@@ -11,6 +11,12 @@
 namespace AyuAssets {
 
 ICON(DEFAULT, "default");
+ICON(BLUE, "blue");
+ICON(BLACK, "black");
+ICON(GREEN, "green");
+ICON(PURPLE, "purple");
+ICON(INVERTED, "inverted");
+ICON(CORAL, "coral");
 ICON(ALT, "alt");
 ICON(DISCORD, "discord");
 ICON(SPOTIFY, "spotify");
