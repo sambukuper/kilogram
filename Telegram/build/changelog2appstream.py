@@ -2,8 +2,12 @@
 
 import re
 import datetime
-from xml.etree import ElementTree as ET
 import argparse
+
+try:
+    from xml.etree import ElementTree as ET
+except ImportError:
+    ET = None
 
 def parse_changelog(changelog_path):
     version_re = re.compile(r'([\d.-]+)\s+(\w+)?\s*\((\d{2}.\d{2}\.\d{2})\)')
@@ -69,9 +73,19 @@ def main():
     ap.add_argument("-m", "--metadata-path", default="lib/xdg/org.telegram.desktop.metainfo.xml")
     ap.add_argument("-n", "--num-releases", type=int, default=None)
     args = ap.parse_args()
-    update_metadata(args.metadata_path,
-                   parse_changelog(args.changelog_path),
-                   max_items=args.num_releases)
+    if ET is None:
+        print("warning: xml.etree is unavailable, "
+              "skipping AppStream changelog generation")
+        return
+    try:
+        update_metadata(args.metadata_path,
+                       parse_changelog(args.changelog_path),
+                       max_items=args.num_releases)
+    except ImportError:
+        # A broken expat (pyexpat/libexpat version mismatch) must not fail
+        # the whole build over the cosmetic metainfo changelog.
+        print("warning: expat is unavailable, "
+              "skipping AppStream changelog generation")
 
 if __name__ == "__main__":
     main()
