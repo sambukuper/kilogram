@@ -1,5 +1,9 @@
 name: Windows.
 
+# contents: write lets the failure-log step push to the ci-failure-log branch.
+permissions:
+  contents: write
+
 on:
   push:
     branches: [dev, main]
@@ -229,9 +233,52 @@ jobs:
           -D TDESKTOP_API_ID=${{ env.TDESKTOP_API_ID }} ^
           -D TDESKTOP_API_HASH=${{ env.TDESKTOP_API_HASH }} ^
           -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON ^
-          -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
+          -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON > "%GITHUB_WORKSPACE%\build-output.log" 2>&1
 
-          cmake --build ..\out --config ${{ env.CMAKE_CONFIG }} --parallel 2
+          if errorlevel 1 exit /b 1
+
+          cmake --build ..\out --config ${{ env.CMAKE_CONFIG }} --parallel 2 >> "%GITHUB_WORKSPACE%\build-output.log" 2>&1
+
+          if errorlevel 1 exit /b 1
+
+      - name: Push build error log.
+        if: failure() && env.ONLY_CACHE == 'false'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LOG="${GITHUB_WORKSPACE//\\//}/build-output.log"
+          [ -f "$LOG" ] || exit 0
+          OUT="$RUNNER_TEMP/ci-error-log.txt"
+          {
+            echo "workflow: $GITHUB_WORKFLOW ref: $GITHUB_REF sha: $GITHUB_SHA run: $GITHUB_RUN_ID"
+            echo "=== first errors ==="
+            grep -n -i -E "error:|error C[0-9]+|fatal error|FAILED:" "$LOG" | head -20 || true
+            FIRST=$(grep -n -i -E "error:|error C[0-9]+|fatal error|FAILED:" "$LOG" | head -1 | cut -d: -f1 || true)
+            if [ -n "$FIRST" ]; then
+              START=$((FIRST > 40 ? FIRST - 40 : 1))
+              echo "=== log lines $START-$((FIRST + 120)) ==="
+              sed -n "${START},$((FIRST + 120))p" "$LOG"
+            fi
+            echo "=== last 60 lines ==="
+            tail -60 "$LOG"
+          } > "$OUT" 2>&1
+          head -c 200000 "$OUT" > "$OUT.tmp" && mv "$OUT.tmp" "$OUT"
+          TMPD=$(mktemp -d)
+          cd "$TMPD"
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin ci-failure-log; then
+            git checkout -q -B ci-failure-log FETCH_HEAD
+          else
+            git checkout -q --orphan ci-failure-log
+          fi
+          cp "$OUT" ci-error-log.txt
+          git add ci-error-log.txt
+          git commit -qm "CI failure log $GITHUB_REF_NAME run $GITHUB_RUN_ID"
+          git push -q origin HEAD:ci-failure-log
 
       - name: Move artifact.
         if: env.UPLOAD_ARTIFACT == 'true'
