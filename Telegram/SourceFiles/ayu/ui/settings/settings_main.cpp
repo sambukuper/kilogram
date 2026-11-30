@@ -70,8 +70,8 @@ void BuildVersionInfo(SectionBuilder &builder) {
 			.widget = object_ptr<Ui::FlatLabel>(
 				ctx.container,
 				rpl::single(
-					QString("Kilogram v")
-					+ QString::fromLatin1(AppVersionStr)),
+					QString("KiloGram ")
+					+ QString::fromLatin1(AppForkVersionStr)),
 				st::boxTitle),
 			.align = style::al_top,
 		};
@@ -101,7 +101,7 @@ void BuildCategories(SectionBuilder &builder) {
 	builder.addSubsectionTitle(tr::ayu_CategoriesHeader());
 
 	builder.addSectionButton({
-		.title = rpl::single(QString("Kilogram")),
+		.title = rpl::single(QString("KiloGram")),
 		.targetSection = AyuGhost::Id(),
 		.icon = { &st::menuIconGroupReactions },
 	});

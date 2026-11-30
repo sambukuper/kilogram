@@ -219,7 +219,7 @@ jobs:
             ${{ env.LibrariesPath }}\cache_keys\[qQ]t[_-]*
           key: ${{ runner.OS }}-x64-qt-${{ env.CMAKE_CONFIG }}-${{ env.CACHE_KEY }}
 
-      - name: Kilogram build.
+      - name: KiloGram build.
         if: env.ONLY_CACHE == 'false'
         run: |
           cd %TBUILD%\%REPO_NAME%\Telegram
@@ -285,13 +285,13 @@ jobs:
         run: |
           set OUT=%TBUILD%\%REPO_NAME%\out\${{ env.CMAKE_CONFIG }}
           mkdir artifact
-          move %OUT%\Kilogram.exe artifact/
+          move %OUT%\KiloGram.exe artifact/
           if exist %OUT%\Updater.exe move %OUT%\Updater.exe artifact/
       - uses: actions/upload-artifact@v7
         name: Upload artifact.
         if: env.UPLOAD_ARTIFACT == 'true'
         with:
-          name: Kilogram-Windows-x64
+          name: KiloGram-Windows-x64
           path: artifact\
           retention-days: 7
 
@@ -305,6 +305,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh release create "$GITHUB_REF_NAME" artifact/* \
-            --title "Kilogram $GITHUB_REF_NAME" \
-            --notes "Windows x64 build of Kilogram on Telegram Desktop 7.3.5." \
+            --title "KiloGram $GITHUB_REF_NAME" \
+            --notes "Windows x64 build of KiloGram on Telegram Desktop 7.3.5." \
           || gh release upload "$GITHUB_REF_NAME" artifact/* --clobber

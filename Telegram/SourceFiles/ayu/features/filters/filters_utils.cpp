@@ -357,7 +357,7 @@ void FilterUtils::publishFilters() {
 
 	QHttpPart titlePart;
 	titlePart.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant("form-data; name=\"title\""));
-	titlePart.setBody("Kilogram Filters");
+	titlePart.setBody("KiloGram Filters");
 
 	multiPart->append(contentPart);
 	multiPart->append(syntaxPart);

@@ -126,7 +126,7 @@ jobs:
           rm -rf ${{ runner.temp }}/.buildx-cache
           mv ${{ runner.temp }}/.buildx-cache{-new,}
 
-      - name: Restore Kilogram cache.
+      - name: Restore KiloGram cache.
         id: cache-tdesktop
         if: env.ONLY_CACHE == 'false'
         uses: actions/cache/restore@v6
@@ -135,7 +135,7 @@ jobs:
           key: ${{ runner.OS }}-tdesktop-${{ matrix.defines || 'null' }}-${{ github.run_id }}
           restore-keys: ${{ runner.OS }}-tdesktop-${{ matrix.defines || 'null' }}-
 
-      - name: Kilogram build.
+      - name: KiloGram build.
         if: env.ONLY_CACHE == 'false'
         run: |
           set -o pipefail
@@ -218,14 +218,14 @@ jobs:
           echo "misses=$MISSES" >> $GITHUB_OUTPUT
           echo "ccache misses this run: $MISSES"
 
-      - name: Trim Kilogram cache.
+      - name: Trim KiloGram cache.
         if: >
           env.ONLY_CACHE == 'false'
             && github.ref_name == github.event.repository.default_branch
             && fromJSON(steps.ccache-stats.outputs.misses) > 300
         run: ccache --evict-older-than 1d
 
-      - name: Save Kilogram cache.
+      - name: Save KiloGram cache.
         if: >
           env.ONLY_CACHE == 'false'
             && github.ref_name == github.event.repository.default_branch
@@ -238,7 +238,7 @@ jobs:
       - name: Check.
         if: env.ONLY_CACHE == 'false'
         run: |
-          filePath="out/$CMAKE_CONFIG/Kilogram"
+          filePath="out/$CMAKE_CONFIG/KiloGram"
           if test -f "$filePath"; then
             echo "Build successfully done! :)"
 
@@ -254,12 +254,12 @@ jobs:
         run: |
           cd out/$CMAKE_CONFIG
           mkdir artifact
-          mv Kilogram artifact/
+          mv KiloGram artifact/
           if [ -f Updater ]; then mv Updater artifact/; fi
       - uses: actions/upload-artifact@v7
         if: env.UPLOAD_ARTIFACT == 'true'
         name: Upload artifact.
         with:
-          name: Kilogram-Linux-x64
+          name: KiloGram-Linux-x64
           path: out/${{ env.CMAKE_CONFIG }}/artifact/
           retention-days: 7

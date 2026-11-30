@@ -3,8 +3,8 @@
     <id>com.kilogram.desktop</id>
     <metadata_license>CC0-1.0</metadata_license>
     <project_license>AGPL-3.0</project_license>
-    <name>Kilogram</name>
-    <summary>Desktop version of Kilogram - ToS breaking Telegram client</summary>
+    <name>KiloGram</name>
+    <summary>Desktop version of KiloGram - ToS breaking Telegram client</summary>
     <description>
         <p>Telegram Desktop with Ghost Mode, Anti-Recall and cool design.</p>
     </description>

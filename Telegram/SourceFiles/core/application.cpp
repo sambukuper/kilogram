@@ -331,7 +331,7 @@ void Application::run() {
 
 	refreshGlobalProxy(); // Depends on app settings being read.
 
-	// Kilogram: register the call microphone mute hotkey.
+	// KiloGram: register the call microphone mute hotkey.
 	AyuFeatures::CallHotkey::Init();
 
 	if (const auto old = Local::oldSettingsVersion(); old < AppVersion) {
@@ -2144,7 +2144,7 @@ void Application::RegisterUrlScheme() {
 		.arguments = arguments,
 		.protocol = u"tg"_q,
 		.protocolName = u"Telegram Link"_q,
-		.shortAppName = u"Kilogram"_q,
+		.shortAppName = u"KiloGram"_q,
 		.longAppName = QCoreApplication::applicationName(),
 		.displayAppName = AppName.utf16(),
 		.displayAppDescription = AppName.utf16(),

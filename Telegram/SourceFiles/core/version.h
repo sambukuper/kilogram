@@ -20,9 +20,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 // used in Updater.cpp and Setup.iss for Windows
 constexpr auto AppId = "{53F49750-6209-4FBF-9CA8-7A333C87D666}"_cs;
 constexpr auto AppNameOld = "Kilogram for Windows"_cs;
-constexpr auto AppName = "Kilogram"_cs;
-constexpr auto AppFile = "Kilogram"_cs;
+constexpr auto AppName = "KiloGram"_cs;
+constexpr auto AppFile = "KiloGram"_cs;
 constexpr auto AppVersion = 7003005;
 constexpr auto AppVersionStr = "7.3.5";
+// KiloGram's own release version (year.month.patch); base version is AppVersionStr.
+constexpr auto AppForkVersionStr = "26.12.1";
 constexpr auto AppBetaVersion = false;
 constexpr auto AppAlphaVersion = TDESKTOP_ALPHA_VERSION;

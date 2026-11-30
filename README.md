@@ -1,1 +1,1 @@
-Kilogram - Krutoi imbovi laf ork gram
+KiloGram - Krutoi imbovi laf ork gram

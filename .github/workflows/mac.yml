@@ -105,7 +105,7 @@ jobs:
       - name: Free up some disk space.
         run: find Libraries '(' '(' ! '(' -name '*.a' -o -name '*.h' -o -name '*.hpp' -o -name '*.inc' -o -name '*.cmake' -o -name '*.pc' -o -path '*/include/*' -o -path '*/objects-*' -o -path '*/cache_keys/*' -o -path '*/patches/*' -o -perm +111 -o -path '*/tdesktop_rust/out/*' ') -type f ')' -o -empty ')' -delete
 
-      - name: Kilogram build.
+      - name: KiloGram build.
         if: env.ONLY_CACHE == 'false'
         run: |
           cd $REPO_NAME/Telegram
@@ -133,12 +133,12 @@ jobs:
         run: |
           cd $REPO_NAME/out/$CMAKE_CONFIG
           mkdir artifact
-          mv Kilogram.app artifact/
+          mv KiloGram.app artifact/
           if [ -f Updater ]; then mv Updater artifact/; fi
       - uses: actions/upload-artifact@v7
         if: env.UPLOAD_ARTIFACT == 'true'
         name: Upload artifact.
         with:
-          name: Kilogram-macOS
+          name: KiloGram-macOS
           path: ${{ env.REPO_NAME }}/out/${{ env.CMAKE_CONFIG }}/artifact/
           retention-days: 7

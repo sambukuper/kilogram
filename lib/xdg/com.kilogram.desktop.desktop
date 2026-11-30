@@ -1,11 +1,11 @@
 [Desktop Entry]
-Name=Kilogram
-Comment=Desktop version of Kilogram - ToS breaking Telegram client
-TryExec=Kilogram
-Exec=env DESKTOPINTEGRATION=1 Kilogram -- %U
+Name=KiloGram
+Comment=Desktop version of KiloGram - ToS breaking Telegram client
+TryExec=KiloGram
+Exec=env DESKTOPINTEGRATION=1 KiloGram -- %U
 Icon=com.kilogram.desktop
 Terminal=false
-StartupWMClass=Kilogram
+StartupWMClass=KiloGram
 Type=Application
 Categories=Chat;Network;InstantMessaging;Qt;
 MimeType=x-scheme-handler/tg;x-scheme-handler/tonsite;
@@ -17,6 +17,6 @@ X-GNOME-UsesNotifications=true
 X-GNOME-SingleWindow=true
 
 [Desktop Action quit]
-Exec=Kilogram -quit
-Name=Quit Kilogram
+Exec=KiloGram -quit
+Name=Quit KiloGram
 Icon=application-exit

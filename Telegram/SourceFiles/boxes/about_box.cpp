@@ -56,7 +56,7 @@ rpl::producer<TextWithEntities> Text() {
 } // namespace
 
 void AboutBox(not_null<Ui::GenericBox*> box, Window::SessionController* controller) {
-	box->setTitle(rpl::single(u"Kilogram"_q));
+	box->setTitle(rpl::single(u"KiloGram"_q));
 
 	auto layout = box->verticalLayout();
 
@@ -92,12 +92,10 @@ void AboutBox(not_null<Ui::GenericBox*> box, Window::SessionController* controll
 	box->addButton(tr::lng_close(), [=] { box->closeBox(); });
 	box->addLeftButton(
 		rpl::single(QString("GitHub")),
-		[box, controller]
+		[box]
 		{
+			File::OpenUrl(u"https://github.com/sambukuper/kilogram"_q);
 			box->closeBox();
-			controller->showPeerByLink(Window::PeerByLinkInfo{
-				.usernameOrId = QString("sambukuper"),
-			});
 		});
 
 	box->setWidth(st::aboutWidth);
@@ -123,7 +121,10 @@ QString telegramFaqLink() {
 namespace {
 
 [[nodiscard]] QString CurrentVersionText(bool withCommit) {
-	auto result = QString::fromLatin1(AppVersionStr);
+	auto result = QString::fromLatin1(AppForkVersionStr)
+		+ u" (Telegram "_q
+		+ QString::fromLatin1(AppVersionStr)
+		+ u")"_q;
 	if (Core::BuildIsCanary) {
 		result += Core::CanaryVersionSuffix();
 	} else if (cAlphaVersion()) {

@@ -61,10 +61,10 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "CompanyName", "Radolyn Labs"
-            VALUE "FileDescription", "Kilogram"
+            VALUE "FileDescription", "KiloGram"
             VALUE "FileVersion", "7.3.5.0"
             VALUE "LegalCopyright", "Copyright (C) 2014-2026"
-            VALUE "ProductName", "Kilogram"
+            VALUE "ProductName", "KiloGram"
             VALUE "ProductVersion", "7.3.5.0"
         END
     END
