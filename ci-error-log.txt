@@ -1,4 +1,4 @@
-workflow: Windows. ref: refs/heads/dev sha: 1dc96f7381c382840b26811bcaa9462b55a10298 run: 46359425976
+workflow: Windows. ref: refs/heads/dev sha: 78f182a5093708953478061961ab411eb6f116e8 run: 46357731791
 === first errors ===
 2002:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_session_controller_link_info.h(61,18): error C3646: 'startAdminRights': unknown override specifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
 2005:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_session_controller_link_info.h(61,2): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
