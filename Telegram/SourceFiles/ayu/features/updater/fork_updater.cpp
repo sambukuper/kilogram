@@ -194,7 +194,7 @@ void checkFinished(QNetworkReply *reply) {
 				.text = tr::ayu_UpdateToastAvailable(
 					tr::now,
 					lt_version,
-					d.availableVersion,
+					TextWithEntities{ d.availableVersion },
 					tr::rich),
 				.adaptive = true,
 				.duration = 10 * crl::time(1000),
@@ -250,7 +250,7 @@ void downloadFinished() {
 				.text = tr::ayu_UpdateToastReady(
 					tr::now,
 					lt_version,
-					d.availableVersion,
+					TextWithEntities{ d.availableVersion },
 					tr::rich),
 				.adaptive = true,
 				.duration = 10 * crl::time(1000),
