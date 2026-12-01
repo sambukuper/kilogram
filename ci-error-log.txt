@@ -1,26 +1,9 @@
-workflow: Linux. ref: refs/tags/v26.12.3 sha: 8bdb0ebf7a3e866b73ca0cdb42cddf2b6408aa02 run: 46676237174
+workflow: Linux. ref: refs/tags/v26.12.3 sha: 4e43be22abd901ec3b4574b04e55786f12b358a6 run: 46681555491
 === first errors ===
-2356:FAILED: [code=1] Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o 
-2359:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:194:69: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
-2387:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:216:61: error: use of deleted function ‘AyuFeatures::ForkUpdater::{anonymous}::Data::Data(const AyuFeatures::ForkUpdater::{anonymous}::Data&)’
-2398:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:43:8: error: use of deleted function ‘constexpr rpl::lifetime::lifetime(const rpl::lifetime&)’
-2409:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:43:8: error: use of deleted function ‘std::unique_ptr<_Tp, _Dp>::unique_ptr(const std::unique_ptr<_Tp, _Dp>&) [with _Tp = QNetworkAccessManager; _Dp = std::default_delete<QNetworkAccessManager>]’
-2428:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:43:8: error: use of deleted function ‘QFile::QFile(const QFile&)’
-2450:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:250:65: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
-2475:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:279:37: error: passing ‘const QFile’ as ‘this’ argument discards qualifiers [-fpermissive]
-2487:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:277:62: error: use of deleted function ‘AyuFeatures::ForkUpdater::{anonymous}::Data::Data(const AyuFeatures::ForkUpdater::{anonymous}::Data&)’
-=== log lines 2316-2476 ===
-[1790/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/ayu_builder.cpp.o
-[1791/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/utils/telegram_helpers.cpp.o
-[1792/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_appearance.cpp.o
-[1793/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_settings.cpp.o
-[1794/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_chats.cpp.o
-[1795/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_ayu_utils.cpp.o
-[1796/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_general.cpp.o
-[1797/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_main.cpp.o
-[1798/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_filters.cpp.o
-[1799/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_other.cpp.o
-[1800/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/context_menu/menu_item_subtext.cpp.o
+2367:FAILED: [code=1] Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o 
+2370:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:194:69: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
+2398:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:250:65: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
+=== log lines 2327-2487 ===
 [1801/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_ayu.cpp.o
 [1802/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/message_history/history_inner.cpp.o
 [1803/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/message_history/history_item.cpp.o
@@ -30,26 +13,37 @@ workflow: Linux. ref: refs/tags/v26.12.3 sha: 8bdb0ebf7a3e866b73ca0cdb42cddf2b64
 [1807/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/theme_selector_box.cpp.o
 [1808/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/filters/settings_filters_list.cpp.o
 [1809/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/donate_qr_box.cpp.o
-[1810/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/filters/edit_filter.cpp.o
-[1811/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/plugin_info_box.cpp.o
-[1812/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/donate_info_box.cpp.o
+[1810/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/donate_info_box.cpp.o
 /usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/boxes/donate_info_box.cpp: In function ‘object_ptr<Ui::RpWidget> Ui::{anonymous}::InfoRow(gsl::not_null<Ui::RpWidget*>, gsl::not_null<Main::Session*>, const QString&, const TextWithEntities&, gsl::not_null<const style::internal::Icon*>, const Ui::Text::MarkedContext&)’:
 /usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/boxes/donate_info_box.cpp:117:26: warning: redundant move in initialization [-Wredundant-move]
   117 |                 std::move(context)
       |                 ~~~~~~~~~^~~~~~~~~
 /usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/boxes/donate_info_box.cpp:117:26: note: remove ‘std::move’ call
-[1813/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/image_view.cpp.o
-[1814/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/edit_mark_box.cpp.o
+[1811/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/edit_mark_box.cpp.o
+[1812/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/plugin_info_box.cpp.o
+[1813/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/filters/edit_filter.cpp.o
+[1814/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/image_view.cpp.o
 [1815/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/avatar_corners_preview.cpp.o
 [1816/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/streamer_mode/platform/linux/streamer_mode_linux.cpp.o
-[1817/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/icon_picker.cpp.o
-[1818/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/streamer_mode/streamer_mode.cpp.o
-[1819/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/font_selector.cpp.o
+[1817/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/font_selector.cpp.o
 /usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/boxes/font_selector.cpp: In constructor ‘AyuUi::Rows::Rows(QWidget*, const std::vector<Font>&, const QString&)’:
 /usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/boxes/font_selector.cpp:226:20: warning: variable ‘descriptionOptions’ set but not used [-Wunused-but-set-variable]
   226 |         const auto descriptionOptions = TextParseOptions{
       |                    ^~~~~~~~~~~~~~~~~~
-[1820/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o
+[1818/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/streamer_mode/streamer_mode.cpp.o
+[1819/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/icon_picker.cpp.o
+[1820/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/context_menu/context_menu.cpp.o
+/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp: In lambda function:
+/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp:69:49: warning: loop variable ‘item’ creates a copy from type ‘const gsl::not_null<HistoryItem*>’ [-Wrange-loop-construct]
+   69 |                                 for (const auto item : items) {
+      |                                                 ^~~~
+/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp:69:49: note: use reference type to prevent copying
+   69 |                                 for (const auto item : items) {
+      |                                                 ^~~~
+      |                                                 &
+[1821/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/call_volume/call_volume_adm_wrapper.cpp.o
+[1822/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/call_volume/call_volume_slider.cpp.o
+[1823/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o
 FAILED: [code=1] Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o 
 /usr/bin/ccache  g++ -DAL_LIBTYPE_STATIC -DBWE_TEST_LOGGING_COMPILE_TIME_ENABLE=0 -DCRL_USE_TMC -DGI_INLINE -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_56 -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_56 -DG_LOG_DOMAIN=\"Telegram\" -DHAVE_WEBRTC_VIDEO -DKCOREADDONS_EXPORT="" -DNDEBUG -DNO_MAIN_THREAD_WRAPPING -DQT_CORE_LIB -DQT_DBUS_LIB -DQT_DEPRECATED_WARNINGS_SINCE=0x051500 -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_DEBUG -DQT_NO_KEYWORDS -DQT_OPENGLWIDGETS_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_SVG_LIB -DQT_WAYLANDCOMPOSITOR_LIB -DQT_WIDGETS_LIB -DRTC_DISABLE_TRACE_EVENTS -DRTC_ENABLE_H265 -DRTC_ENABLE_VP9 -DTDESKTOP_API_HASH=f3470487a29e5114ec45fcd617efce2d -DTDESKTOP_API_ID=30531516 -DTDESKTOP_CANARY_COUNTER=0 -DTDESKTOP_CANARY_METADATA_MSG_ID=0 -DTDESKTOP_CANARY_PRIVATE_CHANNEL_ID=0 -DTDESKTOP_DISABLE_AUTOUPDATE -DTDESKTOP_DISABLE_CRASH_REPORTS -DTDESKTOP_UPDATE_CHANNEL=0 -DTDESKTOP_USE_PACKAGED -DTGCALLS_USE_STD_OPTIONAL -DTMC_WORK_ITEM=FUNCORO -DUSE_FILE32API=1 -DU_STATIC_IMPLEMENTATION=1 -DWEBRTC_APM_DEBUG_DUMP=0 -DWEBRTC_DUMMY_AUDIO_BUILD -DWEBRTC_ENABLE_PROTOBUF=0 -DWEBRTC_HAVE_DCSCTP -DWEBRTC_HAVE_SCTP -DWEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE -DWEBRTC_LIBRARY_IMPL -DWEBRTC_LINUX -DWEBRTC_NON_STATIC_TRACE_EVENT_HANDLERS=1 -DWEBRTC_OPUS_SUPPORT_120MS_PTIME=1 -DWEBRTC_OPUS_VARIABLE_COMPLEXITY=0 -DWEBRTC_POSIX -DWEBRTC_USE_BUILTIN_ISAC_FLOAT -DWEBRTC_USE_H264 -DWEBRTC_USE_PIPEWIRE -DWEBRTC_USE_X11 -DXXH_INLINE_ALL -D_LARGEFILE64_SOURCE=1 -DCMAKE_INTDIR=\"Release\" -DLANG_KEYS_SUBSET=\"lang_subsets/ayu/features/updater/fork_updater.cpp.h\" -I/usr/src/tdesktop/out/Telegram/Telegram_autogen/include_Release -I/usr/src/tdesktop/out/Telegram/gen -I/usr/src/tdesktop/Telegram/SourceFiles -I/usr/src/tdesktop/Telegram/ThirdParty/libcbor/src -I/usr/src/tdesktop/out/Telegram/fido2_gen -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls -I/usr/src/tdesktop/Telegram/lib_base -I/usr/src/tdesktop/Telegram/lib_rpl -I/usr/src/tdesktop/Telegram/lib_crl -I/usr/src/tdesktop/out/Telegram/lib_base/gen -I/usr/src/tdesktop/cmake/external/glib/cppgir -I/usr/src/tdesktop/cmake/external/glib/cppgir/override -I/usr/src/tdesktop/cmake/external/glib/cppgir/expected-lite/include -I/usr/src/tdesktop/Telegram/lib_tl -I/usr/src/tdesktop/out/Telegram/lib_ui/gen -I/usr/src/tdesktop/Telegram/lib_ui -I/usr/src/tdesktop/Telegram/lib_ui/emoji_suggestions -I/usr/src/tdesktop/Telegram/lib_lottie -I/usr/src/tdesktop/Telegram/lib_webrtc -I/usr/src/tdesktop/Telegram/lib_spellcheck -I/usr/src/tdesktop/Telegram/lib_storage -I/usr/src/tdesktop/Telegram/lib_qr -I/usr/src/tdesktop/Telegram/ThirdParty/QR/cpp -I/usr/src/tdesktop/Telegram/lib_translate -I/usr/src/tdesktop/Telegram/lib_webview -I/usr/src/tdesktop/out/Telegram/lib_webview/gen -I/usr/src/tdesktop/Telegram/SourceFiles/payments -I/usr/local/include/wallet_engine -I/usr/src/tdesktop/Telegram/lib_icu/icu_source/common -I/usr/src/tdesktop/Telegram/lib_icu/icu_source/i18n -isystem /usr/src/tdesktop/Telegram/ThirdParty/GSL/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/TooManyCooks/include -isystem /usr/local/include/QtCore -isystem /usr/local/mkspecs/linux-g++ -isystem /usr/local/include/QtGui -isystem /usr/local/include/QtWidgets -isystem /usr/local/include/QtNetwork -isystem /usr/local/include/QtSvg -isystem /usr/local/include/QtCore/6.11.2 -isystem /usr/local/include/QtCore/6.11.2/QtCore -isystem /usr/local/include/QtGui/6.11.2 -isystem /usr/local/include/QtGui/6.11.2/QtGui -isystem /usr/local/include/QtOpenGL -isystem /usr/local/include/QtOpenGLWidgets -isystem /usr/local/include/QtDBus -isystem /usr/local/include/QtQuick -isystem /usr/local/include/QtQml -isystem /usr/local/include/QtQmlIntegration -isystem /usr/local/include/QtQuickWidgets -isystem /usr/local/include/QtWaylandCompositor -isystem /usr/src/tdesktop/Telegram/ThirdParty/range-v3/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/expected/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/io -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/util -isystem /usr/src/tdesktop/cmake/external/kcoreaddons/headers/public -isystem /usr/src/tdesktop/out/gen -isystem /usr/include/glib-2.0 -isystem /usr/lib64/glib-2.0/include -isystem /usr/include/gio-unix-2.0 -isystem /usr/local/include/AL -isystem /usr/local/include/tg_owt -isystem /usr/local/include/tg_owt/third_party/libyuv/include -isystem /usr/local/include/tg_owt/third_party/abseil-cpp -isystem /usr/src/tdesktop/Telegram/ThirdParty/xxHash -O3  -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened -O3 -DNDEBUG -std=gnu++20 -fPIC -fno-strict-aliasing -pipe -Wall -Wextra -Wno-unused-parameter -Wno-switch -Wno-maybe-uninitialized -Wno-missing-field-initializers -Wno-sign-compare -Wno-deprecated -Wno-array-bounds -Wno-free-nonheap-object -Wno-stringop-overflow -Wno-deprecated-declarations -ffunction-sections -fdata-sections -pthread -Winvalid-pch -include /usr/src/tdesktop/out/Telegram/CMakeFiles/Telegram.dir/Release/cmake_pch.hxx -MD -MT Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o -MF Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o.d -o Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o -c /usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp
 /usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In function ‘void AyuFeatures::ForkUpdater::{anonymous}::checkFinished(QNetworkReply*)’:
@@ -80,69 +74,6 @@ In file included from /usr/src/tdesktop/out/Telegram/gen/lang_auto.h:475,
 /usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:60: note: no known conversion for argument 3 from ‘QString’ to ‘tr::S<tr::details::RichProjection>&’ {aka ‘const TextWithEntities&’}
    38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
       |                                                ~~~~~~~~~~~~^~~~~~~~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In function ‘void AyuFeatures::ForkUpdater::{anonymous}::startCheck(bool)’:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:216:61: error: use of deleted function ‘AyuFeatures::ForkUpdater::{anonymous}::Data::Data(const AyuFeatures::ForkUpdater::{anonymous}::Data&)’
-  216 |         QObject::connect(d.reply, &QNetworkReply::finished, [=] {
-      |                                                             ^~~~~
-  217 |                 checkFinished(d.reply);
-      |                 ~~~~~~~~~~~~~~~~~~~~~~~                      
-  218 |         });
-      |         ~                                                    
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:43:8: note: ‘AyuFeatures::ForkUpdater::{anonymous}::Data::Data(const AyuFeatures::ForkUpdater::{anonymous}::Data&)’ is implicitly deleted because the default definition would be ill-formed:
-   43 | struct Data {
-      |        ^~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: At global scope:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:43:8: error: use of deleted function ‘constexpr rpl::lifetime::lifetime(const rpl::lifetime&)’
-In file included from /usr/src/tdesktop/Telegram/lib_rpl/rpl/rpl.h:11,
-                 from /usr/src/tdesktop/Telegram/SourceFiles/stdafx.h:109,
-                 from /usr/src/tdesktop/out/Telegram/CMakeFiles/Telegram.dir/Release/cmake_pch.hxx:5,
-                 from <command-line>:
-/usr/src/tdesktop/Telegram/lib_rpl/rpl/lifetime.h:22:7: note: ‘constexpr rpl::lifetime::lifetime(const rpl::lifetime&)’ is implicitly declared as deleted because ‘rpl::lifetime’ declares a move constructor or move assignment operator
-   22 | class lifetime {
-      |       ^~~~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:43:8: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
-   43 | struct Data {
-      |        ^~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:43:8: error: use of deleted function ‘std::unique_ptr<_Tp, _Dp>::unique_ptr(const std::unique_ptr<_Tp, _Dp>&) [with _Tp = QNetworkAccessManager; _Dp = std::default_delete<QNetworkAccessManager>]’
-In file included from /opt/rh/gcc-toolset-15/root/usr/include/c++/15/memory:80,
-                 from /usr/local/include/QtCore/qcontainertools_impl.h:22,
-                 from /usr/local/include/QtCore/qarraydataops.h:10,
-                 from /usr/local/include/QtCore/qarraydatapointer.h:8,
-                 from /usr/local/include/QtCore/qbytearray.h:12,
-                 from /usr/local/include/QtCore/qstringview.h:11,
-                 from /usr/local/include/QtCore/qchar.h:730,
-                 from /usr/local/include/QtCore/qstring.h:15,
-                 from /usr/local/include/QtCore/qhashfunctions.h:10,
-                 from /usr/local/include/QtCore/qmap.h:10,
-                 from /usr/local/include/QtCore/QMap:1,
-                 from /usr/src/tdesktop/Telegram/SourceFiles/stdafx.h:26:
-/opt/rh/gcc-toolset-15/root/usr/include/c++/15/bits/unique_ptr.h:524:7: note: declared here
-  524 |       unique_ptr(const unique_ptr&) = delete;
-      |       ^~~~~~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:43:8: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
-   43 | struct Data {
-      |        ^~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:43:8: error: use of deleted function ‘QFile::QFile(const QFile&)’
-In file included from /usr/local/include/QtCore/qtdeprecationmarkers.h:9,
-                 from /usr/local/include/QtCore/qtcoreexports.h:9,
-                 from /usr/local/include/QtCore/qtcoreglobal.h:15,
-                 from /usr/local/include/QtCore/qglobal.h:25,
-                 from /usr/local/include/QtCore/qcompare.h:13,
-                 from /usr/local/include/QtCore/qmap.h:9:
-/usr/local/include/QtCore/qfile.h:303:5: note: declared here
-  303 |     Q_DISABLE_COPY(QFile)
-      |     ^~~~~~~~~~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:43:8: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
-   43 | struct Data {
-      |        ^~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In function ‘void AyuFeatures::ForkUpdater::{anonymous}::startCheck(bool)’:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:216:61: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
-  216 |         QObject::connect(d.reply, &QNetworkReply::finished, [=] {
-      |                                                             ^~~~~
-  217 |                 checkFinished(d.reply);
-      |                 ~~~~~~~~~~~~~~~~~~~~~~~                      
-  218 |         });
-      |         ~                                                    
 /usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In function ‘void AyuFeatures::ForkUpdater::{anonymous}::downloadFinished()’:
 /usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:250:65: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
   250 |                                 .text = tr::ayu_UpdateToastReady(
@@ -168,10 +99,46 @@ In file included from /usr/local/include/QtCore/qtdeprecationmarkers.h:9,
 /usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:60: note: no known conversion for argument 3 from ‘QString’ to ‘tr::S<tr::details::RichProjection>&’ {aka ‘const TextWithEntities&’}
    38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
       |                                                ~~~~~~~~~~~~^~~~~~~~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In lambda function:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:279:37: error: passing ‘const QFile’ as ‘this’ argument discards qualifiers [-fpermissive]
-  279 |                         d.file.write(d.reply->readAll());
+[1824/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/message_shot_box.cpp.o
+[1825/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/message_preview.cpp.o
+[1826/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/call_hotkey/call_hotkey.cpp.o
+[1827/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/message_shot/message_shot_theme_state.cpp.o
+[1828/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/message_shot/message_shot.cpp.o
+ninja: build stopped: subcommand failed.
 === last 60 lines ===
+/usr/bin/ccache  g++ -DAL_LIBTYPE_STATIC -DBWE_TEST_LOGGING_COMPILE_TIME_ENABLE=0 -DCRL_USE_TMC -DGI_INLINE -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_56 -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_56 -DG_LOG_DOMAIN=\"Telegram\" -DHAVE_WEBRTC_VIDEO -DKCOREADDONS_EXPORT="" -DNDEBUG -DNO_MAIN_THREAD_WRAPPING -DQT_CORE_LIB -DQT_DBUS_LIB -DQT_DEPRECATED_WARNINGS_SINCE=0x051500 -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_DEBUG -DQT_NO_KEYWORDS -DQT_OPENGLWIDGETS_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_SVG_LIB -DQT_WAYLANDCOMPOSITOR_LIB -DQT_WIDGETS_LIB -DRTC_DISABLE_TRACE_EVENTS -DRTC_ENABLE_H265 -DRTC_ENABLE_VP9 -DTDESKTOP_API_HASH=f3470487a29e5114ec45fcd617efce2d -DTDESKTOP_API_ID=30531516 -DTDESKTOP_CANARY_COUNTER=0 -DTDESKTOP_CANARY_METADATA_MSG_ID=0 -DTDESKTOP_CANARY_PRIVATE_CHANNEL_ID=0 -DTDESKTOP_DISABLE_AUTOUPDATE -DTDESKTOP_DISABLE_CRASH_REPORTS -DTDESKTOP_UPDATE_CHANNEL=0 -DTDESKTOP_USE_PACKAGED -DTGCALLS_USE_STD_OPTIONAL -DTMC_WORK_ITEM=FUNCORO -DUSE_FILE32API=1 -DU_STATIC_IMPLEMENTATION=1 -DWEBRTC_APM_DEBUG_DUMP=0 -DWEBRTC_DUMMY_AUDIO_BUILD -DWEBRTC_ENABLE_PROTOBUF=0 -DWEBRTC_HAVE_DCSCTP -DWEBRTC_HAVE_SCTP -DWEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE -DWEBRTC_LIBRARY_IMPL -DWEBRTC_LINUX -DWEBRTC_NON_STATIC_TRACE_EVENT_HANDLERS=1 -DWEBRTC_OPUS_SUPPORT_120MS_PTIME=1 -DWEBRTC_OPUS_VARIABLE_COMPLEXITY=0 -DWEBRTC_POSIX -DWEBRTC_USE_BUILTIN_ISAC_FLOAT -DWEBRTC_USE_H264 -DWEBRTC_USE_PIPEWIRE -DWEBRTC_USE_X11 -DXXH_INLINE_ALL -D_LARGEFILE64_SOURCE=1 -DCMAKE_INTDIR=\"Release\" -DLANG_KEYS_SUBSET=\"lang_subsets/ayu/features/updater/fork_updater.cpp.h\" -I/usr/src/tdesktop/out/Telegram/Telegram_autogen/include_Release -I/usr/src/tdesktop/out/Telegram/gen -I/usr/src/tdesktop/Telegram/SourceFiles -I/usr/src/tdesktop/Telegram/ThirdParty/libcbor/src -I/usr/src/tdesktop/out/Telegram/fido2_gen -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls -I/usr/src/tdesktop/Telegram/lib_base -I/usr/src/tdesktop/Telegram/lib_rpl -I/usr/src/tdesktop/Telegram/lib_crl -I/usr/src/tdesktop/out/Telegram/lib_base/gen -I/usr/src/tdesktop/cmake/external/glib/cppgir -I/usr/src/tdesktop/cmake/external/glib/cppgir/override -I/usr/src/tdesktop/cmake/external/glib/cppgir/expected-lite/include -I/usr/src/tdesktop/Telegram/lib_tl -I/usr/src/tdesktop/out/Telegram/lib_ui/gen -I/usr/src/tdesktop/Telegram/lib_ui -I/usr/src/tdesktop/Telegram/lib_ui/emoji_suggestions -I/usr/src/tdesktop/Telegram/lib_lottie -I/usr/src/tdesktop/Telegram/lib_webrtc -I/usr/src/tdesktop/Telegram/lib_spellcheck -I/usr/src/tdesktop/Telegram/lib_storage -I/usr/src/tdesktop/Telegram/lib_qr -I/usr/src/tdesktop/Telegram/ThirdParty/QR/cpp -I/usr/src/tdesktop/Telegram/lib_translate -I/usr/src/tdesktop/Telegram/lib_webview -I/usr/src/tdesktop/out/Telegram/lib_webview/gen -I/usr/src/tdesktop/Telegram/SourceFiles/payments -I/usr/local/include/wallet_engine -I/usr/src/tdesktop/Telegram/lib_icu/icu_source/common -I/usr/src/tdesktop/Telegram/lib_icu/icu_source/i18n -isystem /usr/src/tdesktop/Telegram/ThirdParty/GSL/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/TooManyCooks/include -isystem /usr/local/include/QtCore -isystem /usr/local/mkspecs/linux-g++ -isystem /usr/local/include/QtGui -isystem /usr/local/include/QtWidgets -isystem /usr/local/include/QtNetwork -isystem /usr/local/include/QtSvg -isystem /usr/local/include/QtCore/6.11.2 -isystem /usr/local/include/QtCore/6.11.2/QtCore -isystem /usr/local/include/QtGui/6.11.2 -isystem /usr/local/include/QtGui/6.11.2/QtGui -isystem /usr/local/include/QtOpenGL -isystem /usr/local/include/QtOpenGLWidgets -isystem /usr/local/include/QtDBus -isystem /usr/local/include/QtQuick -isystem /usr/local/include/QtQml -isystem /usr/local/include/QtQmlIntegration -isystem /usr/local/include/QtQuickWidgets -isystem /usr/local/include/QtWaylandCompositor -isystem /usr/src/tdesktop/Telegram/ThirdParty/range-v3/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/expected/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/io -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/util -isystem /usr/src/tdesktop/cmake/external/kcoreaddons/headers/public -isystem /usr/src/tdesktop/out/gen -isystem /usr/include/glib-2.0 -isystem /usr/lib64/glib-2.0/include -isystem /usr/include/gio-unix-2.0 -isystem /usr/local/include/AL -isystem /usr/local/include/tg_owt -isystem /usr/local/include/tg_owt/third_party/libyuv/include -isystem /usr/local/include/tg_owt/third_party/abseil-cpp -isystem /usr/src/tdesktop/Telegram/ThirdParty/xxHash -O3  -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened -O3 -DNDEBUG -std=gnu++20 -fPIC -fno-strict-aliasing -pipe -Wall -Wextra -Wno-unused-parameter -Wno-switch -Wno-maybe-uninitialized -Wno-missing-field-initializers -Wno-sign-compare -Wno-deprecated -Wno-array-bounds -Wno-free-nonheap-object -Wno-stringop-overflow -Wno-deprecated-declarations -ffunction-sections -fdata-sections -pthread -Winvalid-pch -include /usr/src/tdesktop/out/Telegram/CMakeFiles/Telegram.dir/Release/cmake_pch.hxx -MD -MT Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o -MF Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o.d -o Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o -c /usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp
+/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In function ‘void AyuFeatures::ForkUpdater::{anonymous}::checkFinished(QNetworkReply*)’:
+/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:194:69: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
+  194 |                                 .text = tr::ayu_UpdateToastAvailable(
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  195 |                                         tr::now,
+      |                                         ~~~~~~~~                     
+  196 |                                         lt_version,
+      |                                         ~~~~~~~~~~~                  
+  197 |                                         d.availableVersion,
+      |                                         ~~~~~~~~~~~~~~~~~~~          
+  198 |                                         tr::rich),
+      |                                         ~~~~~~~~~                    
+In file included from /usr/src/tdesktop/out/Telegram/gen/lang_auto.h:475,
+                 from /usr/src/tdesktop/Telegram/SourceFiles/lang/lang_keys.h:10,
+                 from /usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:7:
+/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:31:8: note: there are 2 candidates
+   31 | struct phrase<lngtag_version> {
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:33:29: note: candidate 1: ‘template<class P> rpl::producer<typename std::decay<decltype (declval<P>()(QString()))>::type> tr::phrase<lngtag_version>::operator()(lngtag_version, rpl::producer<typename std::decay<decltype (declval<P>()(QString()))>::type>, P) const’
+   33 |         rpl::producer<S<P>> operator()(lngtag_version, rpl::producer<S<P>> version__val, P p = P()) const {
+      |                             ^~~~~~~~
+/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:33:29: note: candidate expects 3 arguments, 4 provided
+/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:14: note: candidate 2: ‘tr::S<P> tr::phrase<lngtag_version>::operator()(tr::now_t, lngtag_version, tr::S<P>&, P) const [with P = tr::details::RichProjection; tr::S<P> = TextWithEntities]’
+   38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
+      |              ^~~~~~~~
+/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:60: note: no known conversion for argument 3 from ‘QString’ to ‘tr::S<tr::details::RichProjection>&’ {aka ‘const TextWithEntities&’}
+   38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
+      |                                                ~~~~~~~~~~~~^~~~~~~~~~~~
+/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In function ‘void AyuFeatures::ForkUpdater::{anonymous}::downloadFinished()’:
+/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:250:65: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
+  250 |                                 .text = tr::ayu_UpdateToastReady(
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~^
   251 |                                         tr::now,
       |                                         ~~~~~~~~                 
   252 |                                         lt_version,
@@ -193,42 +160,9 @@ In file included from /usr/local/include/QtCore/qtdeprecationmarkers.h:9,
 /usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:60: note: no known conversion for argument 3 from ‘QString’ to ‘tr::S<tr::details::RichProjection>&’ {aka ‘const TextWithEntities&’}
    38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
       |                                                ~~~~~~~~~~~~^~~~~~~~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In lambda function:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:279:37: error: passing ‘const QFile’ as ‘this’ argument discards qualifiers [-fpermissive]
-  279 |                         d.file.write(d.reply->readAll());
-      |                         ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
-In file included from /usr/local/include/QtCore/qfiledevice.h:8,
-                 from /usr/local/include/QtCore/qdirlisting.h:10,
-                 from /usr/local/include/QtCore/qdir.h:10,
-                 from /usr/local/include/QtCore/QDir:1,
-                 from /usr/src/tdesktop/Telegram/SourceFiles/stdafx.h:40:
-/usr/local/include/QtCore/qiodevice.h:102:12: note:   in call to ‘qint64 QIODevice::write(const QByteArray&)’
-  102 |     qint64 write(const QByteArray &data);
-      |            ^~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In function ‘void AyuFeatures::ForkUpdater::{anonymous}::startDownload()’:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:277:62: error: use of deleted function ‘AyuFeatures::ForkUpdater::{anonymous}::Data::Data(const AyuFeatures::ForkUpdater::{anonymous}::Data&)’
-  277 |         QObject::connect(d.reply, &QNetworkReply::readyRead, [=] {
-      |                                                              ^~~~~
-  278 |                 if (d.reply) {
-      |                 ~~~~~~~~~~~~~~                                
-  279 |                         d.file.write(d.reply->readAll());
-      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~     
-  280 |                 }
-      |                 ~                                             
-  281 |         });
-      |         ~                                                     
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:277:62: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
-[1821/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/context_menu/context_menu.cpp.o
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp: In lambda function:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp:69:49: warning: loop variable ‘item’ creates a copy from type ‘const gsl::not_null<HistoryItem*>’ [-Wrange-loop-construct]
-   69 |                                 for (const auto item : items) {
-      |                                                 ^~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp:69:49: note: use reference type to prevent copying
-   69 |                                 for (const auto item : items) {
-      |                                                 ^~~~
-      |                                                 &
-[1822/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/message_preview.cpp.o
-[1823/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/message_shot_box.cpp.o
-[1824/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/call_hotkey/call_hotkey.cpp.o
-[1825/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/message_shot/message_shot.cpp.o
+[1824/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/message_shot_box.cpp.o
+[1825/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/message_preview.cpp.o
+[1826/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/call_hotkey/call_hotkey.cpp.o
+[1827/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/message_shot/message_shot_theme_state.cpp.o
+[1828/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/message_shot/message_shot.cpp.o
 ninja: build stopped: subcommand failed.
