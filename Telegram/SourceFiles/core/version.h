@@ -25,6 +25,6 @@ constexpr auto AppFile = "KiloGram"_cs;
 constexpr auto AppVersion = 7003005;
 constexpr auto AppVersionStr = "7.3.5";
 // KiloGram's own release version (year.month.patch); base version is AppVersionStr.
-constexpr auto AppForkVersionStr = "26.12.1";
+constexpr auto AppForkVersionStr = "26.12.2";
 constexpr auto AppBetaVersion = false;
 constexpr auto AppAlphaVersion = TDESKTOP_ALPHA_VERSION;
