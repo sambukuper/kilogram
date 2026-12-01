@@ -73,6 +73,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "boxes/delete_messages_box.h"
 #include "boxes/moderate_messages_box.h"
 #include "boxes/report_messages_box.h"
+#include "boxes/share_box.h"
 #include "boxes/star_gift_box.h"
 #include "boxes/sticker_set_box.h"
 #include "boxes/stickers_box.h"
@@ -95,6 +96,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "data/data_user.h"
 #include "data/stickers/data_custom_emoji.h"
 #include "chat_helpers/message_field.h" // FactcheckFieldIniter.
+#include "chat_helpers/share_message_phrase_factory.h"
 #include "core/file_utilities.h"
 #include "core/click_handler_types.h"
 #include "base/platform/base_platform_info.h"
@@ -621,12 +623,96 @@ bool AddForwardMessageAction(
 	return true;
 }
 
+bool AddForwardToSelfMessageAction(
+		not_null<Ui::PopupMenu*> menu,
+		const ContextMenuRequest &request,
+		not_null<ListWidget*> list) {
+	const auto item = request.item;
+	if (!request.selectedItems.empty()) {
+		return false;
+	} else if (!item
+		|| !item->allowsForward()
+		|| IsAnchoredEphemeral(item)
+		|| item->history()->peer->isSelf()) {
+		return false;
+	}
+	const auto owner = &item->history()->owner();
+	const auto itemId = item->fullId();
+	menu->addAction(tr::ayu_ForwardToSavedMessages(tr::now), [=] {
+		if (const auto item = owner->message(itemId)) {
+			FastShareMessageToSelf(request.navigation->uiShow(), item);
+		}
+	}, &st::menuIconSavedMessages);
+	return true;
+}
+
+bool AddForwardToSelfSelectedAction(
+		not_null<Ui::PopupMenu*> menu,
+		const ContextMenuRequest &request,
+		not_null<ListWidget*> list) {
+	if (!request.overSelection || request.selectedItems.empty()) {
+		return false;
+	}
+	if (!ranges::all_of(request.selectedItems, &SelectedItem::canForward)) {
+		return false;
+	}
+	const auto session = &request.navigation->session();
+	const auto owner = &session->data();
+	const auto firstItem = owner->message(
+		request.selectedItems.front().msgId);
+	if (!firstItem || firstItem->history()->peer->isSelf()) {
+		return false;
+	}
+	menu->addAction(tr::ayu_ForwardToSavedMessages(tr::now), [=] {
+		const auto self = session->user();
+		const auto items = owner->idsToItems(
+			ExtractIdsList(request.selectedItems));
+		if (items.empty()) {
+			return;
+		}
+		const auto weak = base::make_weak(list);
+		if (const auto strong = weak.get()) {
+			strong->cancelSelection();
+		}
+		const auto show = request.navigation->uiShow();
+		const auto donePhraseArgs = ChatHelpers::ForwardedMessagePhraseArgs{
+			.toCount = 1,
+			.singleMessage = (items.size() == 1),
+			.to1 = self,
+			.to2 = nullptr,
+		};
+		auto sendAction = Api::SendAction(owner->history(self));
+		sendAction.clearDraft = false;
+		session->api().forwardMessages(
+			Data::ResolvedForwardDraft{ .items = items },
+			std::move(sendAction),
+			[=] {
+				auto phrase = rpl::variable<TextWithEntities>(
+					ChatHelpers::ForwardedMessagePhrase(
+						donePhraseArgs)).current();
+				if (!phrase.empty()) {
+					show->showToast({
+						.text = std::move(phrase),
+						.filter = ChatHelpers::ForwardedToSavedMessagesFilter(
+							session),
+						.iconLottie = ChatHelpers::ForwardedMessagePhraseIcon(
+							donePhraseArgs),
+						.iconLottieSize = st::toastLottieIconSize,
+					});
+				}
+			});
+	}, &st::menuIconSavedMessages);
+	return true;
+}
+
 void AddForwardAction(
 		not_null<Ui::PopupMenu*> menu,
 		const ContextMenuRequest &request,
 		not_null<ListWidget*> list) {
 	AddForwardSelectedAction(menu, request, list);
 	AddForwardMessageAction(menu, request, list);
+	AddForwardToSelfSelectedAction(menu, request, list);
+	AddForwardToSelfMessageAction(menu, request, list);
 }
 
 void AddOfferAction(

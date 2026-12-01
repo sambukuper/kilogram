@@ -9764,3 +9764,4 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "ayu_CallSoundDefault" = "Default";
 "ayu_CallResetCustomSound" = "Reset to default sound";
 "ayu_ForwardWithoutQuote" = "Forward without quote";
+"ayu_ForwardToSavedMessages" = "Forward to Saved Messages";
