@@ -298,6 +298,8 @@ public:
 	[[nodiscard]] bool simpleQuotesAndReplies() const { return _simpleQuotesAndReplies.current(); }
 	[[nodiscard]] bool hideFastShare() const { return _hideFastShare.current(); }
 	[[nodiscard]] bool forwardWithoutQuote() const { return _forwardWithoutQuote.current(); }
+	[[nodiscard]] bool forwardDropNames() const { return _forwardDropNames.current(); }
+	[[nodiscard]] bool forwardDropCaptions() const { return _forwardDropCaptions.current(); }
 	[[nodiscard]] bool replaceBottomInfoWithIcons() const { return _replaceBottomInfoWithIcons.current(); }
 	[[nodiscard]] const QString &deletedMark() const { return _deletedMark.current(); }
 	[[nodiscard]] const QString &editedMark() const { return _editedMark.current(); }
@@ -395,6 +397,8 @@ public:
 	void setSimpleQuotesAndReplies(bool val);
 	void setHideFastShare(bool val);
 	void setForwardWithoutQuote(bool val);
+	void setForwardDropNames(bool val);
+	void setForwardDropCaptions(bool val);
 	void setReplaceBottomInfoWithIcons(bool val);
 	void setDeletedMark(const QString &val);
 	void setEditedMark(const QString &val);
@@ -535,6 +539,10 @@ public:
 	[[nodiscard]] rpl::producer<bool> hideFastShareChanges() const { return _hideFastShare.changes(); }
 	[[nodiscard]] rpl::producer<bool> forwardWithoutQuoteValue() const { return _forwardWithoutQuote.value(); }
 	[[nodiscard]] rpl::producer<bool> forwardWithoutQuoteChanges() const { return _forwardWithoutQuote.changes(); }
+	[[nodiscard]] rpl::producer<bool> forwardDropNamesValue() const { return _forwardDropNames.value(); }
+	[[nodiscard]] rpl::producer<bool> forwardDropNamesChanges() const { return _forwardDropNames.changes(); }
+	[[nodiscard]] rpl::producer<bool> forwardDropCaptionsValue() const { return _forwardDropCaptions.value(); }
+	[[nodiscard]] rpl::producer<bool> forwardDropCaptionsChanges() const { return _forwardDropCaptions.changes(); }
 	[[nodiscard]] rpl::producer<bool> replaceBottomInfoWithIconsValue() const { return _replaceBottomInfoWithIcons.value(); }
 	[[nodiscard]] rpl::producer<bool> replaceBottomInfoWithIconsChanges() const { return _replaceBottomInfoWithIcons.changes(); }
 	[[nodiscard]] rpl::producer<QString> deletedMarkValue() const { return _deletedMark.value(); }
@@ -695,6 +703,8 @@ private:
 	rpl::variable<bool> _simpleQuotesAndReplies = false;
 	rpl::variable<bool> _hideFastShare = false;
 	rpl::variable<bool> _forwardWithoutQuote = false;
+	rpl::variable<bool> _forwardDropNames = false;
+	rpl::variable<bool> _forwardDropCaptions = false;
 	rpl::variable<bool> _replaceBottomInfoWithIcons = true;
 	rpl::variable<QString> _deletedMark = QString::fromUtf8("🧹");
 	rpl::variable<QString> _editedMark;

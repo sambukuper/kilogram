@@ -587,7 +587,12 @@ void ShareBox::showMenu(not_null<Ui::RpWidget*> parent) {
 		Ui::FillForwardOptions(
 			std::move(createView),
 			_forwardOptions,
-			[=](Ui::ForwardOptions value) { _forwardOptions = value; },
+			[=](Ui::ForwardOptions value) {
+				_forwardOptions = value;
+				auto &settings = AyuSettings::getInstance();
+				settings.setForwardDropNames(value.dropNames);
+				settings.setForwardDropCaptions(value.dropCaptions);
+			},
 			_menu->lifetime());
 
 		_menu->addSeparator();
@@ -636,6 +641,10 @@ void ShareBox::createButtons() {
 			= _descriptor.forwardOptions.sendersCount;
 		_forwardOptions.captionsCount
 			= _descriptor.forwardOptions.captionsCount;
+		_forwardOptions.dropNames
+			= AyuSettings::getInstance().forwardDropNames();
+		_forwardOptions.dropCaptions
+			= AyuSettings::getInstance().forwardDropCaptions();
 
 		send->setAcceptBoth();
 		send->clicks(
