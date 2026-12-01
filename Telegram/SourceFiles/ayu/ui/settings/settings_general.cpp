@@ -276,6 +276,12 @@ void BuildQoLToggles(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 		.getter = &AyuSettings::showMessageSeconds,
 		.setter = &AyuSettings::setShowMessageSeconds,
 	});
+	ayu.addSettingToggle({
+		.id = u"ayu/forwardWithoutQuote"_q,
+		.title = tr::ayu_ForwardWithoutQuote(),
+		.getter = &AyuSettings::forwardWithoutQuote,
+		.setter = &AyuSettings::setForwardWithoutQuote,
+	});
 
 	BuildShowPeerId(builder);
 

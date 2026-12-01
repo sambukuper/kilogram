@@ -771,6 +771,12 @@ void AyuSettings::setHideFastShare(bool val) {
 	save();
 }
 
+void AyuSettings::setForwardWithoutQuote(bool val) {
+	if (_forwardWithoutQuote.current() == val) return;
+	_forwardWithoutQuote = val;
+	save();
+}
+
 void AyuSettings::setReplaceBottomInfoWithIcons(bool val) {
 	if (_replaceBottomInfoWithIcons.current() == val) return;
 	_replaceBottomInfoWithIcons = val;
@@ -1170,6 +1176,7 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"callCustomDeafenSound", s._callCustomDeafenSound.current()},
 		{"simpleQuotesAndReplies", s._simpleQuotesAndReplies.current()},
 		{"hideFastShare", s._hideFastShare.current()},
+		{"forwardWithoutQuote", s._forwardWithoutQuote.current()},
 		{"replaceBottomInfoWithIcons", s._replaceBottomInfoWithIcons.current()},
 		{"deletedMark", s._deletedMark.current()},
 		{"editedMark", s._editedMark.current()},
@@ -1298,6 +1305,7 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 	s._callCustomDeafenSound = j.value("callCustomDeafenSound", defaults._callCustomDeafenSound.current());
 	s._simpleQuotesAndReplies = j.value("simpleQuotesAndReplies", defaults._simpleQuotesAndReplies.current());
 	s._hideFastShare = j.value("hideFastShare", defaults._hideFastShare.current());
+	s._forwardWithoutQuote = j.value("forwardWithoutQuote", defaults._forwardWithoutQuote.current());
 	s._replaceBottomInfoWithIcons = j.value("replaceBottomInfoWithIcons", defaults._replaceBottomInfoWithIcons.current());
 	s._deletedMark = j.value("deletedMark", defaults._deletedMark.current());
 	s._editedMark = j.value("editedMark", defaults._editedMark.current());
