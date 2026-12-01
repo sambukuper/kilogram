@@ -121,10 +121,12 @@ QString telegramFaqLink() {
 namespace {
 
 [[nodiscard]] QString CurrentVersionText(bool withCommit) {
-	auto result = QString::fromLatin1(AppForkVersionStr)
-		+ u" (Telegram "_q
-		+ QString::fromLatin1(AppVersionStr)
-		+ u")"_q;
+	auto result = QString::fromLatin1(AppForkVersionStr);
+	if (withCommit) {
+		result += u" (Telegram "_q
+			+ QString::fromLatin1(AppVersionStr)
+			+ u")"_q;
+	}
 	if (Core::BuildIsCanary) {
 		result += Core::CanaryVersionSuffix();
 	} else if (cAlphaVersion()) {
