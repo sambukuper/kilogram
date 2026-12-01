@@ -282,6 +282,12 @@ void BuildQoLToggles(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 		.getter = &AyuSettings::forwardWithoutQuote,
 		.setter = &AyuSettings::setForwardWithoutQuote,
 	});
+	ayu.addSettingToggle({
+		.id = u"ayu/localOnlyDrafts"_q,
+		.title = tr::ayu_LocalOnlyDrafts(),
+		.getter = &AyuSettings::localOnlyDrafts,
+		.setter = &AyuSettings::setLocalOnlyDrafts,
+	});
 
 	BuildShowPeerId(builder);
 

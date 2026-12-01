@@ -300,6 +300,7 @@ public:
 	[[nodiscard]] bool forwardWithoutQuote() const { return _forwardWithoutQuote.current(); }
 	[[nodiscard]] bool forwardDropNames() const { return _forwardDropNames.current(); }
 	[[nodiscard]] bool forwardDropCaptions() const { return _forwardDropCaptions.current(); }
+	[[nodiscard]] bool localOnlyDrafts() const { return _localOnlyDrafts.current(); }
 	[[nodiscard]] bool replaceBottomInfoWithIcons() const { return _replaceBottomInfoWithIcons.current(); }
 	[[nodiscard]] const QString &deletedMark() const { return _deletedMark.current(); }
 	[[nodiscard]] const QString &editedMark() const { return _editedMark.current(); }
@@ -399,6 +400,7 @@ public:
 	void setForwardWithoutQuote(bool val);
 	void setForwardDropNames(bool val);
 	void setForwardDropCaptions(bool val);
+	void setLocalOnlyDrafts(bool val);
 	void setReplaceBottomInfoWithIcons(bool val);
 	void setDeletedMark(const QString &val);
 	void setEditedMark(const QString &val);
@@ -543,6 +545,8 @@ public:
 	[[nodiscard]] rpl::producer<bool> forwardDropNamesChanges() const { return _forwardDropNames.changes(); }
 	[[nodiscard]] rpl::producer<bool> forwardDropCaptionsValue() const { return _forwardDropCaptions.value(); }
 	[[nodiscard]] rpl::producer<bool> forwardDropCaptionsChanges() const { return _forwardDropCaptions.changes(); }
+	[[nodiscard]] rpl::producer<bool> localOnlyDraftsValue() const { return _localOnlyDrafts.value(); }
+	[[nodiscard]] rpl::producer<bool> localOnlyDraftsChanges() const { return _localOnlyDrafts.changes(); }
 	[[nodiscard]] rpl::producer<bool> replaceBottomInfoWithIconsValue() const { return _replaceBottomInfoWithIcons.value(); }
 	[[nodiscard]] rpl::producer<bool> replaceBottomInfoWithIconsChanges() const { return _replaceBottomInfoWithIcons.changes(); }
 	[[nodiscard]] rpl::producer<QString> deletedMarkValue() const { return _deletedMark.value(); }
@@ -705,6 +709,7 @@ private:
 	rpl::variable<bool> _forwardWithoutQuote = false;
 	rpl::variable<bool> _forwardDropNames = false;
 	rpl::variable<bool> _forwardDropCaptions = false;
+	rpl::variable<bool> _localOnlyDrafts = false;
 	rpl::variable<bool> _replaceBottomInfoWithIcons = true;
 	rpl::variable<QString> _deletedMark = QString::fromUtf8("🧹");
 	rpl::variable<QString> _editedMark;
