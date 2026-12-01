@@ -288,6 +288,12 @@ void BuildQoLToggles(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 		.getter = &AyuSettings::localOnlyDrafts,
 		.setter = &AyuSettings::setLocalOnlyDrafts,
 	});
+	ayu.addSettingToggle({
+		.id = u"ayu/showMessageId"_q,
+		.title = tr::ayu_ShowMessageId(),
+		.getter = &AyuSettings::showMessageId,
+		.setter = &AyuSettings::setShowMessageId,
+	});
 
 	BuildShowPeerId(builder);
 

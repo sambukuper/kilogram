@@ -795,6 +795,12 @@ void AyuSettings::setLocalOnlyDrafts(bool val) {
 	save();
 }
 
+void AyuSettings::setShowMessageId(bool val) {
+	if (_showMessageId.current() == val) return;
+	_showMessageId = val;
+	save();
+}
+
 void AyuSettings::setReplaceBottomInfoWithIcons(bool val) {
 	if (_replaceBottomInfoWithIcons.current() == val) return;
 	_replaceBottomInfoWithIcons = val;
@@ -1198,6 +1204,7 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"forwardDropNames", s._forwardDropNames.current()},
 		{"forwardDropCaptions", s._forwardDropCaptions.current()},
 		{"localOnlyDrafts", s._localOnlyDrafts.current()},
+		{"showMessageId", s._showMessageId.current()},
 		{"replaceBottomInfoWithIcons", s._replaceBottomInfoWithIcons.current()},
 		{"deletedMark", s._deletedMark.current()},
 		{"editedMark", s._editedMark.current()},
@@ -1330,6 +1337,7 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 	s._forwardDropNames = j.value("forwardDropNames", defaults._forwardDropNames.current());
 	s._forwardDropCaptions = j.value("forwardDropCaptions", defaults._forwardDropCaptions.current());
 	s._localOnlyDrafts = j.value("localOnlyDrafts", defaults._localOnlyDrafts.current());
+	s._showMessageId = j.value("showMessageId", defaults._showMessageId.current());
 	s._replaceBottomInfoWithIcons = j.value("replaceBottomInfoWithIcons", defaults._replaceBottomInfoWithIcons.current());
 	s._deletedMark = j.value("deletedMark", defaults._deletedMark.current());
 	s._editedMark = j.value("editedMark", defaults._editedMark.current());

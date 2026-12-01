@@ -561,6 +561,9 @@ void BottomInfo::layoutDateText() {
 			marked.append(' ');
 		}
 		marked.append(full);
+		if (_data.messageId) {
+			marked.append(u" · "_q).append(QString::number(_data.messageId));
+		}
 		_authorEditedDate.setMarkedText(
 			st::msgDateTextStyle,
 			marked,
@@ -656,6 +659,9 @@ void BottomInfo::layoutDateText() {
 			})).append("  ");
 		}
 		marked.append(full);
+		if (_data.messageId) {
+			marked.append(u" · "_q).append(QString::number(_data.messageId));
+		}
 
 		_authorEditedDate.setMarkedText(
 			st::msgDateTextStyle,
@@ -779,6 +785,11 @@ BottomInfo::Data BottomInfoDataFromMessage(not_null<Message*> message) {
 	auto result = BottomInfo::Data();
 	result.date = message->dateTime();
 	result.effectId = item->effectId();
+	if (AyuSettings::getInstance().showMessageId()
+		&& !item->isLocal()
+		&& item->id.bare > 0) {
+		result.messageId = item->id.bare;
+	}
 	if (message->hasOutLayout()) {
 		result.flags |= Flag::OutLayout;
 	}

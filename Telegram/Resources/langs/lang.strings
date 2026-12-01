@@ -9766,3 +9766,4 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "ayu_ForwardWithoutQuote" = "Forward without quote";
 "ayu_ForwardToSavedMessages" = "Forward to Saved Messages";
 "ayu_LocalOnlyDrafts" = "Local-only drafts";
+"ayu_ShowMessageId" = "Show message ID";
