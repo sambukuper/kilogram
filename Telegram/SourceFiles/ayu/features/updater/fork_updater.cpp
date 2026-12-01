@@ -213,7 +213,7 @@ void startCheck(bool automatic) {
 	ensureManager();
 	setState(State::Checking);
 	d.reply = d.manager->get(makeRequest(kLatestReleaseUrl));
-	QObject::connect(d.reply, &QNetworkReply::finished, [=] {
+	QObject::connect(d.reply, &QNetworkReply::finished, [&] {
 		checkFinished(d.reply);
 	});
 }
@@ -274,7 +274,7 @@ void startDownload() {
 	ensureManager();
 	setState(State::Downloading);
 	d.reply = d.manager->get(makeRequest(d.downloadUrl));
-	QObject::connect(d.reply, &QNetworkReply::readyRead, [=] {
+	QObject::connect(d.reply, &QNetworkReply::readyRead, [&] {
 		if (d.reply) {
 			d.file.write(d.reply->readAll());
 		}
@@ -282,13 +282,12 @@ void startDownload() {
 	QObject::connect(
 		d.reply,
 		&QNetworkReply::downloadProgress,
-		[=](qint64 received, qint64 total) {
+		[&](qint64 received, qint64 total) {
 			if (total > 0) {
 				refreshStatus(int(received * 100 / total));
 			}
 		});
-	QObject::connect(d.reply, &QNetworkReply::finished, [=] {
-		auto &d = data();
+	QObject::connect(d.reply, &QNetworkReply::finished, [&] {
 		if (d.reply && d.reply->error() != QNetworkReply::NoError) {
 			d.reply->deleteLater();
 			d.reply = nullptr;
