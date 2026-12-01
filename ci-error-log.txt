@@ -1,217 +1,230 @@
-workflow: Windows. ref: refs/tags/v26.12.1 sha: dddacfac84eb11a6dbda6ab7b319ae7fbf984a19 run: 46526790784
+workflow: Windows. ref: refs/tags/v26.12.1 sha: f98ad36d2f152f8e967d8e87a798bff8676fe792 run: 46564491200
 === first errors ===
-1980:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\ui\settings\settings_general.cpp(488,17): error C2664: 'void FileDialog::GetOpenPath(QPointer<QWidget>,const QString &,const QString &,std::function<void (FileDialog::OpenResult &&)>,std::function<void (void)>)': cannot convert argument 1 from 'gsl::not_null<MainWindow *>' to 'QPointer<QWidget>' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-=== log lines 1940-2100 ===
-  2>Automatic RCC for Resources/qrc/emoji_7.qrc
-  4>Automatic RCC for Resources/qrc/telegram/export_rich.qrc
-  4>Automatic RCC for Resources/qrc/telegram/picker.qrc
-  4>Automatic RCC for Resources/qrc/telegram/telegram.qrc
-  1>Automatic RCC for Resources/qrc/ayu/ayu.qrc
-  1>Automatic RCC for Resources/qrc/emoji_1.qrc
-  1>Automatic RCC for Resources/qrc/emoji_2.qrc
-  2>Automatic RCC for shaders/shaders.qrc
-  1>Automatic RCC for Resources/qrc/emoji_3.qrc
-  2>Automatic RCC for models/models.qrc
-  3>Automatic RCC for Resources/qrc/telegram/export.qrc
-  4>Automatic RCC for Resources/qrc/telegram/sounds.qrc
-  Building Custom Rule C:/Users/runneradmin/TBuild/kilogram/Telegram/CMakeLists.txt
-  cmake_pch.cxx
-  mocs_compilation_Release.cpp
-  ayu_worker.cpp
-  ayu_url_handlers.cpp
-  ayu_state.cpp
-  ayu_settings.cpp
-  ayu_lang.cpp
-  ayu_infra.cpp
-  ayu_mapper.cpp
-  telegram_helpers.cpp
-  windows_utils.cpp
-  rc_manager.cpp
-  ayu_logo.cpp
-  toasts.cpp
-  ayu_userpic.cpp
-  ayu_profile_values.cpp
-  color_cut_quantizer.cpp
-  color_utils.cpp
-  palette.cpp
-  itunes_search.cpp
-  ayu_builder.cpp
-  settings_appearance.cpp
-  settings_ayu_utils.cpp
-  settings_chats.cpp
-  settings_general.cpp
-  settings_ayu.cpp
-  settings_filters.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\ui\settings\settings_general.cpp(488,17): error C2664: 'void FileDialog::GetOpenPath(QPointer<QWidget>,const QString &,const QString &,std::function<void (FileDialog::OpenResult &&)>,std::function<void (void)>)': cannot convert argument 1 from 'gsl::not_null<MainWindow *>' to 'QPointer<QWidget>' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/ayu/ui/settings/settings_general.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\ui\settings\settings_general.cpp(489,20):
-      No user-defined-conversion operator available that can perform this conversion, or the operator cannot be called
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\core\file_utilities.h(71,6):
-      see declaration of 'FileDialog::GetOpenPath'
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\ui\settings\settings_general.cpp(488,17):
-      while trying to match the argument list '(gsl::not_null<MainWindow *>, const QString, QString, Settings::`anonymous-namespace'::BuildCallHotkey::<lambda_6>::()::<lambda_2>::()::<lambda_1>)'
+3070:C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(227,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3073:C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(515,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3076:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(608,67): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3079:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_card_view.cpp(1850,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3101:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xmemory(1098,19): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3104:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\variant(395,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3107:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\range-v3\include\range\v3\algorithm\find_if.hpp(65,13): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3126:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\type_traits(131,29): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3129:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xhash(259,5): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3132:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\functional(854,29): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3135:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\memory(1725,80): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3142:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(2244,29): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3145:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\functional(878,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3148:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xutility(4666,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3151:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_iter_core.hpp(60,28): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3158:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\memory(3403,61): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3161:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\deque(1168,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3164:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\type_traits(1792,106): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3167:C:\Users\runneradmin\TBuild\Libraries\win64\Qt-6.11.2\include\QtCore\qsharedpointer_impl.h(488,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3175:C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(298,25): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+=== log lines 3030-3190 ===
+  chat_filters_tabs_strip.cpp
+  peer_bubble.cpp
+  countryinput.cpp
+  dynamic_thumbnails.cpp
+  filter_icons.cpp
+  filter_icon_panel.cpp
+  item_text_options.cpp
+  rows_scroll_cache.cpp
+  top_background_gradient.cpp
+  unread_badge.cpp
+  video_userpic_player.cpp
+  wallet_address.cpp
+  wallet_address_label.cpp
+  wallet_amount_field.cpp
+  wallet_amount_painter.cpp
+  wallet_api.cpp
+  wallet_card_colors.cpp
+  wallet_card_drag.cpp
+  wallet_card_editor.cpp
+  wallet_card_flight.cpp
+  wallet_card_float.cpp
+  wallet_card_foreground.cpp
+  wallet_card_look.cpp
+  wallet_card_space.cpp
+  wallet_card_stickers.cpp
+  wallet_card_transition.cpp
+  wallet_card_view.cpp
+  wallet_card_view_motion.cpp
+  wallet_chat_show.cpp
+  wallet_collectible_media.cpp
+  wallet_collectible_record.cpp
+  wallet_collectibles.cpp
+  wallet_collectibles_hint.cpp
+  wallet_collectibles_viewport.cpp
+  wallet_comment.cpp
+  wallet_content.cpp
+  wallet_custody.cpp
+  wallet_diamond_flight.cpp
+  wallet_engine.cpp
+  wallet_fiat.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(227,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_comment.cpp')
   
-  settings_other.cpp
-  settings_filters_list.cpp
-  per_dialog_filter.cpp
-  edit_filter.cpp
-  context_menu.cpp
-  menu_item_subtext.cpp
-  history_inner.cpp
-  history_section.cpp
-  edit_mark_box.cpp
-  font_selector.cpp
-  import_filters_box.cpp
-  theme_selector_box.cpp
-  message_shot_box.cpp
-  donate_qr_box.cpp
-  donate_info_box.cpp
-  plugin_info_box.cpp
-  image_view.cpp
-  icon_picker.cpp
-  avatar_corners_preview.cpp
-  message_preview.cpp
-  streamer_mode_win.cpp
-  streamer_mode.cpp
-  message_shot.cpp
-  call_hotkey.cpp
-  call_volume_adm_wrapper.cpp
-  call_volume_slider.cpp
-  message_shot_theme_state.cpp
-  ayu_forward.cpp
-  ayu_forward_rich.cpp
-  ayu_sync.cpp
-  ayu_translator.cpp
-  ayu_translate_provider.cpp
-  html_parser.cpp
-  google.cpp
-  yandex.cpp
-  base.cpp
-  filters_controller.cpp
-  filters_cache_controller.cpp
-  filters_utils.cpp
-  messages_storage.cpp
-  ayu_database.cpp
-  info_profile_music_button.cpp
-  api_attached_stickers.cpp
-  api_authorizations.cpp
-  api_blocked_peers.cpp
-  api_bot.cpp
-  api_chat_filters.cpp
-  api_chat_filters_remove_manager.cpp
-  api_chat_invite.cpp
-  api_chat_links.cpp
-  api_chat_participants.cpp
-  api_cloud_password.cpp
-  api_communities.cpp
-  data_search_calendar.cpp
-  api_common.cpp
-  api_confirm_phone.cpp
-  api_compose_with_ai.cpp
-  api_credits.cpp
-  api_credits_history_entry.cpp
-  api_earn.cpp
-  api_editing.cpp
-  api_global_privacy.cpp
-  api_hash.cpp
-  api_invite_links.cpp
-  api_media.cpp
-  api_messages_search.cpp
-  api_messages_search_merged.cpp
-  api_peer_colors.cpp
-  api_peer_photo.cpp
-  api_peer_search.cpp
-  api_polls.cpp
-  api_premium.cpp
-  api_premium_option.cpp
-  api_reactions_notify_settings.cpp
-  api_read_metrics.cpp
-  api_report.cpp
-  api_ringtones.cpp
-  api_self_destruct.cpp
-  api_send_progress.cpp
-  api_sending.cpp
-  api_sensitive_content.cpp
-  api_share_themes.cpp
-  api_single_message_search.cpp
-  api_statistics.cpp
-  api_statistics_data_deserialize.cpp
-  api_statistics_sender.cpp
-  api_stickers_creator.cpp
-  api_suggest_post.cpp
-  api_text_entities.cpp
-  api_rich_tasks.cpp
-  api_todo_lists.cpp
-  api_toggling_media.cpp
-  api_transcribes.cpp
-  api_unread_things.cpp
-  api_updates.cpp
-  api_user_names.cpp
-  api_user_privacy.cpp
-  api_views.cpp
-  api_websites.cpp
-  api_who_reacted.cpp
-  edit_filter_box.cpp
-  edit_filter_chats_list.cpp
-  edit_filter_chats_preview.cpp
-  edit_filter_links.cpp
-  add_bot_to_chat_box.cpp
-  add_participants_box.cpp
-  add_to_community_box.cpp
-  channel_ownership_transfer.cpp
-  choose_peer_box.cpp
-  community_box.cpp
-  community_pending_requests_box.cpp
-  create_managed_bot_box.cpp
-=== last 60 lines ===
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(515,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_collectibles.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(608,67): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_content.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_card_view.cpp(1850,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_card_view.cpp')
+  
+  wallet_gift_move_presentation.cpp
+  wallet_key_protection.cpp
+  wallet_move_to_gifts.cpp
+  wallet_onramp.cpp
+  wallet_own_card.cpp
+  wallet_palette.cpp
+  wallet_panel.cpp
+  wallet_phrase_shares.cpp
+  wallet_rates.cpp
+  wallet_send_preparation.cpp
+  wallet_session.cpp
+  wallet_session_deposit.cpp
+  wallet_session_gift_moves.cpp
+  wallet_session_waits.cpp
+  wallet_stream.cpp
+  wallet_ton_connect.cpp
+  wallet_ton_connect_box.cpp
+  wallet_ton_connect_claims.cpp
+  wallet_ton_connect_emulation.cpp
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xmemory(1098,19): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_ton_connect.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\variant(395,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_ton_connect_emulation.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\range-v3\include\range\v3\algorithm\find_if.hpp(65,13): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_session.cpp')
+  
+  wallet_ton_connect_link.cpp
+  wallet_ton_connect_login.cpp
+  wallet_ton_connect_request.cpp
+  wallet_ton_connect_request_box.cpp
+  wallet_transfer_messages.cpp
+  wallet_transfer_store.cpp
+  wallet_unlock.cpp
+  wallet_user_addresses.cpp
+  wallet_vault.cpp
+  wallet_window_transition.cpp
+  cable_box.cpp
+  cable_ceremony.cpp
+  webauthn_common.cpp
+  main_window.cpp
+  notifications_manager.cpp
+  notifications_manager_default.cpp
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\type_traits(131,29): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/notifications_manager_default.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xhash(259,5): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/main_window.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\functional(854,29): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/webauthn/webauthn_common.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\memory(1725,80): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/notifications_manager.cpp')
+  
+  notifications_utilities.cpp
+  section_widget.cpp
   window_adaptive.cpp
   window_chat_preview.cpp
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(2244,29): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/section_widget.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\functional(878,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/notifications_utilities.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xutility(4666,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_adaptive.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_iter_core.hpp(60,28): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_chat_preview.cpp')
+  
   window_chat_switch_process.cpp
   window_connecting_widget.cpp
   window_controller.cpp
   window_filters_favorite.cpp
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\memory(3403,61): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_filters_favorite.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\deque(1168,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_controller.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\type_traits(1792,106): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_connecting_widget.cpp')
+  
+C:\Users\runneradmin\TBuild\Libraries\win64\Qt-6.11.2\include\QtCore\qsharedpointer_impl.h(488,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_chat_switch_process.cpp')
+  
   window_filters_menu.cpp
   window_history_hider.cpp
   window_lock_widgets.cpp
   window_main_menu.cpp
   window_main_menu_helpers.cpp
-  window_media_preview.cpp
-  window_no_paid_token.cpp
-  window_peer_menu.cpp
-  window_restore_shell.cpp
-  window_saved_windows.cpp
-  window_separate_id.cpp
-  window_session_media.cpp
-  window_session_controller.cpp
-  window_session_controller_bot_forum.cpp
-  window_session_controller_contact.cpp
-  window_setup_email.cpp
-  window_text_drop.cpp
-  window_unlock_passcode_box.cpp
-  window_theme.cpp
-  window_theme_editor.cpp
-  window_theme_editor_block.cpp
-  window_theme_editor_box.cpp
-  window_theme_preview.cpp
-  window_theme_warning.cpp
-  window_themes_chat.cpp
-  window_themes_cloud_list.cpp
-  window_themes_embedded.cpp
-  window_themes_generate_name.cpp
-  apiwrap.cpp
-  logs.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(298,25): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_lock_widgets.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(350,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_main_menu_helpers.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(350,1):
+      This diagnostic occurred in the compiler generated function 'rpl::details::consumer_base<Value,Error,rpl::details::type_erased_handlers<Value,Error>>::consumer_base(const rpl::details::consumer_base<Value,Error,rpl::details::type_erased_handlers<Value,Error>> &)'
+          with
+          [
+              Value=Data::Flags<ChannelData::Restrictions,-1>::Change,
+              Error=rpl::no_error
+          ]
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(540,1):
+      see reference to function 'rpl::details::consumer_base<Value,Error,rpl::details::type_erased_handlers<Value,Error>>::consumer_base(const rpl::details::consumer_base<Value,Error,rpl::details::type_erased_handlers<Value,Error>> &)'
+          with
+          [
+=== last 60 lines ===
   main.cpp
   mainwidget.cpp
   mainwindow.cpp
   settings.cpp
   tray.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\themes\window_themes_chat.cpp(405,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/themes/window_themes_chat.cpp')
+  
   tray_accounts_menu_dummy.cpp
   qrc_ayu_Release.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\include_Release\S2QZPQTJF5\qrc_ayu_Release_CMAKE_.cpp(65609,37): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/S2QZPQTJF5/qrc_ayu_Release.cpp')
+  
   qrc_emoji_1_Release.cpp
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\variant(375,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/mainwindow.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\include_Release\U2UXUZ4CID\qrc_emoji_1_Release_CMAKE_.cpp(27025,8): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/U2UXUZ4CID/qrc_emoji_1_Release.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xmemory(978,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/mainwidget.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(625,18): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/tray.cpp')
+  
   qrc_emoji_2_Release.cpp
   qrc_emoji_3_Release.cpp
   qrc_emoji_4_Release.cpp
   qrc_emoji_5_Release.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\include_Release\U2UXUZ4CID\qrc_emoji_4_Release_CMAKE_.cpp(72001,22): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/U2UXUZ4CID/qrc_emoji_4_Release.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\include_Release\U2UXUZ4CID\qrc_emoji_5_Release_CMAKE_.cpp(72049,22): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/U2UXUZ4CID/qrc_emoji_5_Release.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\include_Release\U2UXUZ4CID\qrc_emoji_3_Release_CMAKE_.cpp(72193,22): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/U2UXUZ4CID/qrc_emoji_3_Release.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\include_Release\U2UXUZ4CID\qrc_emoji_2_Release_CMAKE_.cpp(76017,8): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/U2UXUZ4CID/qrc_emoji_2_Release.cpp')
+  
   qrc_emoji_6_Release.cpp
   qrc_emoji_7_Release.cpp
   qrc_emoji_8_Release.cpp
@@ -221,6 +234,12 @@ C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\ui\settings\settin
   qrc_export_rich_Release.cpp
   qrc_picker_Release.cpp
   qrc_telegram_Release.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\include_Release\U2UXUZ4CID\qrc_emoji_7_Release_CMAKE_.cpp(72711,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/U2UXUZ4CID/qrc_emoji_7_Release.cpp')
+  
   qrc_sounds_Release.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\include_Release\U2UXUZ4CID\qrc_emoji_6_Release_CMAKE_.cpp(91227,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
   qrc_shaders_Release.cpp
+  (compiling source file 'Telegram_autogen/U2UXUZ4CID/qrc_emoji_6_Release.cpp')
+  
   qrc_models_Release.cpp
