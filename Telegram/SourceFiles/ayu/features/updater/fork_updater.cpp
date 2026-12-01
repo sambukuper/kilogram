@@ -227,21 +227,24 @@ void downloadFinished() {
 		setState(State::Failed);
 		return;
 	}
-	if (d.digest.startsWith("sha256:")) {
-		auto file = QFile(downloadPath());
-		if (!file.open(QIODevice::ReadOnly)) {
-			setState(State::Failed);
-			return;
-		}
-		auto hash = QCryptographicHash(QCryptographicHash::Sha256);
-		hash.addData(&file);
-		file.close();
-		if (QString::fromLatin1(hash.result().toHex())
-			!= d.digest.mid(7).toLower()) {
-			QFile::remove(downloadPath());
-			setState(State::Failed);
-			return;
-		}
+	if (!d.digest.startsWith("sha256:")) {
+		QFile::remove(downloadPath());
+		setState(State::Failed);
+		return;
+	}
+	auto file = QFile(downloadPath());
+	if (!file.open(QIODevice::ReadOnly)) {
+		setState(State::Failed);
+		return;
+	}
+	auto hash = QCryptographicHash(QCryptographicHash::Sha256);
+	hash.addData(&file);
+	file.close();
+	if (QString::fromLatin1(hash.result().toHex())
+		!= d.digest.mid(7).toLower()) {
+		QFile::remove(downloadPath());
+		setState(State::Failed);
+		return;
 	}
 	setState(State::Ready);
 	if (d.fromAuto) {
