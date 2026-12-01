@@ -170,6 +170,10 @@ void checkFinished(QNetworkReply *reply) {
 		setState(State::Latest);
 		return;
 	}
+#ifdef Q_OS_MAC
+	setState(State::Latest);
+	return;
+#endif
 	auto url = QString();
 	auto digest = QString();
 	for (const auto &asset : root.value("assets").toArray()) {
