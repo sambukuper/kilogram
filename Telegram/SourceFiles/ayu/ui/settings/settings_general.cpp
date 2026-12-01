@@ -424,20 +424,19 @@ void BuildCallHotkey(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 				std::move(done));
 		};
 
-		button->addClickHandler([=] {
-			if (state->recording) {
-				stopRecording();
-			} else {
-				startRecording();
-			}
-		});
 		button->setAcceptBoth(true);
 		button->clicks(
 		) | rpl::on_next([=](Qt::MouseButton which) {
-			if (which == Qt::RightButton && !state->recording) {
-				state->shortcut = nullptr;
-				applyAndSave(nullptr);
-				state->shortcutText = QString();
+			if (which == Qt::RightButton) {
+				if (!state->recording) {
+					state->shortcut = nullptr;
+					applyAndSave(nullptr);
+					state->shortcutText = QString();
+				}
+			} else if (state->recording) {
+				stopRecording();
+			} else {
+				startRecording();
 			}
 		}, button->lifetime());
 	};
