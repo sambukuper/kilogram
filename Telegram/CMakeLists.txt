@@ -235,6 +235,8 @@ set(ayugram_files
         ayu/features/message_shot/message_shot.h
         ayu/features/call_hotkey/call_hotkey.cpp
         ayu/features/call_hotkey/call_hotkey.h
+        ayu/features/updater/fork_updater.cpp
+        ayu/features/updater/fork_updater.h
         ayu/features/call_volume/call_volume_adm_wrapper.cpp
         ayu/features/call_volume/call_volume_adm_wrapper.h
         ayu/features/call_volume/call_volume_slider.cpp

@@ -9,6 +9,7 @@
 #include "settings/sections/settings_main.h"
 #include "lang_auto.h"
 #include "ayu/ayu_settings.h"
+#include "ayu/features/updater/fork_updater.h"
 #include "ayu/ui/ayu_logo.h"
 #include "ayu/ui/settings/settings_appearance.h"
 #include "ayu/ui/settings/settings_ayu.h"
@@ -87,6 +88,18 @@ void BuildVersionInfo(SectionBuilder &builder) {
 				st::centeredBoxLabel),
 			.align = style::al_top,
 		};
+	});
+}
+
+void BuildUpdateCheck(SectionBuilder &builder) {
+	builder.addButton({
+		.id = u"ayu/checkForUpdates"_q,
+		.title = tr::ayu_CheckForUpdates(),
+		.st = &st::settingsButtonNoIcon,
+		.label = AyuFeatures::ForkUpdater::statusText(),
+		.onClick = [] {
+			AyuFeatures::ForkUpdater::buttonClicked();
+		},
 	});
 }
 
@@ -192,6 +205,7 @@ const auto kMeta = BuildHelper({
 	BuildLogo(builder);
 	builder.addSkip();
 	BuildVersionInfo(builder);
+	BuildUpdateCheck(builder);
 	BuildCategories(builder);
 	BuildLinks(builder);
 });
