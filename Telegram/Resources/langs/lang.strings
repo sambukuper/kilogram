@@ -9753,10 +9753,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "ayu_CallHotkeySection" = "Calls";
 "ayu_CallMuteHotkey" = "Microphone mute hotkey";
 "ayu_CallMuteHotkeyRecord" = "Press the key combination";
-"ayu_CallMuteHotkeyHint" = "While a call is active, pressing the hotkey toggles your microphone.";
+"ayu_CallMuteHotkeyHint" = "While a call is active, pressing the hotkey toggles your microphone. Right-click the hotkey field to remove the binding.";
 "ayu_CallDeafenHotkey" = "Deafen hotkey";
 "ayu_CallDeafenHotkeyRecord" = "Press the key combination";
-"ayu_CallDeafenHotkeyHint" = "While a call is active, pressing the hotkey silences incoming audio and mutes your microphone.";
+"ayu_CallDeafenHotkeyHint" = "While a call is active, pressing the hotkey silences incoming audio and mutes your microphone. Right-click the hotkey field to remove the binding.";
 "ayu_CallMuteSoundEnabled" = "Voice cue on mute / unmute";
 "ayu_CallMuteSoundVolume" = "Voice cue volume";
 "ayu_CallCustomMuteSound" = "Custom mute sound";

@@ -431,6 +431,15 @@ void BuildCallHotkey(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 				startRecording();
 			}
 		});
+		button->setAcceptBoth(true);
+		button->clicks(
+		) | rpl::on_next([=](Qt::MouseButton which) {
+			if (which == Qt::RightButton && !state->recording) {
+				state->shortcut = nullptr;
+				applyAndSave(nullptr);
+				state->shortcutText = QString();
+			}
+		}, button->lifetime());
 	};
 
 	if (base::GlobalShortcutsAvailable()) {
