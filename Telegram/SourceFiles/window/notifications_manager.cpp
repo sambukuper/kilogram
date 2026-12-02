@@ -336,6 +336,11 @@ System::SkipState System::skipNotification(
 			&& skipSentNotification(item, _sentPollVoteNotifications))) {
 		return { SkipState::Skip };
 	}
+	const auto &settings = AyuSettings::getInstance();
+	if (settings.quietHoursActive()
+		&& !settings.isQuietHoursException(int64(thread->peer()->id.value))) {
+		return { SkipState::Skip };
+	}
 	return computeSkipState(notification);
 }
 

@@ -24,9 +24,12 @@
 #include "settings/settings_common.h"
 #include "styles/style_menu_icons.h"
 #include "styles/style_settings.h"
+#include "styles/style_widgets.h"
 #include "ui/boxes/single_choice_box.h"
+#include "ui/layers/generic_box.h"
 #include "ui/toast/toast.h"
 #include "ui/widgets/buttons.h"
+#include "ui/widgets/fields/input_field.h"
 #include "ui/wrap/vertical_layout.h"
 #include "window/window_controller.h"
 #include "window/window_session_controller.h"
@@ -159,6 +162,59 @@ void BuildShowPeerId(SectionBuilder &builder) {
 	});
 }
 
+QString FormatQuietHoursTime(int minutes) {
+	return u"%1:%2"_q
+		.arg(minutes / 60, 2, 10, QChar(u'0'))
+		.arg(minutes % 60, 2, 10, QChar(u'0'));
+}
+
+void ShowQuietHoursTimeBox(
+		not_null<Window::SessionController*> controller,
+		bool start) {
+	const auto &settings = AyuSettings::getInstance();
+	const auto current = start
+		? settings.quietHoursStart()
+		: settings.quietHoursEnd();
+	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
+		box->setTitle(start
+			? tr::ayu_QuietHoursStart()
+			: tr::ayu_QuietHoursEnd());
+		const auto field = box->addRow(
+			object_ptr<Ui::InputField>(
+				box->verticalLayout(),
+				st::defaultInputField,
+				tr::ayu_QuietHoursTimeHint(),
+				FormatQuietHoursTime(current)),
+			st::settingsCheckboxPadding);
+		box->addButton(tr::lng_settings_save(), [=] {
+			const auto parts = field->getLastText().trimmed().split(u":"_q);
+			if (parts.size() != 2) {
+				return;
+			}
+			auto okHours = false;
+			auto okMinutes = false;
+			const auto hours = parts[0].toInt(&okHours);
+			const auto minutes = parts[1].toInt(&okMinutes);
+			if (!okHours || !okMinutes
+				|| hours < 0 || hours > 23
+				|| minutes < 0 || minutes > 59) {
+				return;
+			}
+			if (start) {
+				AyuSettings::getInstance().setQuietHoursStart(
+					hours * 60 + minutes);
+			} else {
+				AyuSettings::getInstance().setQuietHoursEnd(
+					hours * 60 + minutes);
+			}
+			box->closeBox();
+		});
+		box->addButton(tr::lng_cancel(), [=] {
+			box->closeBox();
+		});
+	}));
+}
+
 void BuildCallHotkey(SectionBuilder &builder, AyuSectionBuilder &ayu);
 
 void BuildQoLToggles(SectionBuilder &builder, AyuSectionBuilder &ayu) {
@@ -211,6 +267,35 @@ void BuildQoLToggles(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 		.title = tr::ayu_DisableNotificationsDelay(),
 		.getter = &AyuSettings::disableNotificationsDelay,
 		.setter = &AyuSettings::setDisableNotificationsDelay,
+	});
+
+	ayu.addSettingToggle({
+		.id = u"ayu/quietHours"_q,
+		.title = tr::ayu_QuietHours(),
+		.getter = &AyuSettings::quietHoursEnabled,
+		.setter = &AyuSettings::setQuietHoursEnabled,
+	});
+
+	builder.addButton({
+		.id = u"ayu/quietHoursStart"_q,
+		.title = tr::ayu_QuietHoursStart(),
+		.st = &st::settingsButtonNoIcon,
+		.label = settings->quietHoursStartValue(
+			) | rpl::map(FormatQuietHoursTime),
+		.onClick = [=] {
+			ShowQuietHoursTimeBox(controller, true);
+		},
+	});
+
+	builder.addButton({
+		.id = u"ayu/quietHoursEnd"_q,
+		.title = tr::ayu_QuietHoursEnd(),
+		.st = &st::settingsButtonNoIcon,
+		.label = settings->quietHoursEndValue(
+			) | rpl::map(FormatQuietHoursTime),
+		.onClick = [=] {
+			ShowQuietHoursTimeBox(controller, false);
+		},
 	});
 
 	ayu.addSectionDivider();

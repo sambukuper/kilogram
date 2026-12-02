@@ -290,6 +290,11 @@ public:
 	[[nodiscard]] bool materialSwitches() const { return _materialSwitches.current(); }
 	[[nodiscard]] bool removeMessageTail() const { return _removeMessageTail.current(); }
 	[[nodiscard]] bool disableNotificationsDelay() const { return _disableNotificationsDelay.current(); }
+	[[nodiscard]] bool quietHoursEnabled() const { return _quietHoursEnabled.current(); }
+	[[nodiscard]] int quietHoursStart() const { return _quietHoursStart.current(); }
+	[[nodiscard]] int quietHoursEnd() const { return _quietHoursEnd.current(); }
+	[[nodiscard]] bool quietHoursActive() const;
+	[[nodiscard]] bool isQuietHoursException(int64 peerId) const { return _quietHoursExceptions.contains(peerId); }
 	[[nodiscard]] bool localPremium() const { return _localPremium.current(); }
 	[[nodiscard]] bool showChannelReactions() const { return _showChannelReactions.current(); }
 	[[nodiscard]] bool showGroupReactions() const { return _showGroupReactions.current(); }
@@ -382,6 +387,10 @@ public:
 	void setMaterialSwitches(bool val);
 	void setRemoveMessageTail(bool val);
 	void setDisableNotificationsDelay(bool val);
+	void setQuietHoursEnabled(bool val);
+	void setQuietHoursStart(int val);
+	void setQuietHoursEnd(int val);
+	void setQuietHoursException(int64 peerId, bool val);
 	void setLocalPremium(bool val);
 	void setShowChannelReactions(bool val);
 	void setShowGroupReactions(bool val);
@@ -508,6 +517,8 @@ public:
 	[[nodiscard]] rpl::producer<bool> removeMessageTailChanges() const { return _removeMessageTail.changes(); }
 	[[nodiscard]] rpl::producer<bool> disableNotificationsDelayValue() const { return _disableNotificationsDelay.value(); }
 	[[nodiscard]] rpl::producer<bool> disableNotificationsDelayChanges() const { return _disableNotificationsDelay.changes(); }
+	[[nodiscard]] rpl::producer<int> quietHoursStartValue() const { return _quietHoursStart.value(); }
+	[[nodiscard]] rpl::producer<int> quietHoursEndValue() const { return _quietHoursEnd.value(); }
 	[[nodiscard]] rpl::producer<bool> localPremiumValue() const { return _localPremium.value(); }
 	[[nodiscard]] rpl::producer<bool> localPremiumChanges() const { return _localPremium.changes(); }
 	[[nodiscard]] rpl::producer<bool> showChannelReactionsValue() const { return _showChannelReactions.value(); }
@@ -695,6 +706,10 @@ private:
 	rpl::variable<bool> _materialSwitches = true;
 	rpl::variable<bool> _removeMessageTail = false;
 	rpl::variable<bool> _disableNotificationsDelay = false;
+	rpl::variable<bool> _quietHoursEnabled = false;
+	rpl::variable<int> _quietHoursStart = 23 * 60;
+	rpl::variable<int> _quietHoursEnd = 7 * 60;
+	std::unordered_set<int64> _quietHoursExceptions;
 	rpl::variable<bool> _localPremium = false;
 	rpl::variable<bool> _showChannelReactions = true;
 	rpl::variable<bool> _showGroupReactions = true;

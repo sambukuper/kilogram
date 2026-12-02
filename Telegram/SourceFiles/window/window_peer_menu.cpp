@@ -142,6 +142,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtWidgets/QApplication>
 
 // AyuGram includes
+#include "ayu/ayu_settings.h"
 #include "ayu/utils/telegram_helpers.h"
 #include "styles/style_ayu_icons.h"
 #include "ayu/ui/context_menu/context_menu.h"
@@ -599,6 +600,16 @@ void Filler::addToggleMuteSubmenu(bool addSeparator) {
 		return;
 	}
 	PeerMenuAddMuteSubmenuAction(_controller, _thread, _addAction);
+	const auto quietPeerId = int64(_thread->peer()->id.value);
+	const auto quietException = AyuSettings::getInstance().isQuietHoursException(quietPeerId);
+	_addAction(
+		tr::ayu_QuietHoursException(tr::now),
+		[=] {
+			AyuSettings::getInstance().setQuietHoursException(
+				quietPeerId,
+				!quietException);
+		},
+		quietException ? &st::menuIconUnmute : &st::menuIconMute);
 	if (addSeparator) {
 		_addAction(PeerMenuCallback::Args{ .isSeparator = true });
 	}

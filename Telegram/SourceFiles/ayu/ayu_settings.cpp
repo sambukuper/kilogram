@@ -675,6 +675,49 @@ void AyuSettings::setDisableNotificationsDelay(bool val) {
 	save();
 }
 
+void AyuSettings::setQuietHoursEnabled(bool val) {
+	if (_quietHoursEnabled.current() == val) return;
+	_quietHoursEnabled = val;
+	save();
+}
+
+void AyuSettings::setQuietHoursStart(int val) {
+	if (_quietHoursStart.current() == val) return;
+	_quietHoursStart = val;
+	save();
+}
+
+void AyuSettings::setQuietHoursEnd(int val) {
+	if (_quietHoursEnd.current() == val) return;
+	_quietHoursEnd = val;
+	save();
+}
+
+void AyuSettings::setQuietHoursException(int64 peerId, bool val) {
+	if (val) {
+		if (!_quietHoursExceptions.insert(peerId).second) return;
+	} else {
+		if (_quietHoursExceptions.erase(peerId) == 0) return;
+	}
+	save();
+}
+
+bool AyuSettings::quietHoursActive() const {
+	if (!_quietHoursEnabled.current()) {
+		return false;
+	}
+	const auto start = _quietHoursStart.current();
+	const auto end = _quietHoursEnd.current();
+	if (start == end) {
+		return false;
+	}
+	const auto now = QTime::currentTime();
+	const auto minutes = now.hour() * 60 + now.minute();
+	return (start < end)
+		? (minutes >= start && minutes < end)
+		: (minutes >= start || minutes < end);
+}
+
 void AyuSettings::setLocalPremium(bool val) {
 	if (_localPremium.current() == val) return;
 	_localPremium = val;
@@ -1186,6 +1229,10 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"materialSwitches", s._materialSwitches.current()},
 		{"removeMessageTail", s._removeMessageTail.current()},
 		{"disableNotificationsDelay", s._disableNotificationsDelay.current()},
+		{"quietHoursEnabled", s._quietHoursEnabled.current()},
+		{"quietHoursStart", s._quietHoursStart.current()},
+		{"quietHoursEnd", s._quietHoursEnd.current()},
+		{"quietHoursExceptions", s._quietHoursExceptions},
 		{"localPremium", s._localPremium.current()},
 		{"showChannelReactions", s._showChannelReactions.current()},
 		{"showGroupReactions", s._showGroupReactions.current()},
@@ -1319,6 +1366,10 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 	s._materialSwitches = j.value("materialSwitches", defaults._materialSwitches.current());
 	s._removeMessageTail = j.value("removeMessageTail", defaults._removeMessageTail.current());
 	s._disableNotificationsDelay = j.value("disableNotificationsDelay", defaults._disableNotificationsDelay.current());
+	s._quietHoursEnabled = j.value("quietHoursEnabled", defaults._quietHoursEnabled.current());
+	s._quietHoursStart = j.value("quietHoursStart", defaults._quietHoursStart.current());
+	s._quietHoursEnd = j.value("quietHoursEnd", defaults._quietHoursEnd.current());
+	s._quietHoursExceptions = j.value("quietHoursExceptions", defaults._quietHoursExceptions);
 	s._localPremium = j.value("localPremium", defaults._localPremium.current());
 	s._showChannelReactions = j.value("showChannelReactions", defaults._showChannelReactions.current());
 	s._showGroupReactions = j.value("showGroupReactions", defaults._showGroupReactions.current());

@@ -9405,6 +9405,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "ayu_HidePremiumStatuses" = "Hide Premium Statuses";
 "ayu_SmoothScroll" = "Smooth Scroll";
 "ayu_DisableNotificationsDelay" = "Disable Notify Delay";
+"ayu_QuietHours" = "Quiet Hours";
+"ayu_QuietHoursStart" = "Quiet Hours Start";
+"ayu_QuietHoursEnd" = "Quiet Hours End";
+"ayu_QuietHoursException" = "Always Notify During Quiet Hours";
+"ayu_QuietHoursTimeHint" = "HH:MM";
 "ayu_LocalPremium" = "Local Telegram Premium";
 "ayu_DisplayGhostStatus" = "Display Ghost Mode Status";
 "ayu_CopyUsernameAsLink" = "Copy Username as Link";
