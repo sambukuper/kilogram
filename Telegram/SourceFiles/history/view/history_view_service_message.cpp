@@ -34,6 +34,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 // AyuGram includes
 #include "ayu/ayu_settings.h"
+#include "ayu/ui/ayu_logo.h"
 #include "ayu/utils/telegram_helpers.h"
 #include "styles/style_ayu_styles.h"
 
@@ -1201,7 +1202,31 @@ void EmptyPainter::paint(
 		not_null<const Ui::ChatStyle*> st,
 		int width,
 		int height) {
+	const auto mascot = AyuAssets::mascotImage();
+	const auto drawMascotAbove = [&](int bubbleTop) {
+		if (mascot.isNull()) {
+			return;
+		}
+		const auto size = st::mascotImageSize;
+		const auto top = bubbleTop - st::mascotImageSkip - size;
+		if (top < 0) {
+			return;
+		}
+		PainterHighQualityEnabler hq(p);
+		p.drawImage(QRect((width - size) / 2, top, size, size), mascot);
+	};
 	if (_phrases.empty() && _text.isEmpty() && _header.isEmpty()) {
+		if (!mascot.isNull()) {
+			const auto size = st::mascotImageSize;
+			PainterHighQualityEnabler hq(p);
+			p.drawImage(
+				QRect(
+					(width - size) / 2,
+					(height - size) / 2,
+					size,
+					size),
+				mascot);
+		}
 		return;
 	}
 	if (_phrases.empty() && _text.isEmpty()) {
@@ -1216,6 +1241,7 @@ void EmptyPainter::paint(
 			(height - h) / 2,
 			w,
 			h);
+		drawMascotAbove(rect.top());
 		ServiceMessagePainter::PaintBubble(
 			p,
 			st->msgServiceBg(),
@@ -1268,6 +1294,7 @@ void EmptyPainter::paint(
 	const auto bubbleLeft = (width - bubbleWidth) / 2;
 	const auto bubbleTop = (height - bubbleHeight) / 2;
 
+	drawMascotAbove(bubbleTop);
 	ServiceMessagePainter::PaintBubble(
 		p,
 		st->msgServiceBg(),

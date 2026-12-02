@@ -49,6 +49,8 @@ QString appIcoPath();
 
 QImage loadPreview(const QString& name);
 
+QImage mascotImage();
+
 QString currentAppLogoName();
 QImage currentAppLogo();
 QImage currentAppLogoPad();

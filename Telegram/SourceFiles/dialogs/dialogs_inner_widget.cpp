@@ -114,6 +114,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 // AyuGram includes
 #include "ayu/ui/ayu_userpic.h"
+#include "ayu/ui/components/mascot_widget.h"
 #include "ayu/utils/telegram_helpers.h"
 #include "styles/style_ayu_icons.h"
 
@@ -5346,13 +5347,9 @@ void InnerWidget::refreshEmpty() {
 		_emptyList.create(this);
 		_emptyList->setVisible(isListVisible);
 
-		auto icon = ::Settings::CreateLottieIcon(
-			_emptyList,
-			{
-				.name = u"no_chats"_q,
-				.sizeOverride = st::normalBoxLottieSize,
-			});
-		_emptyList->add(std::move(icon.widget), style::al_top);
+		_emptyList->add(
+			object_ptr<MascotWidget>(_emptyList),
+			style::al_top);
 		Ui::AddSkip(_emptyList);
 		_emptyList->add(
 			object_ptr<Ui::FlatLabel>(
@@ -5360,9 +5357,6 @@ void InnerWidget::refreshEmpty() {
 				tr::lng_no_conversations(),
 				st::dialogEmptyButtonLabel),
 			style::al_top);
-		if (_state == WidgetState::Default) {
-			icon.animate(anim::repeat::once);
-		}
 		_emptyButton.create(
 			this,
 			tr::lng_no_conversations_button(),

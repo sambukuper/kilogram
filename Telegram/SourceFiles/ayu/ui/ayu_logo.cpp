@@ -104,6 +104,21 @@ QImage loadPreview(const QString &name) {
 	return CreateImage(name, Size(st::iconPickerIconSize), st::iconPickerImagePadding);
 }
 
+QImage mascotImage() {
+	static const auto result = [] {
+		const auto loaded = QImage(u":/gui/art/ayu/mascot.png"_q);
+		const auto side = int(st::mascotImageSize * style::DevicePixelRatio());
+		auto image = loaded.scaled(
+			side,
+			side,
+			Qt::KeepAspectRatio,
+			Qt::SmoothTransformation);
+		image.setDevicePixelRatio(style::DevicePixelRatio());
+		return image;
+	}();
+	return result;
+}
+
 QString currentAppLogoName() {
 	return LAST_LOADED_NAME;
 }
