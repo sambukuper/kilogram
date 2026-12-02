@@ -745,6 +745,12 @@ void AyuSettings::setRevealAllSpoilers(bool val) {
 	save();
 }
 
+void AyuSettings::setHideStoriesRow(bool val) {
+	if (_hideStoriesRow.current() == val) return;
+	_hideStoriesRow = val;
+	save();
+}
+
 void AyuSettings::setLocalPremium(bool val) {
 	if (_localPremium.current() == val) return;
 	_localPremium = val;
@@ -1267,6 +1273,7 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"quietHoursExceptions", s._quietHoursExceptions},
 		{"chatDownloadFolders", chatDownloadFolders},
 		{"revealAllSpoilers", s._revealAllSpoilers.current()},
+		{"hideStoriesRow", s._hideStoriesRow.current()},
 		{"localPremium", s._localPremium.current()},
 		{"showChannelReactions", s._showChannelReactions.current()},
 		{"showGroupReactions", s._showGroupReactions.current()},
@@ -1415,6 +1422,7 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 		}
 	}
 	s._revealAllSpoilers = j.value("revealAllSpoilers", defaults._revealAllSpoilers.current());
+	s._hideStoriesRow = j.value("hideStoriesRow", defaults._hideStoriesRow.current());
 	s._localPremium = j.value("localPremium", defaults._localPremium.current());
 	s._showChannelReactions = j.value("showChannelReactions", defaults._showChannelReactions.current());
 	s._showGroupReactions = j.value("showGroupReactions", defaults._showGroupReactions.current());

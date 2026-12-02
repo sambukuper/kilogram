@@ -238,6 +238,13 @@ void BuildQoLToggles(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 	});
 
 	ayu.addSettingToggle({
+		.id = u"ayu/hideStoriesRow"_q,
+		.title = tr::ayu_HideStoriesRow(),
+		.getter = &AyuSettings::hideStoriesRow,
+		.setter = &AyuSettings::setHideStoriesRow,
+	});
+
+	ayu.addSettingToggle({
 		.id = u"ayu/disableOpenLinkWarning"_q,
 		.title = tr::ayu_DisableOpenLinkWarning(),
 		.getter = &AyuSettings::disableOpenLinkWarning,

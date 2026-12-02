@@ -2986,7 +2986,7 @@ void Widget::updateStoriesVisibility() {
 	}
 
 	const auto &settings = AyuSettings::getInstance();
-	if (settings.disableStories()) {
+	if (settings.disableStories() || settings.hideStoriesRow()) {
 		_stories->setVisible(false);
 		return;
 	}
