@@ -121,6 +121,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "data/data_peer_values.h"
 #include "dialogs/dialogs_key.h"
 #include "core/application.h"
+#include "core/file_utilities.h"
 #include "core/ui_integration.h"
 #include "export/export_manager.h"
 #include "boxes/peers/edit_participants_box.h"
@@ -610,6 +611,35 @@ void Filler::addToggleMuteSubmenu(bool addSeparator) {
 				!quietException);
 		},
 		quietException ? &st::menuIconUnmute : &st::menuIconMute);
+	const auto downloadFolder = AyuSettings::getInstance().chatDownloadFolder(quietPeerId);
+	if (downloadFolder.isEmpty()) {
+		const auto controller = _controller;
+		_addAction(
+			tr::ayu_ChatDownloadFolderSet(tr::now),
+			[=] {
+				FileDialog::GetFolder(
+					controller->window().widget().get(),
+					tr::lng_download_path_choose(tr::now),
+					Core::App().settings().downloadPath(),
+					[=](QString &&result) {
+						if (!result.isEmpty()) {
+							AyuSettings::getInstance().setChatDownloadFolder(
+								quietPeerId,
+								result);
+						}
+					});
+			},
+			&st::menuIconDownload);
+	} else {
+		_addAction(
+			tr::ayu_ChatDownloadFolderReset(tr::now),
+			[=] {
+				AyuSettings::getInstance().setChatDownloadFolder(
+					quietPeerId,
+					QString());
+			},
+			&st::menuIconClear);
+	}
 	if (addSeparator) {
 		_addAction(PeerMenuCallback::Args{ .isSeparator = true });
 	}

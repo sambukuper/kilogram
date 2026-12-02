@@ -718,6 +718,27 @@ bool AyuSettings::quietHoursActive() const {
 		: (minutes >= start || minutes < end);
 }
 
+QString AyuSettings::chatDownloadFolder(int64 peerId) const {
+	const auto i = _chatDownloadFolders.find(peerId);
+	return (i != end(_chatDownloadFolders)) ? i->second : QString();
+}
+
+void AyuSettings::setChatDownloadFolder(int64 peerId, const QString &path) {
+	if (path.isEmpty()) {
+		if (_chatDownloadFolders.erase(peerId) == 0) return;
+	} else {
+		const auto normalized = path.endsWith('/') ? path : (path + '/');
+		const auto i = _chatDownloadFolders.find(peerId);
+		if (i != end(_chatDownloadFolders)) {
+			if (i->second == normalized) return;
+			i->second = normalized;
+		} else {
+			_chatDownloadFolders.emplace(peerId, normalized);
+		}
+	}
+	save();
+}
+
 void AyuSettings::setLocalPremium(bool val) {
 	if (_localPremium.current() == val) return;
 	_localPremium = val;
@@ -1202,6 +1223,11 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		ghostAccounts[std::to_string(key)] = *value;
 	}
 
+	auto chatDownloadFolders = nlohmann::json::object();
+	for (const auto &[key, value] : s._chatDownloadFolders) {
+		chatDownloadFolders[std::to_string(key)] = value;
+	}
+
 	j = nlohmann::json{
 		{"ghostModeSettings", ghostAccounts},
 		{"useGlobalGhostMode", s._useGlobalGhostMode.current()},
@@ -1233,6 +1259,7 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"quietHoursStart", s._quietHoursStart.current()},
 		{"quietHoursEnd", s._quietHoursEnd.current()},
 		{"quietHoursExceptions", s._quietHoursExceptions},
+		{"chatDownloadFolders", chatDownloadFolders},
 		{"localPremium", s._localPremium.current()},
 		{"showChannelReactions", s._showChannelReactions.current()},
 		{"showGroupReactions", s._showGroupReactions.current()},
@@ -1370,6 +1397,16 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 	s._quietHoursStart = j.value("quietHoursStart", defaults._quietHoursStart.current());
 	s._quietHoursEnd = j.value("quietHoursEnd", defaults._quietHoursEnd.current());
 	s._quietHoursExceptions = j.value("quietHoursExceptions", defaults._quietHoursExceptions);
+
+	if (j.contains("chatDownloadFolders") && j["chatDownloadFolders"].is_object()) {
+		s._chatDownloadFolders.clear();
+		for (auto &[key, value] : j["chatDownloadFolders"].items()) {
+			try {
+				s._chatDownloadFolders[std::stoll(key)] = value.get<QString>();
+			} catch (...) {
+			}
+		}
+	}
 	s._localPremium = j.value("localPremium", defaults._localPremium.current());
 	s._showChannelReactions = j.value("showChannelReactions", defaults._showChannelReactions.current());
 	s._showGroupReactions = j.value("showGroupReactions", defaults._showGroupReactions.current());

@@ -48,6 +48,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtCore/QMimeDatabase>
 #include <QtCore/QtEndian>
 
+// AyuGram includes
+#include "ayu/ayu_settings.h"
+
 namespace {
 
 constexpr auto kDefaultCoverThumbnailSize = 100;
@@ -126,7 +129,8 @@ QString FileNameUnsafe(
 		const QString &prefix,
 		QString name,
 		bool savingAs,
-		const QDir &dir) {
+		const QDir &dir,
+		PeerData *peer) {
 	name = base::FileNameFromUserString(name);
 	const auto toDirectory = !savingAs && (dir.path() != u"."_q);
 	if (savingAs
@@ -175,6 +179,13 @@ QString FileNameUnsafe(
 	}
 
 	auto path = [&] {
+		if (peer) {
+			const auto folder = AyuSettings::getInstance().chatDownloadFolder(
+				int64(peer->id.value));
+			if (!folder.isEmpty()) {
+				return folder;
+			}
+		}
 		const auto path = Core::App().settings().downloadPath();
 		if (path.isEmpty()) {
 			return File::DefaultDownloadPath(session);
@@ -218,7 +229,8 @@ QString FileNameForSave(
 		const QString &prefix,
 		QString name,
 		bool savingAs,
-		const QDir &dir) {
+		const QDir &dir,
+		PeerData *peer) {
 	const auto result = FileNameUnsafe(
 		session,
 		title,
@@ -226,7 +238,8 @@ QString FileNameForSave(
 		prefix,
 		name,
 		savingAs,
-		dir);
+		dir,
+		peer);
 #ifdef Q_OS_WIN
 	const auto lower = result.trimmed().toLower();
 	const auto kBadExtensions = { u".lnk"_q, u".scf"_q };
@@ -244,7 +257,8 @@ QString DocumentFileNameForSave(
 		not_null<const DocumentData*> data,
 		bool forceSavingAs,
 		const QString &already,
-		const QDir &dir) {
+		const QDir &dir,
+		PeerData *peer) {
 	const auto toDirectory = !forceSavingAs && (dir.path() != u"."_q);
 	const auto alreadySavingFilename = data->loadingFilePath();
 	if (!alreadySavingFilename.isEmpty()
@@ -299,7 +313,8 @@ QString DocumentFileNameForSave(
 		prefix,
 		name,
 		forceSavingAs,
-		dir);
+		dir,
+		peer);
 }
 
 Data::FileOrigin StickerData::setOrigin() const {
