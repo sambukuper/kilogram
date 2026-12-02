@@ -525,6 +525,12 @@ public:
 	[[nodiscard]] rpl::producer<bool> disableNotificationsDelayChanges() const { return _disableNotificationsDelay.changes(); }
 	[[nodiscard]] rpl::producer<int> quietHoursStartValue() const { return _quietHoursStart.value(); }
 	[[nodiscard]] rpl::producer<int> quietHoursEndValue() const { return _quietHoursEnd.value(); }
+	[[nodiscard]] rpl::producer<bool> quietHoursEnabledValue() const { return _quietHoursEnabled.value(); }
+	[[nodiscard]] rpl::producer<bool> quietHoursEnabledChanges() const { return _quietHoursEnabled.changes(); }
+	[[nodiscard]] rpl::producer<bool> revealAllSpoilersValue() const { return _revealAllSpoilers.value(); }
+	[[nodiscard]] rpl::producer<bool> revealAllSpoilersChanges() const { return _revealAllSpoilers.changes(); }
+	[[nodiscard]] rpl::producer<bool> hideStoriesRowValue() const { return _hideStoriesRow.value(); }
+	[[nodiscard]] rpl::producer<bool> hideStoriesRowChanges() const { return _hideStoriesRow.changes(); }
 	[[nodiscard]] rpl::producer<bool> localPremiumValue() const { return _localPremium.value(); }
 	[[nodiscard]] rpl::producer<bool> localPremiumChanges() const { return _localPremium.changes(); }
 	[[nodiscard]] rpl::producer<bool> showChannelReactionsValue() const { return _showChannelReactions.value(); }

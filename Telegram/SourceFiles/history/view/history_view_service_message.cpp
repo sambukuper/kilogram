@@ -1203,30 +1203,28 @@ void EmptyPainter::paint(
 		int width,
 		int height) {
 	const auto mascot = AyuAssets::mascotImage();
-	const auto drawMascotAbove = [&](int bubbleTop) {
+	const auto drawMascot = [&](const QRect &rect) {
 		if (mascot.isNull()) {
 			return;
 		}
+		PainterHighQualityEnabler hq(p);
+		p.drawImage(rect, mascot);
+	};
+	const auto drawMascotAbove = [&](int bubbleTop) {
 		const auto size = st::mascotImageSize;
 		const auto top = bubbleTop - st::mascotImageSkip - size;
 		if (top < 0) {
 			return;
 		}
-		PainterHighQualityEnabler hq(p);
-		p.drawImage(QRect((width - size) / 2, top, size, size), mascot);
+		drawMascot(QRect((width - size) / 2, top, size, size));
 	};
 	if (_phrases.empty() && _text.isEmpty() && _header.isEmpty()) {
-		if (!mascot.isNull()) {
-			const auto size = st::mascotImageSize;
-			PainterHighQualityEnabler hq(p);
-			p.drawImage(
-				QRect(
-					(width - size) / 2,
-					(height - size) / 2,
-					size,
-					size),
-				mascot);
-		}
+		const auto size = st::mascotImageSize;
+		drawMascot(QRect(
+			(width - size) / 2,
+			(height - size) / 2,
+			size,
+			size));
 		return;
 	}
 	if (_phrases.empty() && _text.isEmpty()) {

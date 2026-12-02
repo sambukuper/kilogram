@@ -601,17 +601,17 @@ void Filler::addToggleMuteSubmenu(bool addSeparator) {
 		return;
 	}
 	PeerMenuAddMuteSubmenuAction(_controller, _thread, _addAction);
-	const auto quietPeerId = int64(_thread->peer()->id.value);
-	const auto quietException = AyuSettings::getInstance().isQuietHoursException(quietPeerId);
+	const auto peerId = int64(_thread->peer()->id.value);
+	const auto quietException = AyuSettings::getInstance().isQuietHoursException(peerId);
 	_addAction(
 		tr::ayu_QuietHoursException(tr::now),
 		[=] {
 			AyuSettings::getInstance().setQuietHoursException(
-				quietPeerId,
+				peerId,
 				!quietException);
 		},
 		quietException ? &st::menuIconUnmute : &st::menuIconMute);
-	const auto downloadFolder = AyuSettings::getInstance().chatDownloadFolder(quietPeerId);
+	const auto downloadFolder = AyuSettings::getInstance().chatDownloadFolder(peerId);
 	if (downloadFolder.isEmpty()) {
 		const auto controller = _controller;
 		_addAction(
@@ -624,7 +624,7 @@ void Filler::addToggleMuteSubmenu(bool addSeparator) {
 					[=](QString &&result) {
 						if (!result.isEmpty()) {
 							AyuSettings::getInstance().setChatDownloadFolder(
-								quietPeerId,
+								peerId,
 								result);
 						}
 					});
@@ -635,7 +635,7 @@ void Filler::addToggleMuteSubmenu(bool addSeparator) {
 			tr::ayu_ChatDownloadFolderReset(tr::now),
 			[=] {
 				AyuSettings::getInstance().setChatDownloadFolder(
-					quietPeerId,
+					peerId,
 					QString());
 			},
 			&st::menuIconClear);
