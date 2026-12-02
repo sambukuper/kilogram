@@ -9412,6 +9412,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "ayu_QuietHoursTimeHint" = "HH:MM";
 "ayu_ChatDownloadFolderSet" = "Set Download Folder";
 "ayu_ChatDownloadFolderReset" = "Reset Download Folder";
+"ayu_RevealAllSpoilers" = "Reveal All Spoilers";
 "ayu_LocalPremium" = "Local Telegram Premium";
 "ayu_DisplayGhostStatus" = "Display Ghost Mode Status";
 "ayu_CopyUsernameAsLink" = "Copy Username as Link";

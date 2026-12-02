@@ -739,6 +739,12 @@ void AyuSettings::setChatDownloadFolder(int64 peerId, const QString &path) {
 	save();
 }
 
+void AyuSettings::setRevealAllSpoilers(bool val) {
+	if (_revealAllSpoilers.current() == val) return;
+	_revealAllSpoilers = val;
+	save();
+}
+
 void AyuSettings::setLocalPremium(bool val) {
 	if (_localPremium.current() == val) return;
 	_localPremium = val;
@@ -1260,6 +1266,7 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"quietHoursEnd", s._quietHoursEnd.current()},
 		{"quietHoursExceptions", s._quietHoursExceptions},
 		{"chatDownloadFolders", chatDownloadFolders},
+		{"revealAllSpoilers", s._revealAllSpoilers.current()},
 		{"localPremium", s._localPremium.current()},
 		{"showChannelReactions", s._showChannelReactions.current()},
 		{"showGroupReactions", s._showGroupReactions.current()},
@@ -1407,6 +1414,7 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 			}
 		}
 	}
+	s._revealAllSpoilers = j.value("revealAllSpoilers", defaults._revealAllSpoilers.current());
 	s._localPremium = j.value("localPremium", defaults._localPremium.current());
 	s._showChannelReactions = j.value("showChannelReactions", defaults._showChannelReactions.current());
 	s._showGroupReactions = j.value("showGroupReactions", defaults._showGroupReactions.current());

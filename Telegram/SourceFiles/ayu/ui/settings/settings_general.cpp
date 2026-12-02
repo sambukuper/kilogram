@@ -298,6 +298,13 @@ void BuildQoLToggles(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 		},
 	});
 
+	ayu.addSettingToggle({
+		.id = u"ayu/revealAllSpoilers"_q,
+		.title = tr::ayu_RevealAllSpoilers(),
+		.getter = &AyuSettings::revealAllSpoilers,
+		.setter = &AyuSettings::setRevealAllSpoilers,
+	});
+
 	ayu.addSectionDivider();
 
 	const auto zalgoButton = builder.addButton({

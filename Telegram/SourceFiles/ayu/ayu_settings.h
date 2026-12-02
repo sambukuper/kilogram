@@ -296,6 +296,7 @@ public:
 	[[nodiscard]] bool quietHoursActive() const;
 	[[nodiscard]] bool isQuietHoursException(int64 peerId) const { return _quietHoursExceptions.contains(peerId); }
 	[[nodiscard]] QString chatDownloadFolder(int64 peerId) const;
+	[[nodiscard]] bool revealAllSpoilers() const { return _revealAllSpoilers.current(); }
 	[[nodiscard]] bool localPremium() const { return _localPremium.current(); }
 	[[nodiscard]] bool showChannelReactions() const { return _showChannelReactions.current(); }
 	[[nodiscard]] bool showGroupReactions() const { return _showGroupReactions.current(); }
@@ -393,6 +394,7 @@ public:
 	void setQuietHoursEnd(int val);
 	void setQuietHoursException(int64 peerId, bool val);
 	void setChatDownloadFolder(int64 peerId, const QString &path);
+	void setRevealAllSpoilers(bool val);
 	void setLocalPremium(bool val);
 	void setShowChannelReactions(bool val);
 	void setShowGroupReactions(bool val);
@@ -713,6 +715,7 @@ private:
 	rpl::variable<int> _quietHoursEnd = 7 * 60;
 	std::unordered_set<int64> _quietHoursExceptions;
 	std::map<int64, QString> _chatDownloadFolders;
+	rpl::variable<bool> _revealAllSpoilers = false;
 	rpl::variable<bool> _localPremium = false;
 	rpl::variable<bool> _showChannelReactions = true;
 	rpl::variable<bool> _showGroupReactions = true;

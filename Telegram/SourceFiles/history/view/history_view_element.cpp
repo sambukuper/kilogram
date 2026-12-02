@@ -1329,6 +1329,9 @@ Element::Element(
 		}
 	}
 	refreshEphemeralBadge();
+	if (AyuSettings::getInstance().revealAllSpoilers()) {
+		revealSpoilers();
+	}
 }
 
 bool Element::embedReactionsInBubble() const {
@@ -2462,6 +2465,9 @@ void Element::setTextWithLinks(
 		history()->session().data().registerFormattedDateUpdate(next, this);
 	}
 	invalidateTextSizeCache();
+	if (AyuSettings::getInstance().revealAllSpoilers()) {
+		revealSpoilers();
+	}
 }
 
 void Element::validateTextSkipBlock(bool has, int width, int height) {
