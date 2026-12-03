@@ -223,8 +223,18 @@ jobs:
             ${{ env.LibrariesPath }}\cache_keys\[qQ]t[_-]*
           key: ${{ runner.OS }}-x64-qt-${{ env.CMAKE_CONFIG }}-${{ env.CACHE_KEY }}
 
+      - name: Enlarge pagefile.
+        if: env.ONLY_CACHE == 'false'
+        uses: al-cheb/configure-pagefile-action@v1.4
+        with:
+          minimum-size: 32768
+          maximum-size: 65536
+          disk-root: "C:"
+
       - name: KiloGram build.
         if: env.ONLY_CACHE == 'false'
+        env:
+          CL: /MP2
         run: |
           cd %TBUILD%\%REPO_NAME%\Telegram
 
