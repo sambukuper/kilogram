@@ -788,6 +788,41 @@ void AyuSettings::setLocalPeerNote(int64 peerId, const QString &note) {
 	save();
 }
 
+namespace {
+
+QString MessageMarkKey(int64 peerId, int64 msgId) {
+	return QString::number(peerId) + ':' + QString::number(msgId);
+}
+
+} // namespace
+
+AyuSettings::MessageMark AyuSettings::messageMark(
+		int64 peerId,
+		int64 msgId) const {
+	const auto i = _messageMarks.find(MessageMarkKey(peerId, msgId));
+	return (i != end(_messageMarks)) ? i->second : MessageMark();
+}
+
+void AyuSettings::setMessageMark(
+		int64 peerId,
+		int64 msgId,
+		const MessageMark &mark) {
+	const auto key = MessageMarkKey(peerId, msgId);
+	if (mark.tags.isEmpty() && mark.note.isEmpty()) {
+		if (_messageMarks.erase(key) == 0) return;
+	} else {
+		const auto i = _messageMarks.find(key);
+		if (i != end(_messageMarks)) {
+			if (i->second.tags == mark.tags
+				&& i->second.note == mark.note) return;
+			i->second = mark;
+		} else {
+			_messageMarks.emplace(key, mark);
+		}
+	}
+	save();
+}
+
 void AyuSettings::setRevealAllSpoilers(bool val) {
 	if (_revealAllSpoilers.current() == val) return;
 	_revealAllSpoilers = val;
@@ -1299,6 +1334,14 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		localPeerNotes[std::to_string(key)] = value;
 	}
 
+	auto messageMarks = nlohmann::json::object();
+	for (const auto &[key, value] : s._messageMarks) {
+		messageMarks[key.toStdString()] = nlohmann::json{
+			{"tags", value.tags},
+			{"note", value.note},
+		};
+	}
+
 	j = nlohmann::json{
 		{"ghostModeSettings", ghostAccounts},
 		{"useGlobalGhostMode", s._useGlobalGhostMode.current()},
@@ -1333,6 +1376,7 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"chatDownloadFolders", chatDownloadFolders},
 		{"localNicknames", localNicknames},
 		{"localPeerNotes", localPeerNotes},
+		{"messageMarks", messageMarks},
 		{"revealAllSpoilers", s._revealAllSpoilers.current()},
 		{"hideStoriesRow", s._hideStoriesRow.current()},
 		{"localPremium", s._localPremium.current()},
@@ -1498,6 +1542,18 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 				s._localPeerNotes[std::stoll(key)] = value.get<QString>();
 			} catch (...) {
 			}
+		}
+	}
+	if (j.contains("messageMarks") && j["messageMarks"].is_object()) {
+		s._messageMarks.clear();
+		for (auto &[key, value] : j["messageMarks"].items()) {
+			if (!value.is_object()) {
+				continue;
+			}
+			s._messageMarks[QString::fromStdString(key)] = AyuSettings::MessageMark{
+				.tags = value.value("tags", QString()),
+				.note = value.value("note", QString()),
+			};
 		}
 	}
 	s._revealAllSpoilers = j.value("revealAllSpoilers", defaults._revealAllSpoilers.current());

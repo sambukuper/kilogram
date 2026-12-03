@@ -60,6 +60,7 @@ public:
 		QString author;
 		EffectId effectId = 0;
 		int64 messageId = 0;
+		QString tags;
 		int64 tonStake = 0;
 		int stars = 0;
 		TimeId scheduleRepeatPeriod = 0;

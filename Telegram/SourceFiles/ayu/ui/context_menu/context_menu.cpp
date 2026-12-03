@@ -42,8 +42,12 @@
 #include "styles/style_layers.h"
 #include "styles/style_menu_icons.h"
 #include "ui/boxes/confirm_box.h"
+#include "ui/layers/generic_box.h"
+#include "ui/widgets/fields/input_field.h"
 #include "ui/widgets/popup_menu.h"
 #include "ui/widgets/menu/menu_add_action_callback_factory.h"
+#include "styles/style_settings.h"
+#include "styles/style_widgets.h"
 #include "window/window_peer_menu.h"
 #include "window/window_session_controller.h"
 
@@ -899,6 +903,59 @@ void AddRepeatMessageAction(not_null<Ui::PopupMenu*> menu, HistoryItem *item, Hi
 			}
 		},
 		&st::ayuRepeatMenuIcon);
+}
+
+void ShowMessageMarkBox(
+		not_null<Window::SessionController*> controller,
+		not_null<HistoryItem*> item) {
+	const auto peerId = int64(item->history()->peer->id.value);
+	const auto msgId = item->id.bare;
+	const auto mark = AyuSettings::getInstance().messageMark(peerId, msgId);
+	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
+		box->setTitle(tr::ayu_MessageMark());
+		const auto tags = box->addRow(
+			object_ptr<Ui::InputField>(
+				box->verticalLayout(),
+				st::defaultInputField,
+				tr::ayu_MessageMarkTags(),
+				mark.tags),
+			st::settingsCheckboxPadding);
+		const auto note = box->addRow(
+			object_ptr<Ui::InputField>(
+				box->verticalLayout(),
+				st::defaultInputField,
+				tr::ayu_MessageMarkNote(),
+				mark.note),
+			st::settingsCheckboxPadding);
+		box->addButton(tr::lng_settings_save(), [=] {
+			AyuSettings::getInstance().setMessageMark(
+				peerId,
+				msgId,
+				AyuSettings::MessageMark{
+					.tags = tags->getLastText().trimmed(),
+					.note = note->getLastText().trimmed(),
+				});
+			box->closeBox();
+		});
+		box->addButton(tr::lng_cancel(), [=] {
+			box->closeBox();
+		});
+	}));
+}
+
+void AddMessageMarkAction(
+		not_null<Ui::PopupMenu*> menu,
+		not_null<Window::SessionController*> controller,
+		HistoryItem *item) {
+	if (!item || item->isLocal() || item->isService()) {
+		return;
+	}
+	menu->addAction(
+		tr::ayu_MessageMark(tr::now),
+		[=] {
+			ShowMessageMarkBox(controller, item);
+		},
+		&st::menuIconEdit);
 }
 
 void AddReadUntilAction(not_null<Ui::PopupMenu*> menu, HistoryItem *item) {

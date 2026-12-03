@@ -564,6 +564,9 @@ void BottomInfo::layoutDateText() {
 		if (_data.messageId) {
 			marked.append(u" · "_q).append(QString::number(_data.messageId));
 		}
+		if (!_data.tags.isEmpty()) {
+			marked.append(u" · "_q).append(_data.tags);
+		}
 		_authorEditedDate.setMarkedText(
 			st::msgDateTextStyle,
 			marked,
@@ -661,6 +664,9 @@ void BottomInfo::layoutDateText() {
 		marked.append(full);
 		if (_data.messageId) {
 			marked.append(u" · "_q).append(QString::number(_data.messageId));
+		}
+		if (!_data.tags.isEmpty()) {
+			marked.append(u" · "_q).append(_data.tags);
 		}
 
 		_authorEditedDate.setMarkedText(
@@ -789,6 +795,16 @@ BottomInfo::Data BottomInfoDataFromMessage(not_null<Message*> message) {
 		&& !item->isLocal()
 		&& item->id.bare > 0) {
 		result.messageId = item->id.bare;
+	}
+	const auto mark = AyuSettings::getInstance().messageMark(
+		int64(item->history()->peer->id.value),
+		item->id.bare);
+	if (!mark.tags.isEmpty()) {
+		auto parts = mark.tags.split(',', Qt::SkipEmptyParts);
+		for (auto &part : parts) {
+			part = u"#"_q + part.trimmed();
+		}
+		result.tags = parts.join(' ');
 	}
 	if (message->hasOutLayout()) {
 		result.flags |= Flag::OutLayout;

@@ -298,6 +298,13 @@ public:
 	[[nodiscard]] QString chatDownloadFolder(int64 peerId) const;
 	[[nodiscard]] const QString &localNickname(int64 peerId) const;
 	[[nodiscard]] const QString &localPeerNote(int64 peerId) const;
+
+	struct MessageMark {
+		QString tags;
+		QString note;
+	};
+	[[nodiscard]] MessageMark messageMark(int64 peerId, int64 msgId) const;
+	void setMessageMark(int64 peerId, int64 msgId, const MessageMark &mark);
 	[[nodiscard]] int localNamesVersion() const {
 		return _localNamesVersion;
 	}
@@ -733,6 +740,7 @@ private:
 	std::map<int64, QString> _localNicknames;
 	std::map<int64, QString> _localPeerNotes;
 	int _localNamesVersion = 0;
+	std::map<QString, MessageMark> _messageMarks;
 	rpl::variable<bool> _revealAllSpoilers = false;
 	rpl::variable<bool> _hideStoriesRow = false;
 	rpl::variable<bool> _localPremium = false;
