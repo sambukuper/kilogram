@@ -42,8 +42,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ayu/ayu_settings.h"
 
 
-
-
 namespace Info {
 namespace Profile {
 namespace {

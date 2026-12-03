@@ -18,6 +18,7 @@
 #include "main/main_domain.h"
 #include "main/main_session.h"
 #include "ui/toast/toast.h"
+#include "window/notifications_manager.h"
 
 namespace AyuFeatures::Reminders {
 namespace {
