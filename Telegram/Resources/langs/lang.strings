@@ -9420,6 +9420,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "ayu_RemindAboutMessage" = "Remind About Message";
 "ayu_RemoveReminder" = "Remove Reminder";
 "ayu_Reminder" = "Reminder";
+"ayu_AutoReply" = "Auto-Reply";
+"ayu_AutoReplyText" = "Auto-Reply Text";
+"ayu_AutoReplyInChat" = "Auto-Reply in This Chat";
 "ayu_RevealAllSpoilers" = "Reveal All Spoilers";
 "ayu_HideStoriesRow" = "Hide Stories Row";
 "ayu_LocalPremium" = "Local Telegram Premium";

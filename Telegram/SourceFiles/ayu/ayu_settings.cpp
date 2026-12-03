@@ -864,6 +864,44 @@ std::vector<AyuSettings::MessageReminder> AyuSettings::takeDueReminders(
 	return result;
 }
 
+void AyuSettings::setAutoReplyEnabled(bool val) {
+	if (_autoReplyEnabled.current() == val) return;
+	_autoReplyEnabled = val;
+	save();
+}
+
+void AyuSettings::setAutoReplyText(const QString &text) {
+	if (_autoReplyText.current() == text) return;
+	_autoReplyText = text;
+	save();
+}
+
+bool AyuSettings::autoReplyEffective(int64 peerId, bool fallback) const {
+	const auto i = _autoReplyChats.find(peerId);
+	return (i != end(_autoReplyChats)) ? i->second : fallback;
+}
+
+void AyuSettings::setAutoReplyChat(int64 peerId, bool enabled) {
+	const auto i = _autoReplyChats.find(peerId);
+	if (i != end(_autoReplyChats)) {
+		if (i->second == enabled) return;
+		i->second = enabled;
+	} else {
+		_autoReplyChats.emplace(peerId, enabled);
+	}
+	save();
+}
+
+int64 AyuSettings::autoReplyLastSent(int64 peerId) const {
+	const auto i = _autoReplyLastSent.find(peerId);
+	return (i != end(_autoReplyLastSent)) ? i->second : 0;
+}
+
+void AyuSettings::setAutoReplyLastSent(int64 peerId, int64 at) {
+	_autoReplyLastSent[peerId] = at;
+	save();
+}
+
 void AyuSettings::setRevealAllSpoilers(bool val) {
 	if (_revealAllSpoilers.current() == val) return;
 	_revealAllSpoilers = val;
@@ -1393,6 +1431,16 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		});
 	}
 
+	auto autoReplyChats = nlohmann::json::object();
+	for (const auto &[key, value] : s._autoReplyChats) {
+		autoReplyChats[std::to_string(key)] = value;
+	}
+
+	auto autoReplyLastSent = nlohmann::json::object();
+	for (const auto &[key, value] : s._autoReplyLastSent) {
+		autoReplyLastSent[std::to_string(key)] = value;
+	}
+
 	j = nlohmann::json{
 		{"ghostModeSettings", ghostAccounts},
 		{"useGlobalGhostMode", s._useGlobalGhostMode.current()},
@@ -1431,6 +1479,10 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"messageReminders", messageReminders},
 		{"revealAllSpoilers", s._revealAllSpoilers.current()},
 		{"hideStoriesRow", s._hideStoriesRow.current()},
+		{"autoReplyEnabled", s._autoReplyEnabled.current()},
+		{"autoReplyText", s._autoReplyText.current()},
+		{"autoReplyChats", autoReplyChats},
+		{"autoReplyLastSent", autoReplyLastSent},
 		{"localPremium", s._localPremium.current()},
 		{"showChannelReactions", s._showChannelReactions.current()},
 		{"showGroupReactions", s._showGroupReactions.current()},
@@ -1624,6 +1676,26 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 	}
 	s._revealAllSpoilers = j.value("revealAllSpoilers", defaults._revealAllSpoilers.current());
 	s._hideStoriesRow = j.value("hideStoriesRow", defaults._hideStoriesRow.current());
+	s._autoReplyEnabled = j.value("autoReplyEnabled", defaults._autoReplyEnabled.current());
+	s._autoReplyText = j.value("autoReplyText", defaults._autoReplyText.current());
+	if (j.contains("autoReplyChats") && j["autoReplyChats"].is_object()) {
+		s._autoReplyChats.clear();
+		for (auto &[key, value] : j["autoReplyChats"].items()) {
+			try {
+				s._autoReplyChats[std::stoll(key)] = value.get<bool>();
+			} catch (...) {
+			}
+		}
+	}
+	if (j.contains("autoReplyLastSent") && j["autoReplyLastSent"].is_object()) {
+		s._autoReplyLastSent.clear();
+		for (auto &[key, value] : j["autoReplyLastSent"].items()) {
+			try {
+				s._autoReplyLastSent[std::stoll(key)] = value.get<int64>();
+			} catch (...) {
+			}
+		}
+	}
 	s._localPremium = j.value("localPremium", defaults._localPremium.current());
 	s._showChannelReactions = j.value("showChannelReactions", defaults._showChannelReactions.current());
 	s._showGroupReactions = j.value("showGroupReactions", defaults._showGroupReactions.current());

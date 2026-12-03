@@ -696,6 +696,17 @@ void Filler::addToggleMuteSubmenu(bool addSeparator) {
 			ShowLocalTextEditBox(controller, peer, false);
 		},
 		&st::menuIconEdit);
+	const auto autoReplyOn = AyuSettings::getInstance().autoReplyEffective(
+		peerId,
+		peer->isUser());
+	_addAction(
+		tr::ayu_AutoReplyInChat(tr::now),
+		[=] {
+			AyuSettings::getInstance().setAutoReplyChat(
+				peerId,
+				!autoReplyOn);
+		},
+		&st::menuIconReply);
 	if (addSeparator) {
 		_addAction(PeerMenuCallback::Args{ .isSeparator = true });
 	}

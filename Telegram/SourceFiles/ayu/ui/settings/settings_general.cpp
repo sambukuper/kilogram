@@ -215,6 +215,28 @@ void ShowQuietHoursTimeBox(
 	}));
 }
 
+void ShowAutoReplyTextBox(
+		not_null<Window::SessionController*> controller) {
+	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
+		box->setTitle(tr::ayu_AutoReplyText());
+		const auto field = box->addRow(
+			object_ptr<Ui::InputField>(
+				box->verticalLayout(),
+				st::defaultInputField,
+				tr::ayu_AutoReplyText(),
+				AyuSettings::getInstance().autoReplyText()),
+			st::settingsCheckboxPadding);
+		box->addButton(tr::lng_settings_save(), [=] {
+			AyuSettings::getInstance().setAutoReplyText(
+				field->getLastText().trimmed());
+			box->closeBox();
+		});
+		box->addButton(tr::lng_cancel(), [=] {
+			box->closeBox();
+		});
+	}));
+}
+
 void BuildCallHotkey(SectionBuilder &builder, AyuSectionBuilder &ayu);
 
 void BuildQoLToggles(SectionBuilder &builder, AyuSectionBuilder &ayu) {
@@ -302,6 +324,23 @@ void BuildQoLToggles(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 			) | rpl::map(FormatQuietHoursTime),
 		.onClick = [=] {
 			ShowQuietHoursTimeBox(controller, false);
+		},
+	});
+
+	ayu.addSettingToggle({
+		.id = u"ayu/autoReply"_q,
+		.title = tr::ayu_AutoReply(),
+		.getter = &AyuSettings::autoReplyEnabled,
+		.setter = &AyuSettings::setAutoReplyEnabled,
+	});
+
+	builder.addButton({
+		.id = u"ayu/autoReplyText"_q,
+		.title = tr::ayu_AutoReplyText(),
+		.st = &st::settingsButtonNoIcon,
+		.label = settings->autoReplyTextValue(),
+		.onClick = [=] {
+			ShowAutoReplyTextBox(controller);
 		},
 	});
 

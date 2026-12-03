@@ -322,6 +322,10 @@ public:
 	}
 	[[nodiscard]] bool revealAllSpoilers() const { return _revealAllSpoilers.current(); }
 	[[nodiscard]] bool hideStoriesRow() const { return _hideStoriesRow.current(); }
+	[[nodiscard]] bool autoReplyEnabled() const { return _autoReplyEnabled.current(); }
+	[[nodiscard]] const QString &autoReplyText() const { return _autoReplyText.current(); }
+	[[nodiscard]] bool autoReplyEffective(int64 peerId, bool fallback) const;
+	[[nodiscard]] int64 autoReplyLastSent(int64 peerId) const;
 	[[nodiscard]] bool localPremium() const { return _localPremium.current(); }
 	[[nodiscard]] bool showChannelReactions() const { return _showChannelReactions.current(); }
 	[[nodiscard]] bool showGroupReactions() const { return _showGroupReactions.current(); }
@@ -423,6 +427,10 @@ public:
 	void setLocalPeerNote(int64 peerId, const QString &note);
 	void setRevealAllSpoilers(bool val);
 	void setHideStoriesRow(bool val);
+	void setAutoReplyEnabled(bool val);
+	void setAutoReplyText(const QString &text);
+	void setAutoReplyChat(int64 peerId, bool enabled);
+	void setAutoReplyLastSent(int64 peerId, int64 at);
 	void setLocalPremium(bool val);
 	void setShowChannelReactions(bool val);
 	void setShowGroupReactions(bool val);
@@ -557,6 +565,9 @@ public:
 	[[nodiscard]] rpl::producer<bool> revealAllSpoilersChanges() const { return _revealAllSpoilers.changes(); }
 	[[nodiscard]] rpl::producer<bool> hideStoriesRowValue() const { return _hideStoriesRow.value(); }
 	[[nodiscard]] rpl::producer<bool> hideStoriesRowChanges() const { return _hideStoriesRow.changes(); }
+	[[nodiscard]] rpl::producer<bool> autoReplyEnabledValue() const { return _autoReplyEnabled.value(); }
+	[[nodiscard]] rpl::producer<bool> autoReplyEnabledChanges() const { return _autoReplyEnabled.changes(); }
+	[[nodiscard]] rpl::producer<QString> autoReplyTextValue() const { return _autoReplyText.value(); }
 	[[nodiscard]] rpl::producer<bool> localPremiumValue() const { return _localPremium.value(); }
 	[[nodiscard]] rpl::producer<bool> localPremiumChanges() const { return _localPremium.changes(); }
 	[[nodiscard]] rpl::producer<bool> showChannelReactionsValue() const { return _showChannelReactions.value(); }
@@ -756,6 +767,10 @@ private:
 	std::vector<MessageReminder> _messageReminders;
 	rpl::variable<bool> _revealAllSpoilers = false;
 	rpl::variable<bool> _hideStoriesRow = false;
+	rpl::variable<bool> _autoReplyEnabled = false;
+	rpl::variable<QString> _autoReplyText;
+	std::map<int64, bool> _autoReplyChats;
+	std::map<int64, int64> _autoReplyLastSent;
 	rpl::variable<bool> _localPremium = false;
 	rpl::variable<bool> _showChannelReactions = true;
 	rpl::variable<bool> _showGroupReactions = true;

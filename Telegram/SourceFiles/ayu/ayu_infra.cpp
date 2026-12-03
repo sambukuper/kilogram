@@ -11,6 +11,7 @@
 #include "ayu/ayu_ui_settings.h"
 #include "ayu/ayu_worker.h"
 #include "ayu/data/ayu_database.h"
+#include "ayu/features/auto_reply/auto_reply.h"
 #include "ayu/features/reminders/reminders.h"
 #include "ayu/features/updater/fork_updater.h"
 #include "ayu/ui/ayu_logo.h"
@@ -70,6 +71,10 @@ void initReminders() {
 	AyuFeatures::Reminders::init();
 }
 
+void initAutoReply() {
+	AyuFeatures::AutoReply::init();
+}
+
 void initIcon() {
 #ifdef Q_OS_WIN
 	AyuAssets::loadAppIco();
@@ -87,6 +92,7 @@ void init() {
 	initTranslator();
 	initForkUpdater();
 	initReminders();
+	initAutoReply();
 }
 
 }
