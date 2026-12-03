@@ -1,176 +1,245 @@
-workflow: Linux. ref: refs/heads/dev sha: 4e43be22abd901ec3b4574b04e55786f12b358a6 run: 46681545992
+workflow: Windows. ref: refs/tags/v26.12.6 sha: ff6e377830c78342b2a43102c14cc9c14d0e037b run: 47116388951
 === first errors ===
-2356:FAILED: [code=1] Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o 
-2359:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:194:69: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
-2387:/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:250:65: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
-=== log lines 2316-2476 ===
-[1790/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/ayu_builder.cpp.o
-[1791/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/utils/telegram_helpers.cpp.o
-[1792/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_appearance.cpp.o
-[1793/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ayu_settings.cpp.o
-[1794/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_chats.cpp.o
-[1795/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_ayu_utils.cpp.o
-[1796/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_main.cpp.o
-[1797/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_general.cpp.o
-[1798/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_other.cpp.o
-[1799/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_filters.cpp.o
-[1800/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/context_menu/menu_item_subtext.cpp.o
-[1801/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/settings_ayu.cpp.o
-[1802/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/message_history/history_item.cpp.o
-[1803/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/message_history/history_inner.cpp.o
-[1804/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/message_history/history_section.cpp.o
-[1805/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/filters/per_dialog_filter.cpp.o
-[1806/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/import_filters_box.cpp.o
-[1807/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/theme_selector_box.cpp.o
-[1808/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/filters/settings_filters_list.cpp.o
-[1809/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/donate_qr_box.cpp.o
-[1810/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/donate_info_box.cpp.o
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/boxes/donate_info_box.cpp: In function ‘object_ptr<Ui::RpWidget> Ui::{anonymous}::InfoRow(gsl::not_null<Ui::RpWidget*>, gsl::not_null<Main::Session*>, const QString&, const TextWithEntities&, gsl::not_null<const style::internal::Icon*>, const Ui::Text::MarkedContext&)’:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/boxes/donate_info_box.cpp:117:26: warning: redundant move in initialization [-Wredundant-move]
-  117 |                 std::move(context)
-      |                 ~~~~~~~~~^~~~~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/boxes/donate_info_box.cpp:117:26: note: remove ‘std::move’ call
-[1811/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/plugin_info_box.cpp.o
-[1812/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/edit_mark_box.cpp.o
-[1813/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/settings/filters/edit_filter.cpp.o
-[1814/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/image_view.cpp.o
-[1815/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/font_selector.cpp.o
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/boxes/font_selector.cpp: In constructor ‘AyuUi::Rows::Rows(QWidget*, const std::vector<Font>&, const QString&)’:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/boxes/font_selector.cpp:226:20: warning: variable ‘descriptionOptions’ set but not used [-Wunused-but-set-variable]
-  226 |         const auto descriptionOptions = TextParseOptions{
-      |                    ^~~~~~~~~~~~~~~~~~
-[1816/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/avatar_corners_preview.cpp.o
-[1817/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/streamer_mode/platform/linux/streamer_mode_linux.cpp.o
-[1818/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/streamer_mode/streamer_mode.cpp.o
-[1819/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/icon_picker.cpp.o
-[1820/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o
-FAILED: [code=1] Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o 
-/usr/bin/ccache  g++ -DAL_LIBTYPE_STATIC -DBWE_TEST_LOGGING_COMPILE_TIME_ENABLE=0 -DCRL_USE_TMC -DGI_INLINE -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_56 -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_56 -DG_LOG_DOMAIN=\"Telegram\" -DHAVE_WEBRTC_VIDEO -DKCOREADDONS_EXPORT="" -DNDEBUG -DNO_MAIN_THREAD_WRAPPING -DQT_CORE_LIB -DQT_DBUS_LIB -DQT_DEPRECATED_WARNINGS_SINCE=0x051500 -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_DEBUG -DQT_NO_KEYWORDS -DQT_OPENGLWIDGETS_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_SVG_LIB -DQT_WAYLANDCOMPOSITOR_LIB -DQT_WIDGETS_LIB -DRTC_DISABLE_TRACE_EVENTS -DRTC_ENABLE_H265 -DRTC_ENABLE_VP9 -DTDESKTOP_API_HASH=f3470487a29e5114ec45fcd617efce2d -DTDESKTOP_API_ID=30531516 -DTDESKTOP_CANARY_COUNTER=0 -DTDESKTOP_CANARY_METADATA_MSG_ID=0 -DTDESKTOP_CANARY_PRIVATE_CHANNEL_ID=0 -DTDESKTOP_DISABLE_AUTOUPDATE -DTDESKTOP_DISABLE_CRASH_REPORTS -DTDESKTOP_UPDATE_CHANNEL=0 -DTDESKTOP_USE_PACKAGED -DTGCALLS_USE_STD_OPTIONAL -DTMC_WORK_ITEM=FUNCORO -DUSE_FILE32API=1 -DU_STATIC_IMPLEMENTATION=1 -DWEBRTC_APM_DEBUG_DUMP=0 -DWEBRTC_DUMMY_AUDIO_BUILD -DWEBRTC_ENABLE_PROTOBUF=0 -DWEBRTC_HAVE_DCSCTP -DWEBRTC_HAVE_SCTP -DWEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE -DWEBRTC_LIBRARY_IMPL -DWEBRTC_LINUX -DWEBRTC_NON_STATIC_TRACE_EVENT_HANDLERS=1 -DWEBRTC_OPUS_SUPPORT_120MS_PTIME=1 -DWEBRTC_OPUS_VARIABLE_COMPLEXITY=0 -DWEBRTC_POSIX -DWEBRTC_USE_BUILTIN_ISAC_FLOAT -DWEBRTC_USE_H264 -DWEBRTC_USE_PIPEWIRE -DWEBRTC_USE_X11 -DXXH_INLINE_ALL -D_LARGEFILE64_SOURCE=1 -DCMAKE_INTDIR=\"Release\" -DLANG_KEYS_SUBSET=\"lang_subsets/ayu/features/updater/fork_updater.cpp.h\" -I/usr/src/tdesktop/out/Telegram/Telegram_autogen/include_Release -I/usr/src/tdesktop/out/Telegram/gen -I/usr/src/tdesktop/Telegram/SourceFiles -I/usr/src/tdesktop/Telegram/ThirdParty/libcbor/src -I/usr/src/tdesktop/out/Telegram/fido2_gen -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls -I/usr/src/tdesktop/Telegram/lib_base -I/usr/src/tdesktop/Telegram/lib_rpl -I/usr/src/tdesktop/Telegram/lib_crl -I/usr/src/tdesktop/out/Telegram/lib_base/gen -I/usr/src/tdesktop/cmake/external/glib/cppgir -I/usr/src/tdesktop/cmake/external/glib/cppgir/override -I/usr/src/tdesktop/cmake/external/glib/cppgir/expected-lite/include -I/usr/src/tdesktop/Telegram/lib_tl -I/usr/src/tdesktop/out/Telegram/lib_ui/gen -I/usr/src/tdesktop/Telegram/lib_ui -I/usr/src/tdesktop/Telegram/lib_ui/emoji_suggestions -I/usr/src/tdesktop/Telegram/lib_lottie -I/usr/src/tdesktop/Telegram/lib_webrtc -I/usr/src/tdesktop/Telegram/lib_spellcheck -I/usr/src/tdesktop/Telegram/lib_storage -I/usr/src/tdesktop/Telegram/lib_qr -I/usr/src/tdesktop/Telegram/ThirdParty/QR/cpp -I/usr/src/tdesktop/Telegram/lib_translate -I/usr/src/tdesktop/Telegram/lib_webview -I/usr/src/tdesktop/out/Telegram/lib_webview/gen -I/usr/src/tdesktop/Telegram/SourceFiles/payments -I/usr/local/include/wallet_engine -I/usr/src/tdesktop/Telegram/lib_icu/icu_source/common -I/usr/src/tdesktop/Telegram/lib_icu/icu_source/i18n -isystem /usr/src/tdesktop/Telegram/ThirdParty/GSL/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/TooManyCooks/include -isystem /usr/local/include/QtCore -isystem /usr/local/mkspecs/linux-g++ -isystem /usr/local/include/QtGui -isystem /usr/local/include/QtWidgets -isystem /usr/local/include/QtNetwork -isystem /usr/local/include/QtSvg -isystem /usr/local/include/QtCore/6.11.2 -isystem /usr/local/include/QtCore/6.11.2/QtCore -isystem /usr/local/include/QtGui/6.11.2 -isystem /usr/local/include/QtGui/6.11.2/QtGui -isystem /usr/local/include/QtOpenGL -isystem /usr/local/include/QtOpenGLWidgets -isystem /usr/local/include/QtDBus -isystem /usr/local/include/QtQuick -isystem /usr/local/include/QtQml -isystem /usr/local/include/QtQmlIntegration -isystem /usr/local/include/QtQuickWidgets -isystem /usr/local/include/QtWaylandCompositor -isystem /usr/src/tdesktop/Telegram/ThirdParty/range-v3/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/expected/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/io -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/util -isystem /usr/src/tdesktop/cmake/external/kcoreaddons/headers/public -isystem /usr/src/tdesktop/out/gen -isystem /usr/include/glib-2.0 -isystem /usr/lib64/glib-2.0/include -isystem /usr/include/gio-unix-2.0 -isystem /usr/local/include/AL -isystem /usr/local/include/tg_owt -isystem /usr/local/include/tg_owt/third_party/libyuv/include -isystem /usr/local/include/tg_owt/third_party/abseil-cpp -isystem /usr/src/tdesktop/Telegram/ThirdParty/xxHash -O3  -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened -O3 -DNDEBUG -std=gnu++20 -fPIC -fno-strict-aliasing -pipe -Wall -Wextra -Wno-unused-parameter -Wno-switch -Wno-maybe-uninitialized -Wno-missing-field-initializers -Wno-sign-compare -Wno-deprecated -Wno-array-bounds -Wno-free-nonheap-object -Wno-stringop-overflow -Wno-deprecated-declarations -ffunction-sections -fdata-sections -pthread -Winvalid-pch -include /usr/src/tdesktop/out/Telegram/CMakeFiles/Telegram.dir/Release/cmake_pch.hxx -MD -MT Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o -MF Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o.d -o Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/updater/fork_updater.cpp.o -c /usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In function ‘void AyuFeatures::ForkUpdater::{anonymous}::checkFinished(QNetworkReply*)’:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:194:69: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
-  194 |                                 .text = tr::ayu_UpdateToastAvailable(
-      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-  195 |                                         tr::now,
-      |                                         ~~~~~~~~                     
-  196 |                                         lt_version,
-      |                                         ~~~~~~~~~~~                  
-  197 |                                         d.availableVersion,
-      |                                         ~~~~~~~~~~~~~~~~~~~          
-  198 |                                         tr::rich),
-      |                                         ~~~~~~~~~                    
-In file included from /usr/src/tdesktop/out/Telegram/gen/lang_auto.h:475,
-                 from /usr/src/tdesktop/Telegram/SourceFiles/lang/lang_keys.h:10,
-                 from /usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:7:
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:31:8: note: there are 2 candidates
-   31 | struct phrase<lngtag_version> {
-      |        ^~~~~~~~~~~~~~~~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:33:29: note: candidate 1: ‘template<class P> rpl::producer<typename std::decay<decltype (declval<P>()(QString()))>::type> tr::phrase<lngtag_version>::operator()(lngtag_version, rpl::producer<typename std::decay<decltype (declval<P>()(QString()))>::type>, P) const’
-   33 |         rpl::producer<S<P>> operator()(lngtag_version, rpl::producer<S<P>> version__val, P p = P()) const {
-      |                             ^~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:33:29: note: candidate expects 3 arguments, 4 provided
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:14: note: candidate 2: ‘tr::S<P> tr::phrase<lngtag_version>::operator()(tr::now_t, lngtag_version, tr::S<P>&, P) const [with P = tr::details::RichProjection; tr::S<P> = TextWithEntities]’
-   38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
-      |              ^~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:60: note: no known conversion for argument 3 from ‘QString’ to ‘tr::S<tr::details::RichProjection>&’ {aka ‘const TextWithEntities&’}
-   38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
-      |                                                ~~~~~~~~~~~~^~~~~~~~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In function ‘void AyuFeatures::ForkUpdater::{anonymous}::downloadFinished()’:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:250:65: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
-  250 |                                 .text = tr::ayu_UpdateToastReady(
-      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~^
-  251 |                                         tr::now,
-      |                                         ~~~~~~~~                 
-  252 |                                         lt_version,
-      |                                         ~~~~~~~~~~~              
-  253 |                                         d.availableVersion,
-      |                                         ~~~~~~~~~~~~~~~~~~~      
-  254 |                                         tr::rich),
-      |                                         ~~~~~~~~~                
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:31:8: note: there are 2 candidates
-   31 | struct phrase<lngtag_version> {
-      |        ^~~~~~~~~~~~~~~~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:33:29: note: candidate 1: ‘template<class P> rpl::producer<typename std::decay<decltype (declval<P>()(QString()))>::type> tr::phrase<lngtag_version>::operator()(lngtag_version, rpl::producer<typename std::decay<decltype (declval<P>()(QString()))>::type>, P) const’
-   33 |         rpl::producer<S<P>> operator()(lngtag_version, rpl::producer<S<P>> version__val, P p = P()) const {
-      |                             ^~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:33:29: note: candidate expects 3 arguments, 4 provided
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:14: note: candidate 2: ‘tr::S<P> tr::phrase<lngtag_version>::operator()(tr::now_t, lngtag_version, tr::S<P>&, P) const [with P = tr::details::RichProjection; tr::S<P> = TextWithEntities]’
-   38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
-      |              ^~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:60: note: no known conversion for argument 3 from ‘QString’ to ‘tr::S<tr::details::RichProjection>&’ {aka ‘const TextWithEntities&’}
-   38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
-      |                                                ~~~~~~~~~~~~^~~~~~~~~~~~
-[1821/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/context_menu/context_menu.cpp.o
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp: In lambda function:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp:69:49: warning: loop variable ‘item’ creates a copy from type ‘const gsl::not_null<HistoryItem*>’ [-Wrange-loop-construct]
-   69 |                                 for (const auto item : items) {
-      |                                                 ^~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp:69:49: note: use reference type to prevent copying
-   69 |                                 for (const auto item : items) {
-      |                                                 ^~~~
-      |                                                 &
-[1822/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/message_preview.cpp.o
-[1823/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/message_shot_box.cpp.o
-[1824/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/call_hotkey/call_hotkey.cpp.o
-[1825/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/message_shot/message_shot.cpp.o
-ninja: build stopped: subcommand failed.
+3074:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\type_traits(1501,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3077:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\memory(1709,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3080:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(875,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3083:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(1888,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3095:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\type_traits(1665,84): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3100:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(852,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3103:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(844,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3108:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_move_to_gifts.cpp(853,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3128:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xhash(357,60): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3131:C:\Users\runneradmin\TBuild\kilogram\out\Telegram\predefined C++ types (compiler internal)(373,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3145:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\notifications_utilities.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3153:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\notifications_utilities.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3157:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\section_widget.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3164:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\section_widget.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3167:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_adaptive.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3174:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_adaptive.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3177:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_preview.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3184:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_preview.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3187:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_switch_process.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3194:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_switch_process.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+=== log lines 3034-3194 ===
+  chat_filters_tabs_strip.cpp
+  peer_bubble.cpp
+  countryinput.cpp
+  dynamic_thumbnails.cpp
+  filter_icons.cpp
+  filter_icon_panel.cpp
+  item_text_options.cpp
+  rows_scroll_cache.cpp
+  top_background_gradient.cpp
+  unread_badge.cpp
+  video_userpic_player.cpp
+  wallet_address.cpp
+  wallet_address_label.cpp
+  wallet_amount_field.cpp
+  wallet_amount_painter.cpp
+  wallet_api.cpp
+  wallet_card_colors.cpp
+  wallet_card_drag.cpp
+  wallet_card_editor.cpp
+  wallet_card_flight.cpp
+  wallet_card_float.cpp
+  wallet_card_foreground.cpp
+  wallet_card_look.cpp
+  wallet_card_space.cpp
+  wallet_card_stickers.cpp
+  wallet_card_transition.cpp
+  wallet_card_view.cpp
+  wallet_card_view_motion.cpp
+  wallet_chat_show.cpp
+  wallet_collectible_media.cpp
+  wallet_collectible_record.cpp
+  wallet_collectibles.cpp
+  wallet_collectibles_hint.cpp
+  wallet_collectibles_viewport.cpp
+  wallet_comment.cpp
+  wallet_content.cpp
+  wallet_custody.cpp
+  wallet_diamond_flight.cpp
+  wallet_engine.cpp
+  wallet_fiat.cpp
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\type_traits(1501,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_collectibles.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\memory(1709,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_comment.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(875,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_card_view.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(1888,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_content.cpp')
+  
+  wallet_gift_move_presentation.cpp
+  wallet_key_protection.cpp
+  wallet_move_to_gifts.cpp
+  wallet_onramp.cpp
+  wallet_own_card.cpp
+  wallet_palette.cpp
+  wallet_panel.cpp
+  wallet_phrase_shares.cpp
+  wallet_rates.cpp
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\type_traits(1665,84): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_key_protection.cpp')
+  
+  wallet_send_preparation.cpp
+  wallet_session.cpp
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(852,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_panel.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(844,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_session.cpp')
+  
+  wallet_session_deposit.cpp
+  wallet_session_gift_moves.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_move_to_gifts.cpp(853,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_move_to_gifts.cpp')
+  
+  wallet_session_waits.cpp
+  wallet_stream.cpp
+  wallet_ton_connect.cpp
+  wallet_ton_connect_box.cpp
+  wallet_ton_connect_claims.cpp
+  wallet_ton_connect_emulation.cpp
+  wallet_ton_connect_link.cpp
+  wallet_ton_connect_login.cpp
+  wallet_ton_connect_request.cpp
+  wallet_ton_connect_request_box.cpp
+  wallet_transfer_messages.cpp
+  wallet_transfer_store.cpp
+  wallet_unlock.cpp
+  wallet_user_addresses.cpp
+  wallet_vault.cpp
+  wallet_window_transition.cpp
+  cable_box.cpp
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xhash(357,60): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_window_transition.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\predefined C++ types (compiler internal)(373,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/webauthn/cable_box.cpp')
+  
+  cable_ceremony.cpp
+  webauthn_common.cpp
+  main_window.cpp
+  notifications_manager.cpp
+  notifications_manager_default.cpp
+  notifications_utilities.cpp
+  section_widget.cpp
+  window_adaptive.cpp
+  window_chat_preview.cpp
+  window_chat_switch_process.cpp
+  window_connecting_widget.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\notifications_utilities.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/notifications_utilities.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\notifications_utilities.cpp(1,1):
+      the system returned code 1455: The paging file is too small for this operation to complete.
+  
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\notifications_utilities.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\notifications_utilities.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  window_controller.cpp
+  (compiling source file '../../Telegram/SourceFiles/window/notifications_utilities.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\section_widget.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/section_widget.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\section_widget.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\section_widget.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\section_widget.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/section_widget.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_adaptive.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_adaptive.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_adaptive.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_adaptive.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_adaptive.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_adaptive.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_preview.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_chat_preview.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_preview.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_preview.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_preview.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_chat_preview.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_switch_process.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/window_chat_switch_process.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_switch_process.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_switch_process.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\window\window_chat_switch_process.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
 === last 60 lines ===
-      |                                         ~~~~~~~~~~~                  
-  197 |                                         d.availableVersion,
-      |                                         ~~~~~~~~~~~~~~~~~~~          
-  198 |                                         tr::rich),
-      |                                         ~~~~~~~~~                    
-In file included from /usr/src/tdesktop/out/Telegram/gen/lang_auto.h:475,
-                 from /usr/src/tdesktop/Telegram/SourceFiles/lang/lang_keys.h:10,
-                 from /usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:7:
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:31:8: note: there are 2 candidates
-   31 | struct phrase<lngtag_version> {
-      |        ^~~~~~~~~~~~~~~~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:33:29: note: candidate 1: ‘template<class P> rpl::producer<typename std::decay<decltype (declval<P>()(QString()))>::type> tr::phrase<lngtag_version>::operator()(lngtag_version, rpl::producer<typename std::decay<decltype (declval<P>()(QString()))>::type>, P) const’
-   33 |         rpl::producer<S<P>> operator()(lngtag_version, rpl::producer<S<P>> version__val, P p = P()) const {
-      |                             ^~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:33:29: note: candidate expects 3 arguments, 4 provided
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:14: note: candidate 2: ‘tr::S<P> tr::phrase<lngtag_version>::operator()(tr::now_t, lngtag_version, tr::S<P>&, P) const [with P = tr::details::RichProjection; tr::S<P> = TextWithEntities]’
-   38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
-      |              ^~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:60: note: no known conversion for argument 3 from ‘QString’ to ‘tr::S<tr::details::RichProjection>&’ {aka ‘const TextWithEntities&’}
-   38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
-      |                                                ~~~~~~~~~~~~^~~~~~~~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp: In function ‘void AyuFeatures::ForkUpdater::{anonymous}::downloadFinished()’:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/features/updater/fork_updater.cpp:250:65: error: no match for call to ‘(const tr::phrase<lngtag_version>) (const tr::now_t&, lngtag_version, QString&, const tr::details::RichProjection&)’
-  250 |                                 .text = tr::ayu_UpdateToastReady(
-      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~^
-  251 |                                         tr::now,
-      |                                         ~~~~~~~~                 
-  252 |                                         lt_version,
-      |                                         ~~~~~~~~~~~              
-  253 |                                         d.availableVersion,
-      |                                         ~~~~~~~~~~~~~~~~~~~      
-  254 |                                         tr::rich),
-      |                                         ~~~~~~~~~                
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:31:8: note: there are 2 candidates
-   31 | struct phrase<lngtag_version> {
-      |        ^~~~~~~~~~~~~~~~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:33:29: note: candidate 1: ‘template<class P> rpl::producer<typename std::decay<decltype (declval<P>()(QString()))>::type> tr::phrase<lngtag_version>::operator()(lngtag_version, rpl::producer<typename std::decay<decltype (declval<P>()(QString()))>::type>, P) const’
-   33 |         rpl::producer<S<P>> operator()(lngtag_version, rpl::producer<S<P>> version__val, P p = P()) const {
-      |                             ^~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:33:29: note: candidate expects 3 arguments, 4 provided
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:14: note: candidate 2: ‘tr::S<P> tr::phrase<lngtag_version>::operator()(tr::now_t, lngtag_version, tr::S<P>&, P) const [with P = tr::details::RichProjection; tr::S<P> = TextWithEntities]’
-   38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
-      |              ^~~~~~~~
-/usr/src/tdesktop/out/Telegram/gen/lang_subsets/ayu/features/updater/fork_updater.cpp.h:38:60: note: no known conversion for argument 3 from ‘QString’ to ‘tr::S<tr::details::RichProjection>&’ {aka ‘const TextWithEntities&’}
-   38 |         S<P> operator()(now_t, lngtag_version, const S<P> &version__val, P p = P()) const {
-      |                                                ~~~~~~~~~~~~^~~~~~~~~~~~
-[1821/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/context_menu/context_menu.cpp.o
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp: In lambda function:
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp:69:49: warning: loop variable ‘item’ creates a copy from type ‘const gsl::not_null<HistoryItem*>’ [-Wrange-loop-construct]
-   69 |                                 for (const auto item : items) {
-      |                                                 ^~~~
-/usr/src/tdesktop/Telegram/SourceFiles/ayu/ui/context_menu/context_menu.cpp:69:49: note: use reference type to prevent copying
-   69 |                                 for (const auto item : items) {
-      |                                                 ^~~~
-      |                                                 &
-[1822/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/components/message_preview.cpp.o
-[1823/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/ui/boxes/message_shot_box.cpp.o
-[1824/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/call_hotkey/call_hotkey.cpp.o
-[1825/2990] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/ayu/features/message_shot/message_shot.cpp.o
-ninja: build stopped: subcommand failed.
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_picker_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_picker_Release.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_picker_Release.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_picker_Release.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_picker_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_picker_Release.cpp')
+  
+  qrc_telegram_Release.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_telegram_Release.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_telegram_Release.cpp')
+  
+  qrc_sounds_Release.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  qrc_shaders_Release.cpp
+  qrc_models_Release.cpp
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_sounds_Release.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_sounds_Release.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/J2CBEEI3P5/qrc_shaders_Release.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/J2CBEEI3P5/qrc_shaders_Release.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/DZDAKFTJRW/qrc_models_Release.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/DZDAKFTJRW/qrc_models_Release.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xtr1common(56,21): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/notifications_manager.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\predefined C++ types (compiler internal)(26,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/window/notifications_manager_default.cpp')
+  
