@@ -2615,7 +2615,8 @@ bool History::isLinkedCommunityMember() const {
 }
 
 int History::chatListNameVersion() const {
-	return peer->nameVersion();
+	return peer->nameVersion()
+		+ AyuSettings::getInstance().localNamesVersion();
 }
 
 void History::hasUnreadMentionChanged(bool has) {
@@ -2974,7 +2975,9 @@ const QString &History::chatListName() const {
 	if (const auto broadcast = peer->monoforumBroadcast()) {
 		return broadcast->name();
 	}
-	return peer->name();
+	const auto &nickname = AyuSettings::getInstance().localNickname(
+		int64(peer->id.value));
+	return nickname.isEmpty() ? peer->name() : nickname;
 }
 
 const QString &History::chatListNameSortKey() const {

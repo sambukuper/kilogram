@@ -148,6 +148,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_ayu_icons.h"
 #include "ayu/ui/context_menu/context_menu.h"
 #include "ayu/features/forward/ayu_forward.h"
+#include "styles/style_settings.h"
+#include "styles/style_widgets.h"
 
 
 namespace Window {
@@ -206,6 +208,46 @@ const char kOptionViewProfileInChatsListContextMenu[]
 	= "view-profile-in-chats-list-context-menu";
 
 namespace {
+
+void ShowLocalTextEditBox(
+		not_null<Window::SessionController*> controller,
+		not_null<PeerData*> peer,
+		bool nickname) {
+	const auto peerId = int64(peer->id.value);
+	const auto &settings = AyuSettings::getInstance();
+	const auto current = nickname
+		? settings.localNickname(peerId)
+		: settings.localPeerNote(peerId);
+	controller->show(Box([=](not_null<Ui::GenericBox*> box) {
+		box->setTitle(nickname
+			? tr::ayu_LocalNickname()
+			: tr::ayu_LocalNote());
+		const auto field = box->addRow(
+			object_ptr<Ui::InputField>(
+				box->verticalLayout(),
+				st::defaultInputField,
+				nickname
+					? tr::ayu_LocalNickname()
+					: tr::ayu_LocalNote(),
+				current),
+			st::settingsCheckboxPadding);
+		box->addButton(tr::lng_settings_save(), [=] {
+			const auto text = field->getLastText().trimmed();
+			if (nickname) {
+				AyuSettings::getInstance().setLocalNickname(peerId, text);
+				peer->session().changes().peerUpdated(
+					peer,
+					Data::PeerUpdate::Flag::Name);
+			} else {
+				AyuSettings::getInstance().setLocalPeerNote(peerId, text);
+			}
+			box->closeBox();
+		});
+		box->addButton(tr::lng_cancel(), [=] {
+			box->closeBox();
+		});
+	}));
+}
 
 constexpr auto kArchivedToastDuration = crl::time(5000);
 
@@ -640,6 +682,20 @@ void Filler::addToggleMuteSubmenu(bool addSeparator) {
 			},
 			&st::menuIconClear);
 	}
+	const auto peer = _thread->peer();
+	const auto controller = _controller;
+	_addAction(
+		tr::ayu_LocalNickname(tr::now),
+		[=] {
+			ShowLocalTextEditBox(controller, peer, true);
+		},
+		&st::menuIconEdit);
+	_addAction(
+		tr::ayu_LocalNote(tr::now),
+		[=] {
+			ShowLocalTextEditBox(controller, peer, false);
+		},
+		&st::menuIconEdit);
 	if (addSeparator) {
 		_addAction(PeerMenuCallback::Args{ .isSeparator = true });
 	}

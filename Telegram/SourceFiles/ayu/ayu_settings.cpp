@@ -739,6 +739,55 @@ void AyuSettings::setChatDownloadFolder(int64 peerId, const QString &path) {
 	save();
 }
 
+const QString &AyuSettings::localNickname(int64 peerId) const {
+	const auto i = _localNicknames.find(peerId);
+	if (i != end(_localNicknames)) {
+		return i->second;
+	}
+	static const auto kEmpty = QString();
+	return kEmpty;
+}
+
+const QString &AyuSettings::localPeerNote(int64 peerId) const {
+	const auto i = _localPeerNotes.find(peerId);
+	if (i != end(_localPeerNotes)) {
+		return i->second;
+	}
+	static const auto kEmpty = QString();
+	return kEmpty;
+}
+
+void AyuSettings::setLocalNickname(int64 peerId, const QString &name) {
+	if (name.isEmpty()) {
+		if (_localNicknames.erase(peerId) == 0) return;
+	} else {
+		const auto i = _localNicknames.find(peerId);
+		if (i != end(_localNicknames)) {
+			if (i->second == name) return;
+			i->second = name;
+		} else {
+			_localNicknames.emplace(peerId, name);
+		}
+	}
+	++_localNamesVersion;
+	save();
+}
+
+void AyuSettings::setLocalPeerNote(int64 peerId, const QString &note) {
+	if (note.isEmpty()) {
+		if (_localPeerNotes.erase(peerId) == 0) return;
+	} else {
+		const auto i = _localPeerNotes.find(peerId);
+		if (i != end(_localPeerNotes)) {
+			if (i->second == note) return;
+			i->second = note;
+		} else {
+			_localPeerNotes.emplace(peerId, note);
+		}
+	}
+	save();
+}
+
 void AyuSettings::setRevealAllSpoilers(bool val) {
 	if (_revealAllSpoilers.current() == val) return;
 	_revealAllSpoilers = val;
@@ -1240,6 +1289,16 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		chatDownloadFolders[std::to_string(key)] = value;
 	}
 
+	auto localNicknames = nlohmann::json::object();
+	for (const auto &[key, value] : s._localNicknames) {
+		localNicknames[std::to_string(key)] = value;
+	}
+
+	auto localPeerNotes = nlohmann::json::object();
+	for (const auto &[key, value] : s._localPeerNotes) {
+		localPeerNotes[std::to_string(key)] = value;
+	}
+
 	j = nlohmann::json{
 		{"ghostModeSettings", ghostAccounts},
 		{"useGlobalGhostMode", s._useGlobalGhostMode.current()},
@@ -1272,6 +1331,8 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"quietHoursEnd", s._quietHoursEnd.current()},
 		{"quietHoursExceptions", s._quietHoursExceptions},
 		{"chatDownloadFolders", chatDownloadFolders},
+		{"localNicknames", localNicknames},
+		{"localPeerNotes", localPeerNotes},
 		{"revealAllSpoilers", s._revealAllSpoilers.current()},
 		{"hideStoriesRow", s._hideStoriesRow.current()},
 		{"localPremium", s._localPremium.current()},
@@ -1417,6 +1478,24 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 		for (auto &[key, value] : j["chatDownloadFolders"].items()) {
 			try {
 				s._chatDownloadFolders[std::stoll(key)] = value.get<QString>();
+			} catch (...) {
+			}
+		}
+	}
+	if (j.contains("localNicknames") && j["localNicknames"].is_object()) {
+		s._localNicknames.clear();
+		for (auto &[key, value] : j["localNicknames"].items()) {
+			try {
+				s._localNicknames[std::stoll(key)] = value.get<QString>();
+			} catch (...) {
+			}
+		}
+	}
+	if (j.contains("localPeerNotes") && j["localPeerNotes"].is_object()) {
+		s._localPeerNotes.clear();
+		for (auto &[key, value] : j["localPeerNotes"].items()) {
+			try {
+				s._localPeerNotes[std::stoll(key)] = value.get<QString>();
 			} catch (...) {
 			}
 		}

@@ -38,6 +38,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "boxes/peers/edit_peer_permissions_box.h"
 #include "base/unixtime.h"
 
+// AyuGram includes
+#include "ayu/ayu_settings.h"
+
+
+
+
 namespace Info {
 namespace Profile {
 namespace {
@@ -103,7 +109,11 @@ rpl::producer<QString> NameValue(not_null<PeerData*> peer) {
 	return peer->session().changes().peerFlagsValue(
 		peer,
 		UpdateFlag::Name
-	) | rpl::map([=] { return peer->name(); });
+	) | rpl::map([=] {
+		const auto &nickname = AyuSettings::getInstance().localNickname(
+			int64(peer->id.value));
+		return nickname.isEmpty() ? peer->name() : nickname;
+	});
 }
 
 rpl::producer<QString> TitleValue(not_null<Data::ForumTopic*> topic) {

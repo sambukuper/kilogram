@@ -296,6 +296,11 @@ public:
 	[[nodiscard]] bool quietHoursActive() const;
 	[[nodiscard]] bool isQuietHoursException(int64 peerId) const { return _quietHoursExceptions.contains(peerId); }
 	[[nodiscard]] QString chatDownloadFolder(int64 peerId) const;
+	[[nodiscard]] const QString &localNickname(int64 peerId) const;
+	[[nodiscard]] const QString &localPeerNote(int64 peerId) const;
+	[[nodiscard]] int localNamesVersion() const {
+		return _localNamesVersion;
+	}
 	[[nodiscard]] bool revealAllSpoilers() const { return _revealAllSpoilers.current(); }
 	[[nodiscard]] bool hideStoriesRow() const { return _hideStoriesRow.current(); }
 	[[nodiscard]] bool localPremium() const { return _localPremium.current(); }
@@ -395,6 +400,8 @@ public:
 	void setQuietHoursEnd(int val);
 	void setQuietHoursException(int64 peerId, bool val);
 	void setChatDownloadFolder(int64 peerId, const QString &path);
+	void setLocalNickname(int64 peerId, const QString &name);
+	void setLocalPeerNote(int64 peerId, const QString &note);
 	void setRevealAllSpoilers(bool val);
 	void setHideStoriesRow(bool val);
 	void setLocalPremium(bool val);
@@ -723,6 +730,9 @@ private:
 	rpl::variable<int> _quietHoursEnd = 7 * 60;
 	std::unordered_set<int64> _quietHoursExceptions;
 	std::map<int64, QString> _chatDownloadFolders;
+	std::map<int64, QString> _localNicknames;
+	std::map<int64, QString> _localPeerNotes;
+	int _localNamesVersion = 0;
 	rpl::variable<bool> _revealAllSpoilers = false;
 	rpl::variable<bool> _hideStoriesRow = false;
 	rpl::variable<bool> _localPremium = false;
