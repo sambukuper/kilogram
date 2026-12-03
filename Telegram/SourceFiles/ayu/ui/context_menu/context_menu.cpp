@@ -35,6 +35,8 @@
 #include "history/history.h"
 #include "history/history_item_components.h"
 #include "history/view/history_view_context_menu.h"
+#include "history/view/history_view_schedule_box.h"
+#include "menu/menu_send_details.h"
 #include "history/view/history_view_element.h"
 #include "main/main_session.h"
 #include "main/session/send_as_peers.h"
@@ -956,6 +958,55 @@ void AddMessageMarkAction(
 			ShowMessageMarkBox(controller, item);
 		},
 		&st::menuIconEdit);
+}
+
+void AddReminderAction(
+		not_null<Ui::PopupMenu*> menu,
+		not_null<Window::SessionController*> controller,
+		HistoryItem *item) {
+	if (!item || item->isLocal() || item->isService()) {
+		return;
+	}
+	const auto peerId = int64(item->history()->peer->id.value);
+	const auto msgId = item->id.bare;
+	if (AyuSettings::getInstance().hasMessageReminder(peerId, msgId)) {
+		menu->addAction(
+			tr::ayu_RemoveReminder(tr::now),
+			[=] {
+				AyuSettings::getInstance().removeMessageReminder(
+					peerId,
+					msgId);
+			},
+			&st::menuIconClear);
+		return;
+	}
+	auto preview = item->originalText().text;
+	if (preview.isEmpty()) {
+		preview = item->history()->peer->name();
+	}
+	menu->addAction(
+		tr::ayu_RemindAboutMessage(tr::now),
+		[=] {
+			controller->show(HistoryView::PrepareScheduleBox(
+				controller,
+				&controller->session(),
+				SendMenu::Details{ .type = SendMenu::Type::Reminder },
+				[=](Api::SendOptions options) {
+					if (!options.scheduled) {
+						return;
+					}
+					AyuSettings::getInstance().addMessageReminder(
+						AyuSettings::MessageReminder{
+							.peerId = peerId,
+							.msgId = msgId,
+							.at = options.scheduled,
+							.text = preview,
+						});
+				},
+				Api::SendOptions(),
+				HistoryView::DefaultScheduleTime()));
+		},
+		&st::menuIconNotifications);
 }
 
 void AddReadUntilAction(not_null<Ui::PopupMenu*> menu, HistoryItem *item) {

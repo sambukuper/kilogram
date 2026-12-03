@@ -11,6 +11,7 @@
 #include "ayu/ayu_ui_settings.h"
 #include "ayu/ayu_worker.h"
 #include "ayu/data/ayu_database.h"
+#include "ayu/features/reminders/reminders.h"
 #include "ayu/features/updater/fork_updater.h"
 #include "ayu/ui/ayu_logo.h"
 #include "features/translator/ayu_translator.h"
@@ -65,6 +66,10 @@ void initForkUpdater() {
 	AyuFeatures::ForkUpdater::init();
 }
 
+void initReminders() {
+	AyuFeatures::Reminders::init();
+}
+
 void initIcon() {
 #ifdef Q_OS_WIN
 	AyuAssets::loadAppIco();
@@ -81,6 +86,7 @@ void init() {
 	initRCManager();
 	initTranslator();
 	initForkUpdater();
+	initReminders();
 }
 
 }

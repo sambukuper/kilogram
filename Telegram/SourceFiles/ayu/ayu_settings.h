@@ -13,6 +13,7 @@
 #include "rpl/variable.h"
 
 #include <map>
+#include <vector>
 #include <unordered_set>
 
 
@@ -305,6 +306,17 @@ public:
 	};
 	[[nodiscard]] MessageMark messageMark(int64 peerId, int64 msgId) const;
 	void setMessageMark(int64 peerId, int64 msgId, const MessageMark &mark);
+
+	struct MessageReminder {
+		int64 peerId = 0;
+		int64 msgId = 0;
+		int64 at = 0;
+		QString text;
+	};
+	[[nodiscard]] bool hasMessageReminder(int64 peerId, int64 msgId) const;
+	void addMessageReminder(const MessageReminder &reminder);
+	void removeMessageReminder(int64 peerId, int64 msgId);
+	[[nodiscard]] std::vector<MessageReminder> takeDueReminders(int64 now);
 	[[nodiscard]] int localNamesVersion() const {
 		return _localNamesVersion;
 	}
@@ -741,6 +753,7 @@ private:
 	std::map<int64, QString> _localPeerNotes;
 	int _localNamesVersion = 0;
 	std::map<QString, MessageMark> _messageMarks;
+	std::vector<MessageReminder> _messageReminders;
 	rpl::variable<bool> _revealAllSpoilers = false;
 	rpl::variable<bool> _hideStoriesRow = false;
 	rpl::variable<bool> _localPremium = false;

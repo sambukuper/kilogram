@@ -1497,6 +1497,7 @@ void AddMessageActions(
 		AyuUi::AddRepeatMessageAction(menu, request.item, context);
 		AyuUi::AddMessageDetailsAction(menu, request.item);
 		AyuUi::AddMessageMarkAction(menu, list->controller(), request.item);
+		AyuUi::AddReminderAction(menu, list->controller(), request.item);
 	}
 
 	AddPostLinkAction(menu, request);

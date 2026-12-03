@@ -9417,6 +9417,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "ayu_MessageMark" = "Tags and Note";
 "ayu_MessageMarkTags" = "Tags (comma separated)";
 "ayu_MessageMarkNote" = "Note";
+"ayu_RemindAboutMessage" = "Remind About Message";
+"ayu_RemoveReminder" = "Remove Reminder";
+"ayu_Reminder" = "Reminder";
 "ayu_RevealAllSpoilers" = "Reveal All Spoilers";
 "ayu_HideStoriesRow" = "Hide Stories Row";
 "ayu_LocalPremium" = "Local Telegram Premium";

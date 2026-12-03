@@ -823,6 +823,47 @@ void AyuSettings::setMessageMark(
 	save();
 }
 
+bool AyuSettings::hasMessageReminder(int64 peerId, int64 msgId) const {
+	for (const auto &reminder : _messageReminders) {
+		if (reminder.peerId == peerId && reminder.msgId == msgId) {
+			return true;
+		}
+	}
+	return false;
+}
+
+void AyuSettings::addMessageReminder(const MessageReminder &reminder) {
+	removeMessageReminder(reminder.peerId, reminder.msgId);
+	_messageReminders.push_back(reminder);
+	save();
+}
+
+void AyuSettings::removeMessageReminder(int64 peerId, int64 msgId) {
+	const auto size = _messageReminders.size();
+	std::erase_if(_messageReminders, [&](const MessageReminder &r) {
+		return r.peerId == peerId && r.msgId == msgId;
+	});
+	if (_messageReminders.size() != size) {
+		save();
+	}
+}
+
+std::vector<AyuSettings::MessageReminder> AyuSettings::takeDueReminders(
+		int64 now) {
+	auto result = std::vector<MessageReminder>();
+	std::erase_if(_messageReminders, [&](const MessageReminder &r) {
+		if (r.at > now) {
+			return false;
+		}
+		result.push_back(r);
+		return true;
+	});
+	if (!result.empty()) {
+		save();
+	}
+	return result;
+}
+
 void AyuSettings::setRevealAllSpoilers(bool val) {
 	if (_revealAllSpoilers.current() == val) return;
 	_revealAllSpoilers = val;
@@ -1342,6 +1383,16 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		};
 	}
 
+	auto messageReminders = nlohmann::json::array();
+	for (const auto &reminder : s._messageReminders) {
+		messageReminders.push_back(nlohmann::json{
+			{"peerId", reminder.peerId},
+			{"msgId", reminder.msgId},
+			{"at", reminder.at},
+			{"text", reminder.text},
+		});
+	}
+
 	j = nlohmann::json{
 		{"ghostModeSettings", ghostAccounts},
 		{"useGlobalGhostMode", s._useGlobalGhostMode.current()},
@@ -1377,6 +1428,7 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"localNicknames", localNicknames},
 		{"localPeerNotes", localPeerNotes},
 		{"messageMarks", messageMarks},
+		{"messageReminders", messageReminders},
 		{"revealAllSpoilers", s._revealAllSpoilers.current()},
 		{"hideStoriesRow", s._hideStoriesRow.current()},
 		{"localPremium", s._localPremium.current()},
@@ -1554,6 +1606,20 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 				.tags = value.value("tags", QString()),
 				.note = value.value("note", QString()),
 			};
+		}
+	}
+	if (j.contains("messageReminders") && j["messageReminders"].is_array()) {
+		s._messageReminders.clear();
+		for (const auto &value : j["messageReminders"]) {
+			if (!value.is_object()) {
+				continue;
+			}
+			s._messageReminders.push_back(AyuSettings::MessageReminder{
+				.peerId = value.value("peerId", int64(0)),
+				.msgId = value.value("msgId", int64(0)),
+				.at = value.value("at", int64(0)),
+				.text = value.value("text", QString()),
+			});
 		}
 	}
 	s._revealAllSpoilers = j.value("revealAllSpoilers", defaults._revealAllSpoilers.current());
