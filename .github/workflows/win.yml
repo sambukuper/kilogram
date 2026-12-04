@@ -310,5 +310,5 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" artifact/* \
             --title "KiloGram $GITHUB_REF_NAME" \
-            --notes "Windows x64 build of KiloGram on Telegram Desktop 7.3.5." \
+            --notes "Windows x64 build of KiloGram on Telegram Desktop 7.5.1." \
           || gh release upload "$GITHUB_REF_NAME" artifact/* --clobber
