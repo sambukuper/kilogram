@@ -443,8 +443,6 @@ public:
 	void setCallMuteSoundVolume(int val);
 	void setCallCustomMuteSound(const QString &val);
 	void setCallCustomDeafenSound(const QString &val);
-	void setPeerCallVolume(uint64_t peerId, int val);
-	[[nodiscard]] int peerCallVolume(uint64_t peerId) const;
 	void setSimpleQuotesAndReplies(bool val);
 	void setHideFastShare(bool val);
 	void setForwardWithoutQuote(bool val);
@@ -783,7 +781,6 @@ private:
 	rpl::variable<int> _callMuteSoundVolume = 100;
 	rpl::variable<QString> _callCustomMuteSound;
 	rpl::variable<QString> _callCustomDeafenSound;
-	std::map<uint64_t, int> _peerCallVolumes;
 	rpl::variable<bool> _simpleQuotesAndReplies = false;
 	rpl::variable<bool> _hideFastShare = false;
 	rpl::variable<bool> _forwardWithoutQuote = false;

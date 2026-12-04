@@ -40,7 +40,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 // AyuGram includes
 #include "ayu/features/call_hotkey/call_hotkey.h"
-#include "ayu/features/call_volume/call_volume_adm_wrapper.h"
 #include "ayu/ayu_settings.h"
 
 
@@ -290,7 +289,6 @@ Call::Call(
 		_playbackVolume = percent;
 	}
 	setupMediaDevices();
-	setPlaybackVolume(AyuSettings::getInstance().peerCallVolume(peerToUser(_user->id).bare));
 	_noiseSuppression = AyuSettings::getInstance().callNoiseSuppression();
 	setupOutgoingVideo();
 }
@@ -335,7 +333,6 @@ Call::Call(
 	std::make_unique<Webrtc::VideoTrack>(
 		StartVideoState(video))) {
 	startWaitingTrack();
-	setPlaybackVolume(AyuSettings::getInstance().peerCallVolume(peerToUser(_user->id).bare));
 	_noiseSuppression = AyuSettings::getInstance().callNoiseSuppression();
 	setupOutgoingVideo();
 }
@@ -597,7 +594,7 @@ void Call::setPlaybackVolume(int percent) {
 	}
 	_playbackVolume = percent;
 	if (_instance) {
-		_instance->setOutputVolume(percent / 100.f);
+		_instance->setOutputVolume(_deafened.current() ? 0.f : (percent / 100.f));
 	}
 	auto &local = _user->session().local();
 	const auto key = PlaybackVolumeKey(_user);
@@ -808,7 +805,6 @@ void Call::redial() {
 	setState(State::Requesting);
 	_answerAfterDhConfigReceived = false;
 	startWaitingTrack();
-	setPlaybackVolume(AyuSettings::getInstance().peerCallVolume(peerToUser(_user->id).bare));
 	_delegate->callRedial(this);
 }
 
@@ -1244,7 +1240,7 @@ void Call::createAndStartController(const MTPDphoneCall &call) {
 			.audioInputId = captureDeviceIdInitial.value.toStdString(),
 			.audioOutputId = playbackDeviceIdInitial.value.toStdString(),
 			.inputVolume = 1.f,//settings.callInputVolume() / 100.f,
-			.outputVolume = _playbackVolume / 100.f,
+			.outputVolume = _deafened.current() ? 0.f : (_playbackVolume / 100.f),
 		},
 		.videoCapture = _videoCapture,
 		.stateUpdated = [=](tgcalls::State state) {
@@ -1823,41 +1819,13 @@ void Call::destroyController() {
 	setSignalBarCount(kSignalBarFinished);
 }
 
-void Call::setPlaybackVolume(int volumePercent) {
-	_playbackVolume = std::clamp(volumePercent, 0, 200);
-	auto gain = 1.0f;
-	if (_playbackVolume == 0) {
-		gain = 0.0f;
-	} else if (_playbackVolume <= 100) {
-		gain = _playbackVolume / 100.0f;
-	} else {
-		gain = 1.0f + (_playbackVolume - 100) / 100.0f;
-	}
-	if (_playbackGain) {
-		_playbackGain->store(gain, std::memory_order_relaxed);
-	}
-}
-
-int Call::playbackVolume() const {
-	return _playbackVolume;
-}
-
-std::shared_ptr<std::atomic<float>> Call::playbackGainAtomic() const {
-	return _playbackGain;
-}
-
 void Call::setDeafened(bool deafened) {
 	if (_deafened.current() == deafened) {
 		return;
 	}
 	_deafened = deafened;
-	if (deafened) {
-		// Zero latency, thread-safe: the ADM reads the gain on its own thread.
-		if (_playbackGain) {
-			_playbackGain->store(0.0f, std::memory_order_relaxed);
-		}
-	} else {
-		setPlaybackVolume(_playbackVolume);
+	if (_instance) {
+		_instance->setOutputVolume(deafened ? 0.f : (_playbackVolume / 100.f));
 	}
 	AyuFeatures::CallHotkey::PlayDeafenSound(deafened);
 }

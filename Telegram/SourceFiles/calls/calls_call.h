@@ -286,9 +286,6 @@ public:
 		return _lifetime;
 	}
 
-	void setPlaybackVolume(int volumePercent);
-	[[nodiscard]] int playbackVolume() const;
-	[[nodiscard]] std::shared_ptr<std::atomic<float>> playbackGainAtomic() const;
 	void setDeafened(bool deafened);
 	[[nodiscard]] bool deafened() const {
 		return _deafened.current();
@@ -405,7 +402,6 @@ private:
 	uint32 _screenGeneration = 0;
 	uint32 _screenToggleGeneration = 0;
 	std::unique_ptr<Webrtc::SystemAudioCapture> _systemAudioCapture;
-	std::shared_ptr<std::atomic<float>> _playbackGain = std::make_shared<std::atomic<float>>(1.0f);
 	bool _noiseSuppression = true;
 	int _playbackVolume = 100;
 	rpl::variable<bool> _deafened = false;
@@ -413,8 +409,6 @@ private:
 	const std::unique_ptr<Webrtc::VideoTrack> _videoOutgoing;
 
 	std::unique_ptr<Media::Audio::Track> _waitingTrack;
-
-	int _playbackVolume = 100;
 
 	rpl::lifetime _instanceLifetime;
 	rpl::lifetime _lifetime;

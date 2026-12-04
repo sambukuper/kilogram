@@ -261,10 +261,6 @@ set(ayugram_files
         ayu/features/reminders/reminders.h
         ayu/features/auto_reply/auto_reply.cpp
         ayu/features/auto_reply/auto_reply.h
-        ayu/features/call_volume/call_volume_adm_wrapper.cpp
-        ayu/features/call_volume/call_volume_adm_wrapper.h
-        ayu/features/call_volume/call_volume_slider.cpp
-        ayu/features/call_volume/call_volume_slider.h
         ayu/features/message_shot/message_shot_theme_state.cpp
         ayu/features/message_shot/message_shot_theme_state.h
         ayu/features/forward/ayu_forward.cpp
