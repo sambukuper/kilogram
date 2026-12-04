@@ -68,6 +68,28 @@ jobs:
         shell: cmd
 
     steps:
+      - name: Clean up preinstalled software.
+        shell: powershell
+        run: |
+          $before = (Get-PSDrive C).Free / 1GB
+          try {
+            $docker = Get-Service -Name docker -ErrorAction SilentlyContinue
+            if ($docker -and $docker.Status -eq 'Running') {
+              docker system prune -a -f 2>&1 | Out-Null
+              Stop-Service -Name docker -ErrorAction SilentlyContinue
+            }
+          } catch {}
+          wsl --shutdown 2> $null
+          Remove-Item "C:\Android", "$env:LOCALAPPDATA\Android", "C:\Program Files\dotnet", "C:\Miniconda", "C:\msys64", "$env:USERPROFILE\.cargo", "$env:USERPROFILE\.rustup", "$env:LOCALAPPDATA\Docker", "C:\ProgramData\DockerDesktop", "C:\ProgramData\Docker", "C:\Program Files\PostgreSQL", "C:\PostgreSQL", "C:\Program Files\MongoDB", "C:\Program Files\MySQL" -Recurse -Force -ErrorAction SilentlyContinue
+          Remove-Item "C:\ghcup", "C:\cabal", "C:\Program Files\LLVM", "C:\Program Files (x86)\LLVM", "C:\vcpkg", "C:\tools", "C:\ProgramData\Chocolatey", "C:\Program Files\Microsoft SQL Server", "C:\selenium", "C:\SeleniumWebDrivers", "C:\Program Files\R", "C:\Program Files (x86)\R", "C:\rtools*", "C:\Program Files\Google\Chrome*", "C:\Program Files (x86)\Google\Chrome*", "C:\Program Files\Mozilla Firefox*", "C:\ProgramData\Package Cache" -Recurse -Force -ErrorAction SilentlyContinue
+          # The _Instances registry is how vswhere finds Visual Studio.
+          Get-ChildItem "C:\ProgramData\Microsoft\VisualStudio\Packages" -Exclude _Instances -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+          if (Test-Path 'C:\hostedtoolcache\windows') {
+            Get-ChildItem 'C:\hostedtoolcache\windows' -Exclude 'Python' | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+          }
+          Write-Host ('{0:N1} GB -> {1:N1} GB free' -f $before, ((Get-PSDrive C).Free / 1GB))
+          exit 0
+
       - name: Prepare directories.
         run: |
           mkdir %userprofile%\TBuild
@@ -84,43 +106,6 @@ jobs:
         with:
           submodules: recursive
           path: ${{ env.TBUILD }}\${{ env.REPO_NAME }}
-
-      - name: Free up runner disk space.
-        shell: powershell
-        run: |
-          "Before: {0:N1} GB free" -f ((Get-PSDrive C).Free/1GB)
-          try {
-            $docker = Get-Service -Name docker -ErrorAction SilentlyContinue
-            if ($docker -and $docker.Status -eq 'Running') {
-              docker system prune -a -f 2>&1 | Out-Null
-            }
-          } catch {}
-          $paths = @(
-            'C:\Android',
-            'C:\Users\runneradmin\AppData\Local\Android',
-            'C:\ProgramData\DockerDesktop',
-            'C:\ProgramData\Docker',
-            'C:\ProgramData\Chocolatey',
-            'C:\SeleniumWebDrivers',
-            'C:\vcpkg',
-            'C:\tools',
-            'C:\Program Files\dotnet',
-            'C:\Program Files\LLVM',
-            'C:\Program Files (x86)\LLVM',
-            'C:\Program Files\Microsoft SQL Server',
-            'C:\Program Files\MySQL',
-            'C:\Program Files\PostgreSQL',
-            'C:\Program Files\MongoDB'
-          )
-          foreach ($p in $paths) {
-            if (Test-Path $p) {
-              Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $p
-            }
-          }
-          if (Test-Path 'C:\hostedtoolcache\windows') {
-            Get-ChildItem 'C:\hostedtoolcache\windows' -Exclude 'Python' | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-          }
-          "After: {0:N1} GB free" -f ((Get-PSDrive C).Free/1GB)
 
       - name: First set up.
         shell: bash
@@ -149,8 +134,8 @@ jobs:
       - name: Configure pagefile.
         uses: al-cheb/configure-pagefile-action@v1.4
         with:
-          minimum-size: 8GB
-          maximum-size: 32GB
+          minimum-size: 4GB
+          maximum-size: 16GB
           disk-root: 'C:'
 
       - name: NuGet sources.
@@ -189,8 +174,53 @@ jobs:
           key: ${{ runner.OS }}-x64-qt-${{ env.CMAKE_CONFIG }}-${{ env.CACHE_KEY }}
           restore-keys: ${{ runner.OS }}-x64-qt-
 
+      - name: Prune stale Qt builds.
+        shell: powershell
+        run: |
+          $qtVersion = (Select-String -Path "$env:TBUILD\$env:REPO_NAME\Telegram\build\qt_version.py" -Pattern "os.environ\['QT'\] = '([^']+)'").Matches.Groups[1].Value
+          if (-not $qtVersion) { throw "Could not parse Qt version from qt_version.py" }
+          Write-Host "Qt version: $qtVersion"
+          "Before: {0:N1} GB free" -f ((Get-PSDrive C).Free/1GB)
+          if (Test-Path $env:LibrariesPath) {
+            Get-ChildItem $env:LibrariesPath -Directory | Where-Object {
+              (($_.Name -match '^qt_') -and ($_.Name -ne "qt_$qtVersion")) -or
+              (($_.Name -match '^Qt-') -and ($_.Name -ne "Qt-$qtVersion"))
+            } | ForEach-Object {
+              Write-Host "Removing stale Qt dir: $($_.FullName)"
+              Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $_.FullName
+            }
+            if (-not (Test-Path "$env:LibrariesPath\cache_keys\qt_$qtVersion")) {
+              $partial = Join-Path $env:LibrariesPath "qt_$qtVersion"
+              if (Test-Path $partial) {
+                Write-Host "Removing partial Qt build with no cache key: $partial"
+                Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $partial
+              }
+            }
+          }
+          if ($env:SDK) {
+            $kits = 'C:\Program Files (x86)\Windows Kits\10'
+            foreach ($sub in 'bin','Include','Lib') {
+              $dir = Join-Path $kits $sub
+              if (Test-Path $dir) {
+                Get-ChildItem $dir -Directory | Where-Object { ($_.Name -match '^10\.0\.') -and ($_.Name -ne $env:SDK) } | ForEach-Object {
+                  Write-Host "Removing old Windows SDK: $($_.FullName)"
+                  Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $_.FullName
+                }
+              }
+            }
+          }
+          $msvcTools = 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC'
+          if (Test-Path $msvcTools) {
+            Get-ChildItem $msvcTools -Directory | Where-Object { ($_.Name -match '^14\.') -and ($_.Name -notmatch '^14\.44') } | ForEach-Object {
+              Write-Host "Removing unused MSVC toolset: $($_.FullName)"
+              Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $_.FullName
+            }
+          }
+          "After: {0:N1} GB free" -f ((Get-PSDrive C).Free/1GB)
+
       - name: Libraries.
         run: |
+          set CARGO_INCREMENTAL=0
           if "${{ env.CMAKE_CONFIG }}" == "Debug" (
             %TBUILD%\%REPO_NAME%\Telegram\build\prepare\win.bat skip-release silent
           ) else (
