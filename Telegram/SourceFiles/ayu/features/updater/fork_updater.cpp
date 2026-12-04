@@ -58,12 +58,22 @@ Data &data() {
 	return value;
 }
 
-std::array<int, 3> parseVersion(QString version) {
+std::array<int, 4> parseVersion(QString version) {
 	if (version.startsWith('v') || version.startsWith('V')) {
 		version = version.mid(1);
 	}
+	auto result = std::array<int, 4>{ 0, 0, 0, 0 };
+	const auto dash = version.indexOf('-');
+	if (dash >= 0) {
+		// Fork suffix like "-kg1": its number is the 4th component,
+		// so a later kg build of the same base version counts as newer.
+		const auto suffix = version.mid(dash + 1);
+		if (suffix.startsWith("kg")) {
+			result[3] = suffix.mid(2).toInt();
+		}
+		version = version.left(dash);
+	}
 	const auto parts = version.split('.');
-	auto result = std::array<int, 3>{ 0, 0, 0 };
 	for (auto i = 0; i < int(parts.size()) && i < 3; ++i) {
 		result[i] = parts[i].toInt();
 	}
