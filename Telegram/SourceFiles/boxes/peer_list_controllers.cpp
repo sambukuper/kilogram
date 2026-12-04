@@ -9,51 +9,52 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "api/api_chat_participants.h"
 #include "api/api_premium.h" // MessageMoneyRestriction.
+#include "apiwrap.h"
 #include "base/random.h"
+#include "base/unixtime.h"
 #include "boxes/filters/edit_filter_chats_list.h"
-#include "settings/settings_common.h"
+#include "data/data_changes.h"
+#include "data/data_channel.h"
+#include "data/data_chat.h"
+#include "data/data_community.h"
+#include "data/data_folder.h"
+#include "data/data_forum.h"
+#include "data/data_forum_topic.h"
+#include "data/data_histories.h"
+#include "data/data_peer_values.h"
+#include "data/data_saved_messages.h"
+#include "data/data_saved_sublist.h"
+#include "data/data_session.h"
+#include "data/data_stories.h"
+#include "data/data_user.h"
+#include "dialogs/ui/dialogs_layout.h"
+#include "dialogs/dialogs_main_list.h"
+#include "history/history.h"
+#include "history/history_item.h"
+#include "lang/lang_keys.h"
+#include "main/main_session.h"
+#include "mainwidget.h"
+#include "mainwindow.h"
+#include "payments/ui/payments_reaction_box.h"
 #include "settings/sections/settings_premium.h"
+#include "settings/settings_common.h"
 #include "ui/boxes/confirm_box.h"
+#include "ui/effects/outline_segments.h"
 #include "ui/effects/round_checkbox.h"
 #include "ui/text/text_utilities.h"
 #include "ui/widgets/menu/menu_add_action_callback_factory.h"
 #include "ui/widgets/checkbox.h"
 #include "ui/widgets/popup_menu.h"
 #include "ui/wrap/padding_wrap.h"
+#include "ui/wrap/slide_wrap.h"
 #include "ui/painter.h"
 #include "ui/ui_utility.h"
-#include "main/main_session.h"
-#include "data/data_peer_values.h"
-#include "data/data_saved_messages.h"
-#include "data/data_saved_sublist.h"
-#include "data/data_session.h"
-#include "data/data_stories.h"
-#include "data/data_channel.h"
-#include "data/data_chat.h"
-#include "data/data_community.h"
-#include "data/data_user.h"
-#include "data/data_forum.h"
-#include "data/data_forum_topic.h"
-#include "data/data_folder.h"
-#include "data/data_histories.h"
-#include "data/data_changes.h"
-#include "dialogs/ui/dialogs_layout.h"
-#include "apiwrap.h"
-#include "mainwidget.h"
-#include "mainwindow.h"
-#include "lang/lang_keys.h"
-#include "history/history.h"
-#include "history/history_item.h"
-#include "dialogs/dialogs_main_list.h"
-#include "payments/ui/payments_reaction_box.h"
-#include "ui/effects/outline_segments.h"
-#include "ui/wrap/slide_wrap.h"
 #include "window/window_separate_id.h"
-#include "window/window_session_controller.h" // showAddContact()
-#include "base/unixtime.h"
+#include "window/window_session_controller.h" // showPeerHistory()
+
 #include "styles/style_boxes.h"
-#include "styles/style_dialogs.h"
 #include "styles/style_chat_helpers.h"
+#include "styles/style_dialogs.h"
 #include "styles/style_menu_icons.h"
 #include "styles/style_premium.h"
 
@@ -116,6 +117,50 @@ private:
 	}
 
 };
+void ShowChooseTopicBox(
+		not_null<PeerListController*> controller,
+		base::weak_ptr<base::has_weak_ptr> guard,
+		not_null<Data::Forum*> forum,
+		not_null<FnMut<void(not_null<Data::Thread*>)>*> storedCallback,
+		not_null<const Fn<bool(not_null<Data::Thread*>)>*> storedFilter) {
+	const auto weak = std::make_shared<base::weak_qptr<Ui::BoxContent>>();
+	auto callback = [=](not_null<Data::Thread*> thread) {
+		const auto exists = guard.get();
+		if (!exists) {
+			if (*weak) {
+				(*weak)->closeBox();
+			}
+			return;
+		}
+		auto onstack = std::move(*storedCallback);
+		onstack(thread);
+		if (guard) {
+			*storedCallback = std::move(onstack);
+		} else if (*weak) {
+			(*weak)->closeBox();
+		}
+	};
+	const auto filter = [=](not_null<Data::Thread*> thread) {
+		return guard && (!*storedFilter || (*storedFilter)(thread));
+	};
+	auto owned = Box<PeerListBox>(
+		std::make_unique<ChooseTopicBoxController>(
+			forum,
+			std::move(callback),
+			filter),
+		[=](not_null<PeerListBox*> box) {
+			box->addButton(tr::lng_cancel(), [=] {
+				box->closeBox();
+			});
+
+			forum->destroyed(
+			) | rpl::on_next([=] {
+				box->closeBox();
+			}, box->lifetime());
+		});
+	*weak = owned.data();
+	controller->delegate()->peerListUiShow()->showBox(std::move(owned));
+}
 
 } // namespace
 
@@ -953,43 +998,7 @@ void ChooseRecipientBoxController::rowClicked(not_null<PeerListRow*> row) {
 	auto guard = base::make_weak(this);
 	const auto peer = row->peer();
 	if (const auto forum = peer->forum()) {
-		const auto weak = std::make_shared<base::weak_qptr<Ui::BoxContent>>();
-		auto callback = [=](not_null<Data::Thread*> thread) {
-			const auto exists = guard.get();
-			if (!exists) {
-				if (*weak) {
-					(*weak)->closeBox();
-				}
-				return;
-			}
-			auto onstack = std::move(_callback);
-			onstack(thread);
-			if (guard) {
-				_callback = std::move(onstack);
-			} else if (*weak) {
-				(*weak)->closeBox();
-			}
-		};
-		const auto filter = [=](not_null<Data::Thread*> thread) {
-			return guard && (!_filter || _filter(thread));
-		};
-		auto owned = Box<PeerListBox>(
-			std::make_unique<ChooseTopicBoxController>(
-				forum,
-				std::move(callback),
-				filter),
-			[=](not_null<PeerListBox*> box) {
-				box->addButton(tr::lng_cancel(), [=] {
-					box->closeBox();
-				});
-
-				forum->destroyed(
-				) | rpl::on_next([=] {
-					box->closeBox();
-				}, box->lifetime());
-			});
-		*weak = owned.data();
-		delegate()->peerListUiShow()->showBox(std::move(owned));
+		ShowChooseTopicBox(this, guard, forum, &_callback, &_filter);
 		return;
 	} else if (const auto monoforum = peer->monoforum()) {
 		const auto weak = std::make_shared<base::weak_qptr<Ui::BoxContent>>();
@@ -1157,6 +1166,8 @@ void ChooseTopicSearchController::searchOnServer() {
 		MTP_flags(MTPmessages_GetForumTopics::Flag::f_q),
 		_forum->peer()->input(),
 		MTP_string(_query),
+		MTPlong(), // icon_emoji_id
+		MTPBool(), // closed
 		MTP_int(_offsetDate),
 		MTP_int(_offsetId),
 		MTP_int(_offsetTopicId),
@@ -1191,7 +1202,9 @@ void ChooseTopicSearchController::searchOnServer() {
 		}
 		delegate()->peerListSearchRefreshRows();
 	}).fail([=] {
+		_requestId = 0;
 		_allLoaded = true;
+		delegate()->peerListSearchRefreshRows();
 	}).send();
 }
 
@@ -1548,43 +1561,7 @@ void ChooseCommunityChatBoxController::rowClicked(not_null<PeerListRow*> row) {
 	auto guard = base::make_weak(this);
 	const auto peer = row->peer();
 	if (const auto forum = peer->forum()) {
-		const auto weak = std::make_shared<base::weak_qptr<Ui::BoxContent>>();
-		auto callback = [=](not_null<Data::Thread*> thread) {
-			const auto exists = guard.get();
-			if (!exists) {
-				if (*weak) {
-					(*weak)->closeBox();
-				}
-				return;
-			}
-			auto onstack = std::move(_callback);
-			onstack(thread);
-			if (guard) {
-				_callback = std::move(onstack);
-			} else if (*weak) {
-				(*weak)->closeBox();
-			}
-		};
-		const auto filter = [=](not_null<Data::Thread*> thread) {
-			return guard && (!_filter || _filter(thread));
-		};
-		auto owned = Box<PeerListBox>(
-			std::make_unique<ChooseTopicBoxController>(
-				forum,
-				std::move(callback),
-				filter),
-			[=](not_null<PeerListBox*> box) {
-				box->addButton(tr::lng_cancel(), [=] {
-					box->closeBox();
-				});
-
-				forum->destroyed(
-				) | rpl::on_next([=] {
-					box->closeBox();
-				}, box->lifetime());
-			});
-		*weak = owned.data();
-		delegate()->peerListUiShow()->showBox(std::move(owned));
+		ShowChooseTopicBox(this, guard, forum, &_callback, &_filter);
 		return;
 	}
 	auto onstack = base::take(_callback);
