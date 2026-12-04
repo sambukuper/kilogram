@@ -1,245 +1,63 @@
-workflow: Windows. ref: refs/tags/v26.12.7 sha: 868bd31ac149a9846643984d0bc3398d44a13c4a run: 47192298705
+workflow: Linux. ref: refs/heads/dev sha: fdf4b6b6c2b059542e45ef03825f7b403c39304d run: 47405352636
 === first errors ===
-3074:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xutility(458,14): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3077:C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(625,18): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3080:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(670,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3083:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_comment.cpp(71,6): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3095:C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(148,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3098:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_key_protection.cpp(1612,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3113:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_login.cpp(1,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3117:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3126:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3129:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request_box.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3136:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request_box.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3140:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_messages.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3147:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_messages.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3151:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_store.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3158:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_store.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3162:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_unlock.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3169:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_unlock.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3173:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_user_addresses.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3180:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_user_addresses.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-3184:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_vault.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-=== log lines 3034-3194 ===
-  chat_filters_tabs_strip.cpp
-  peer_bubble.cpp
-  countryinput.cpp
-  dynamic_thumbnails.cpp
-  filter_icons.cpp
-  filter_icon_panel.cpp
-  item_text_options.cpp
-  rows_scroll_cache.cpp
-  top_background_gradient.cpp
-  unread_badge.cpp
-  video_userpic_player.cpp
-  wallet_address.cpp
-  wallet_address_label.cpp
-  wallet_amount_field.cpp
-  wallet_amount_painter.cpp
-  wallet_api.cpp
-  wallet_card_colors.cpp
-  wallet_card_drag.cpp
-  wallet_card_editor.cpp
-  wallet_card_flight.cpp
-  wallet_card_float.cpp
-  wallet_card_foreground.cpp
-  wallet_card_look.cpp
-  wallet_card_space.cpp
-  wallet_card_stickers.cpp
-  wallet_card_transition.cpp
-  wallet_card_view.cpp
-  wallet_card_view_motion.cpp
-  wallet_chat_show.cpp
-  wallet_collectible_media.cpp
-  wallet_collectible_record.cpp
-  wallet_collectibles.cpp
-  wallet_collectibles_hint.cpp
-  wallet_collectibles_viewport.cpp
-  wallet_comment.cpp
-  wallet_content.cpp
-  wallet_custody.cpp
-  wallet_diamond_flight.cpp
-  wallet_engine.cpp
-  wallet_fiat.cpp
-C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xutility(458,14): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_card_view.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(625,18): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_collectibles.cpp')
-  
-C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(670,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_content.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_comment.cpp(71,6): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_comment.cpp')
-  
-  wallet_gift_move_presentation.cpp
-  wallet_key_protection.cpp
-  wallet_move_to_gifts.cpp
-  wallet_onramp.cpp
-  wallet_own_card.cpp
-  wallet_palette.cpp
-  wallet_panel.cpp
-  wallet_phrase_shares.cpp
-  wallet_rates.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\consumer.h(148,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_move_to_gifts.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_key_protection.cpp(1612,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_key_protection.cpp')
-  
-  wallet_send_preparation.cpp
-  wallet_session.cpp
-  wallet_session_deposit.cpp
-  wallet_session_gift_moves.cpp
-  wallet_session_waits.cpp
-  wallet_stream.cpp
-  wallet_ton_connect.cpp
-  wallet_ton_connect_box.cpp
-  wallet_ton_connect_claims.cpp
-  wallet_ton_connect_emulation.cpp
-  wallet_ton_connect_link.cpp
-  wallet_ton_connect_login.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_login.cpp(1,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_ton_connect_login.cpp')
-  
-  wallet_ton_connect_request.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  wallet_ton_connect_request_box.cpp
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_ton_connect_request.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request.cpp(1,1):
-      the system returned code 1455: The paging file is too small for this operation to complete.
-  
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_ton_connect_request.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request_box.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_ton_connect_request_box.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request_box.cpp(1,1):
-      PCH: Unable to commit memory across file map
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request_box.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_ton_connect_request_box.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_ton_connect_request_box.cpp')
-  
-  wallet_transfer_messages.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_messages.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_transfer_messages.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_messages.cpp(1,1):
-      PCH: Unable to commit memory across file map
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_messages.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_messages.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_transfer_messages.cpp')
-  
-  wallet_transfer_store.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_store.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_transfer_store.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_store.cpp(1,1):
-      PCH: Unable to commit memory across file map
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_store.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_transfer_store.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_transfer_store.cpp')
-  
-  wallet_unlock.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_unlock.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_unlock.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_unlock.cpp(1,1):
-      PCH: Unable to commit memory across file map
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_unlock.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_unlock.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_unlock.cpp')
-  
-  wallet_user_addresses.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_user_addresses.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_user_addresses.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_user_addresses.cpp(1,1):
-      PCH: Unable to commit memory across file map
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_user_addresses.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_user_addresses.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_user_addresses.cpp')
-  
-  wallet_vault.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_vault.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_vault.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_vault.cpp(1,1):
-      PCH: Unable to commit memory across file map
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_vault.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_vault.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_vault.cpp')
-  
-  wallet_window_transition.cpp
 === last 60 lines ===
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_export_rich_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_export_rich_Release.cpp')
-  
-  qrc_picker_Release.cpp
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_picker_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_picker_Release.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_picker_Release.cpp(1,1):
-      PCH: Unable to commit memory across file map
-      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_picker_Release.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_picker_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_picker_Release.cpp')
-  
-  qrc_telegram_Release.cpp
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_telegram_Release.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1):
-      PCH: Unable to commit memory across file map
-      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_telegram_Release.cpp')
-  
-  qrc_sounds_Release.cpp
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_sounds_Release.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1):
-      PCH: Unable to commit memory across file map
-      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_sounds_Release.cpp')
-  
-  qrc_shaders_Release.cpp
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file 'Telegram_autogen/J2CBEEI3P5/qrc_shaders_Release.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1):
-      PCH: Unable to commit memory across file map
-      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file 'Telegram_autogen/J2CBEEI3P5/qrc_shaders_Release.cpp')
-  
-  qrc_models_Release.cpp
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file 'Telegram_autogen/DZDAKFTJRW/qrc_models_Release.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1):
-      PCH: Unable to commit memory across file map
-      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1):
-      please visit https://aka.ms/pch-help for more details
-  
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-  (compiling source file 'Telegram_autogen/DZDAKFTJRW/qrc_models_Release.cpp')
-  
+-- Looking for include file sys/random.h
+-- Looking for include file sys/random.h - found
+-- Looking for include file unistd.h
+-- Looking for include file unistd.h - found
+-- Looking for arc4random_buf
+-- Looking for arc4random_buf - not found
+-- Looking for asprintf
+-- Looking for asprintf - found
+-- Looking for clock_gettime
+-- Looking for clock_gettime - found
+-- Looking for explicit_bzero
+-- Looking for explicit_bzero - found
+-- Looking for freezero
+-- Looking for freezero - not found
+-- Looking for getline
+-- Looking for getline - found
+-- Looking for getpagesize
+-- Looking for getpagesize - found
+-- Looking for getrandom
+-- Looking for getrandom - found
+-- Looking for memset_s
+-- Looking for memset_s - not found
+-- Looking for recallocarray
+-- Looking for recallocarray - not found
+-- Looking for strlcat
+-- Looking for strlcat - not found
+-- Looking for strlcpy
+-- Looking for strlcpy - not found
+-- Looking for strsep
+-- Looking for strsep - found
+-- Looking for sysconf
+-- Looking for sysconf - found
+-- Looking for timespecsub
+-- Looking for timespecsub - not found
+-- Looking for timingsafe_bcmp
+-- Looking for timingsafe_bcmp - not found
+-- Checking for module 'libudev'
+--   Found libudev, version 239
+-- Found Python3: /usr/bin/python3.12 (found version "3.12.16") found components: Interpreter 
+-- QSB: found /usr/local/bin/qsb, will compile /usr/src/tdesktop/Telegram/shaders/*.vert/*.frag/*.comp
+-- Models: will bake /usr/src/tdesktop/Telegram/Resources/art/**/*.obj -> .binobj
+-- Performing Test DESKTOP_APP__fstack_protector_strong_EXISTS
+-- Performing Test DESKTOP_APP__fstack_protector_strong_EXISTS - Success
+-- Performing Test DESKTOP_APP__fstack_clash_protection_EXISTS
+-- Performing Test DESKTOP_APP__fstack_clash_protection_EXISTS - Success
+-- Performing Test DESKTOP_APP__fcf_protection_EXISTS
+-- Performing Test DESKTOP_APP__fcf_protection_EXISTS - Success
+-- Performing Test DESKTOP_APP__ftrivial_auto_var_init_zero_EXISTS
+-- Performing Test DESKTOP_APP__ftrivial_auto_var_init_zero_EXISTS - Success
+-- Configuring done (13.6s)
+CMake Error at Telegram/cmake/lib_tgcalls.cmake:7 (add_library):
+  Cannot find source file:
+
+    /usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceNetworking.cpp
+Call Stack (most recent call first):
+  Telegram/CMakeLists.txt:39 (include)
+
+
+-- Generating done (0.5s)
+CMake Generate step failed.  Build files cannot be regenerated correctly.
