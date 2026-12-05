@@ -1,227 +1,118 @@
-workflow: Windows. ref: refs/heads/dev sha: 8c6e5f6cc869ad40111a63587b74e286944a9120 run: 47512921008
+workflow: Linux. ref: refs/heads/dev sha: 8c6e5f6cc869ad40111a63587b74e286944a9120 run: 47512920903
 === first errors ===
-857:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\info\profile\info_profile_music_button.h(38,12): error C3646: 'msgId': unknown override specifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-860:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\info\profile\info_profile_music_button.h(38,2): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-=== log lines 817-977 ===
-  restore_windows_offer.cpp
-  top_peers_strip.cpp
-  undo_controller.cpp
-  editor_audio_disc_button.cpp
-  editor_video_layer_button.cpp
-  editor_audio_menu.cpp
-  editor_crop.cpp
-  editor_enhance.cpp
-  editor_enhance_indicator.cpp
-  editor_keys_legend.cpp
-  editor_link_pill.cpp
-  editor_layer_widget.cpp
-  editor_trim_timeline.cpp
-  photo_editor_common.cpp
-  editor_round_record_button.cpp
-  scene.cpp
-  scene_item_animated.cpp
-  scene_item_base.cpp
-  scene_item_canvas.cpp
-  scene_item_image.cpp
-  scene_item_line.cpp
-  scene_item_link.cpp
-  scene_item_location.cpp
-  scene_item_shape.cpp
-  scene_item_text.cpp
-  scene_item_video.cpp
-  scene_item_weather.cpp
-  scene_emoji_document.cpp
-  scene_text_editing.cpp
-  video_clip.cpp
-  video_editor_common.cpp
-  about_cocoon_box.cpp
-  history_view_top_toast.cpp
-  history_view_characters_limit.cpp
-  bubble_raster.cpp
-  bubble_rhi.cpp
-  history_view_voice_record_button.cpp
-  info_flexible_scroll.cpp
-  info_profile_icon.cpp
-  info_profile_music_button.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\info\profile\info_profile_music_button.h(38,12): error C3646: 'msgId': unknown override specifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\info\profile\info_profile_music_button.h(38,2): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-  info_profile_text.cpp
-  info_profile_top_bar_action_button.cpp
-  info_userpic_bubble_wrap.cpp
-  info_userpic_color_circle_button.cpp
-  info_userpic_emoji_builder_layer.cpp
-  boost_badge.cpp
-  giveaway_type_row.cpp
-  select_countries_box.cpp
-  earn_format.cpp
-  earn_icons.cpp
-  intro_code_input.cpp
-  abstract_layout_item.cpp
-  layout_mosaic.cpp
-  layout_position.cpp
-  layout_selection.cpp
-  media_clip_check_streaming.cpp
-  media_clip_ffmpeg.cpp
-  media_clip_implementation.cpp
-  media_clip_reader.cpp
-  media_player_button.cpp
-  media_player_dropdown.cpp
-  media_audio_waveform.cpp
-  media_video_canvas.cpp
-  media_video_encode.cpp
-  media_stories_discard_prompt.cpp
-  gift_resale_filter.cpp
-  menu_action_with_thumbnail.cpp
-  menu_checked_action.cpp
-  menu_check_item.cpp
-  menu_item_rate_transcribe.cpp
-  menu_timecode_action.cpp
-  menu_ttl.cpp
-  passport_details_row.cpp
-  passport_form_row.cpp
-  payments_edit_card.cpp
-  payments_edit_information.cpp
-  payments_form_summary.cpp
-  payments_field.cpp
-  payments_panel.cpp
-  payments_reaction_box.cpp
-  current_geo_location_win.cpp
-  profile_back_button.cpp
-  settings_silent_send.cpp
-  settings_common.cpp
-  settings_key_navigation.cpp
-  settings_cloud_password_common.cpp
-  chart_lines_filter_controller.cpp
-  chart_rulers_data.cpp
-  chart_widget.cpp
-  segment_tree.cpp
-  statistics_data_deserialize.cpp
-  statistics_format_values.cpp
-  statistics_graphics.cpp
-  statistics_sheets.cpp
-  statistics_xlsx.cpp
-  abstract_chart_view.cpp
-  bar_chart_view.cpp
-  chart_rulers_view.cpp
-  chart_view_factory.cpp
-  linear_chart_view.cpp
-  stack_chart_common.cpp
-  stack_linear_chart_common.cpp
-  stack_linear_chart_view.cpp
-  chart_header_widget.cpp
-  chart_lines_filter_widget.cpp
-  point_details_widget.cpp
-  boost_box.cpp
-  calendar_box.cpp
-  choose_date_time.cpp
-  choose_font_box.cpp
-  choose_language_box.cpp
-  choose_time.cpp
-  collectible_info_box.cpp
-  confirm_box.cpp
-  confirm_phone_box.cpp
-  country_select_box.cpp
-  edit_birthday_box.cpp
-  edit_factcheck_box.cpp
-  edit_invite_link.cpp
-  rate_call_box.cpp
-  report_box_graphics.cpp
-  show_or_premium_box.cpp
-  single_choice_box.cpp
-  time_picker_box.cpp
-  attach_abstract_single_file_preview.cpp
-  attach_abstract_single_media_preview.cpp
-  attach_album_preview.cpp
-  attach_album_thumbnail.cpp
-  attach_bot_downloads.cpp
-  attach_bot_webview.cpp
-  standalone_layer_stack.cpp
-  attach_controls.cpp
-  attach_extensions.cpp
-  attach_prepare.cpp
-  attach_send_files_way.cpp
-  attach_single_file_preview.cpp
-  attach_single_media_preview.cpp
-  chat_style.cpp
-  chat_style_radius.cpp
-  chat_theme.cpp
-  chat_theme_readability.cpp
-  chats_filter_tag.cpp
-  forward_options_box.cpp
-  group_call_bar.cpp
-  group_call_userpics.cpp
-  message_bar.cpp
-  message_bubble.cpp
-  more_chats_bar.cpp
-  pinned_bar.cpp
-  requests_bar.cpp
-  torn_edge.cpp
-  unsupported_notice.cpp
-  menu_volume_item.cpp
-  button_busy.cpp
-  button_context_menu.cpp
+2093:FAILED: [code=1] Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_music_button.cpp.o 
+2096:/usr/src/tdesktop/Telegram/SourceFiles/info/profile/info_profile_music_button.h:38:9: error: ‘FullMsgId’ does not name a type
+=== log lines 2053-2213 ===
+[1341/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_audio_menu.cpp.o
+[1342/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_enhance.cpp.o
+[1343/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_video_layer_button.cpp.o
+[1344/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_crop.cpp.o
+[1345/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/dialogs/ui/top_peers_strip.cpp.o
+/usr/src/tdesktop/Telegram/SourceFiles/dialogs/ui/top_peers_strip.cpp: In member function ‘void Dialogs::TopPeersStrip::paintUserpic(Painter&, int, int, int, bool)’:
+/usr/src/tdesktop/Telegram/SourceFiles/dialogs/ui/top_peers_strip.cpp:865:28: warning: variable ‘skip’ set but not used [-Wunused-but-set-variable]
+  865 |                 const auto skip = st::dialogsOnlineBadgeSkip;
+      |                            ^~~~
+[1346/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_enhance_indicator.cpp.o
+[1347/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_link_pill.cpp.o
+[1348/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_layer_widget.cpp.o
+[1349/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_round_record_button.cpp.o
+[1350/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/photo_editor_common.cpp.o
+[1351/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_keys_legend.cpp.o
+[1352/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_animated.cpp.o
+[1353/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_image.cpp.o
+[1354/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_canvas.cpp.o
+[1355/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_trim_timeline.cpp.o
+[1356/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_line.cpp.o
+[1357/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_base.cpp.o
+[1358/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_link.cpp.o
+[1359/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_shape.cpp.o
+[1360/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_location.cpp.o
+[1361/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene.cpp.o
+[1362/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_weather.cpp.o
+[1363/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_video.cpp.o
+[1364/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_emoji_document.cpp.o
+[1365/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_text.cpp.o
+[1366/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/video/video_editor_common.cpp.o
+[1367/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_text_editing.cpp.o
+[1368/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/history/view/controls/voice_record/bubble_raster.cpp.o
+[1369/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/history/view/controls/history_view_characters_limit.cpp.o
+[1370/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/video/video_clip.cpp.o
+[1371/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/ui/boxes/about_cocoon_box.cpp.o
+[1372/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/history/history_view_top_toast.cpp.o
+[1373/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/history/view/controls/voice_record/bubble_rhi.cpp.o
+[1374/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_icon.cpp.o
+[1375/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_top_bar_action_button.cpp.o
+[1376/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_music_button.cpp.o
+FAILED: [code=1] Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_music_button.cpp.o 
+/usr/bin/ccache  g++ -DAL_LIBTYPE_STATIC -DBWE_TEST_LOGGING_COMPILE_TIME_ENABLE=0 -DCRL_USE_TMC -DGI_INLINE -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_56 -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_56 -DHAVE_WEBRTC_VIDEO -DKCOREADDONS_EXPORT="" -DNDEBUG -DNO_MAIN_THREAD_WRAPPING -DOPENSSL_SUPPRESS_DEPRECATED -DQT_CORE_LIB -DQT_DBUS_LIB -DQT_DEPRECATED_WARNINGS_SINCE=0x051500 -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_DEBUG -DQT_NO_KEYWORDS -DQT_OPENGLWIDGETS_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_SVG_LIB -DQT_WAYLANDCOMPOSITOR_LIB -DQT_WIDGETS_LIB -DRTC_DISABLE_TRACE_EVENTS -DRTC_ENABLE_H265 -DRTC_ENABLE_VP9 -DTGCALLS_USE_STD_OPTIONAL -DTMC_WORK_ITEM=FUNCORO -DUSE_FILE32API=1 -DWEBRTC_APM_DEBUG_DUMP=0 -DWEBRTC_DUMMY_AUDIO_BUILD -DWEBRTC_ENABLE_PROTOBUF=0 -DWEBRTC_EXCLUDE_BUILT_IN_SSL_ROOT_CERTS -DWEBRTC_HAVE_DCSCTP -DWEBRTC_HAVE_SCTP -DWEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE -DWEBRTC_LIBRARY_IMPL -DWEBRTC_LINUX -DWEBRTC_NON_STATIC_TRACE_EVENT_HANDLERS=1 -DWEBRTC_OPUS_SUPPORT_120MS_PTIME=1 -DWEBRTC_OPUS_VARIABLE_COMPLEXITY=0 -DWEBRTC_POSIX -DWEBRTC_USE_BUILTIN_ISAC_FLOAT -DWEBRTC_USE_H264 -DWEBRTC_USE_PIPEWIRE -DWEBRTC_USE_X11 -DZXCVBN_DETAIL_LEN=100 -D_LARGEFILE64_SOURCE=1 -DCMAKE_INTDIR=\"Release\" -DLANG_KEYS_SUBSET=\"lang_subsets/info/profile/info_profile_music_button.cpp.h\" -I/usr/src/tdesktop/out/Telegram/gen -I/usr/src/tdesktop/Telegram/SourceFiles -I/usr/src/tdesktop/out/Telegram/lib_ui/gen -I/usr/src/tdesktop/Telegram/lib_ui -I/usr/src/tdesktop/Telegram/lib_ui/emoji_suggestions -I/usr/src/tdesktop/Telegram/lib_base -I/usr/src/tdesktop/Telegram/lib_rpl -I/usr/src/tdesktop/Telegram/lib_crl -I/usr/src/tdesktop/out/Telegram/lib_base/gen -I/usr/src/tdesktop/cmake/external/glib/cppgir -I/usr/src/tdesktop/cmake/external/glib/cppgir/override -I/usr/src/tdesktop/cmake/external/glib/cppgir/expected-lite/include -I/usr/src/tdesktop/Telegram/lib_lottie -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls -I/usr/src/tdesktop/Telegram/lib_webview -I/usr/src/tdesktop/out/Telegram/lib_webview/gen -I/usr/src/tdesktop/Telegram/lib_webrtc -I/usr/src/tdesktop/Telegram/lib_spellcheck -I/usr/src/tdesktop/Telegram/SourceFiles/payments -I/usr/src/tdesktop/Telegram/ThirdParty/zxcvbn -isystem /usr/src/tdesktop/Telegram/ThirdParty/GSL/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/TooManyCooks/include -isystem /usr/local/include/QtCore -isystem /usr/local/mkspecs/linux-g++ -isystem /usr/local/include/QtGui -isystem /usr/local/include/QtOpenGL -isystem /usr/local/include/QtWidgets -isystem /usr/local/include/QtOpenGLWidgets -isystem /usr/local/include/QtNetwork -isystem /usr/local/include/QtSvg -isystem /usr/local/include/QtCore/6.12.0 -isystem /usr/local/include/QtCore/6.12.0/QtCore -isystem /usr/local/include/QtGui/6.12.0 -isystem /usr/local/include/QtGui/6.12.0/QtGui -isystem /usr/local/include/QtDBus -isystem /usr/local/include/QtQuick -isystem /usr/local/include/QtQml -isystem /usr/local/include/QtQmlIntegration -isystem /usr/local/include/QtQuickWidgets -isystem /usr/local/include/QtWaylandCompositor -isystem /usr/src/tdesktop/Telegram/ThirdParty/range-v3/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/expected/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/io -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/util -isystem /usr/src/tdesktop/cmake/external/kcoreaddons/headers/public -isystem /usr/src/tdesktop/out/gen -isystem /usr/include/glib-2.0 -isystem /usr/lib64/glib-2.0/include -isystem /usr/include/gio-unix-2.0 -isystem /usr/local/include/AL -isystem /usr/local/include/tg_owt -isystem /usr/local/include/tg_owt/third_party/sframe/src/include -isystem /usr/local/include/tg_owt/third_party/sframe -isystem /usr/local/include/tg_owt/third_party/libyuv/include -isystem /usr/local/include/tg_owt/third_party/abseil-cpp -O3  -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened -O3 -DNDEBUG -std=gnu++20 -fPIC -fno-strict-aliasing -pipe -Wall -Wextra -Wno-unused-parameter -Wno-switch -Wno-maybe-uninitialized -Wno-missing-field-initializers -Wno-sign-compare -Wno-deprecated -Wno-array-bounds -Wno-free-nonheap-object -Wno-stringop-overflow -ffunction-sections -fdata-sections -pthread -Winvalid-pch -include /usr/src/tdesktop/out/Telegram/CMakeFiles/td_ui.dir/Release/cmake_pch.hxx -MD -MT Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_music_button.cpp.o -MF Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_music_button.cpp.o.d -o Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_music_button.cpp.o -c /usr/src/tdesktop/Telegram/SourceFiles/info/profile/info_profile_music_button.cpp
+In file included from /usr/src/tdesktop/Telegram/SourceFiles/info/profile/info_profile_music_button.cpp:8:
+/usr/src/tdesktop/Telegram/SourceFiles/info/profile/info_profile_music_button.h:38:9: error: ‘FullMsgId’ does not name a type
+   38 |         FullMsgId msgId;
+      |         ^~~~~~~~~
+[1377/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_text.cpp.o
+[1378/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/history/view/controls/history_view_voice_record_button.cpp.o
+[1379/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/info_flexible_scroll.cpp.o
+[1380/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/userpic/info_userpic_bubble_wrap.cpp.o
+[1381/3134] Building CXX object Telegram/CMakeFiles/td_scheme.dir/Release/gen/scheme.cpp.o
+ninja: build stopped: subcommand failed.
 === last 60 lines ===
-  scroll_content_shadow.cpp
-  skeleton_animation.cpp
-  shake_animation.cpp
-  snowflakes.cpp
-  star_burst.cpp
-  toggle_arrow.cpp
-  ttl_icon.cpp
-  unique_gift_message_bubble.cpp
-  upload_progress_overlay.cpp
-  search_field_controller.cpp
-  format_song_name.cpp
-  format_values.cpp
-  text_lottie_custom_emoji.cpp
-  text_options.cpp
-  svg_preview.cpp
-  special_fields.cpp
-  time_part_input_with_placeholder.cpp
-  peer_picker_cell.cpp
-  animated_grid.cpp
-  chat_filters_tabs_slider.cpp
-  chat_filters_tabs_slider_reorder.cpp
-  cross_fade_label.cpp
-  color_editor.cpp
-  continuous_sliders.cpp
-  discrete_sliders.cpp
-  glare_tooltip.cpp
-  gradient_round_button.cpp
-  horizontal_fit_container.cpp
-  level_meter.cpp
-  marquee_label.cpp
-  middle_click_autoscroll.cpp
-  multi_select.cpp
-  passcode_strength_meter.cpp
-  selecting_scroll.cpp
-  sent_code_field.cpp
-  participants_check_view.cpp
-  sliding_tabs.cpp
-  vertical_drum_picker.cpp
-  cached_round_corners.cpp
-  color_contrast.cpp
-  color_int_conversion.cpp
-  empty_userpic.cpp
-  grouped_layout.cpp
-  grouped_layout_geometry.cpp
-  new_badges.cpp
-  passcode_strength.cpp
-  passcode_strength_translit.cpp
-  color_sample.cpp
-  power_saving.cpp
-  vertical_list.cpp
-  unread_badge_paint.cpp
-  unread_counter_format.cpp
-  userpic_view.cpp
-  webview_helpers.cpp
-  window_palette.cpp
-  wallet_card_angle.cpp
-  wallet_card_gradient.cpp
-  wallet_card_tint.cpp
-  wallet_sending_effects.cpp
-  window_slide_animation.cpp
+[1333/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/dialogs/ui/dialogs_story_upload_cancel.cpp.o
+[1334/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/dialogs/ui/chat_search_in.cpp.o
+[1335/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/dialogs/ui/restore_windows_offer.cpp.o
+[1336/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/controllers/undo_controller.cpp.o
+[1337/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/dialogs/ui/posts_search_intro.cpp.o
+[1338/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/dialogs/ui/dialogs_stories_list.cpp.o
+[1339/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_audio_disc_button.cpp.o
+[1340/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/dialogs/ui/dialogs_top_bar_suggestion_content.cpp.o
+[1341/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_audio_menu.cpp.o
+[1342/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_enhance.cpp.o
+[1343/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_video_layer_button.cpp.o
+[1344/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_crop.cpp.o
+[1345/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/dialogs/ui/top_peers_strip.cpp.o
+/usr/src/tdesktop/Telegram/SourceFiles/dialogs/ui/top_peers_strip.cpp: In member function ‘void Dialogs::TopPeersStrip::paintUserpic(Painter&, int, int, int, bool)’:
+/usr/src/tdesktop/Telegram/SourceFiles/dialogs/ui/top_peers_strip.cpp:865:28: warning: variable ‘skip’ set but not used [-Wunused-but-set-variable]
+  865 |                 const auto skip = st::dialogsOnlineBadgeSkip;
+      |                            ^~~~
+[1346/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_enhance_indicator.cpp.o
+[1347/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_link_pill.cpp.o
+[1348/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_layer_widget.cpp.o
+[1349/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_round_record_button.cpp.o
+[1350/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/photo_editor_common.cpp.o
+[1351/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_keys_legend.cpp.o
+[1352/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_animated.cpp.o
+[1353/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_image.cpp.o
+[1354/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_canvas.cpp.o
+[1355/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/editor_trim_timeline.cpp.o
+[1356/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_line.cpp.o
+[1357/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_base.cpp.o
+[1358/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_link.cpp.o
+[1359/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_shape.cpp.o
+[1360/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_location.cpp.o
+[1361/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene.cpp.o
+[1362/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_weather.cpp.o
+[1363/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_video.cpp.o
+[1364/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_emoji_document.cpp.o
+[1365/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_item_text.cpp.o
+[1366/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/video/video_editor_common.cpp.o
+[1367/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/scene/scene_text_editing.cpp.o
+[1368/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/history/view/controls/voice_record/bubble_raster.cpp.o
+[1369/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/history/view/controls/history_view_characters_limit.cpp.o
+[1370/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/editor/video/video_clip.cpp.o
+[1371/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/ui/boxes/about_cocoon_box.cpp.o
+[1372/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/history/history_view_top_toast.cpp.o
+[1373/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/history/view/controls/voice_record/bubble_rhi.cpp.o
+[1374/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_icon.cpp.o
+[1375/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_top_bar_action_button.cpp.o
+[1376/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_music_button.cpp.o
+FAILED: [code=1] Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_music_button.cpp.o 
+/usr/bin/ccache  g++ -DAL_LIBTYPE_STATIC -DBWE_TEST_LOGGING_COMPILE_TIME_ENABLE=0 -DCRL_USE_TMC -DGI_INLINE -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_56 -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_56 -DHAVE_WEBRTC_VIDEO -DKCOREADDONS_EXPORT="" -DNDEBUG -DNO_MAIN_THREAD_WRAPPING -DOPENSSL_SUPPRESS_DEPRECATED -DQT_CORE_LIB -DQT_DBUS_LIB -DQT_DEPRECATED_WARNINGS_SINCE=0x051500 -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_DEBUG -DQT_NO_KEYWORDS -DQT_OPENGLWIDGETS_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_SVG_LIB -DQT_WAYLANDCOMPOSITOR_LIB -DQT_WIDGETS_LIB -DRTC_DISABLE_TRACE_EVENTS -DRTC_ENABLE_H265 -DRTC_ENABLE_VP9 -DTGCALLS_USE_STD_OPTIONAL -DTMC_WORK_ITEM=FUNCORO -DUSE_FILE32API=1 -DWEBRTC_APM_DEBUG_DUMP=0 -DWEBRTC_DUMMY_AUDIO_BUILD -DWEBRTC_ENABLE_PROTOBUF=0 -DWEBRTC_EXCLUDE_BUILT_IN_SSL_ROOT_CERTS -DWEBRTC_HAVE_DCSCTP -DWEBRTC_HAVE_SCTP -DWEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE -DWEBRTC_LIBRARY_IMPL -DWEBRTC_LINUX -DWEBRTC_NON_STATIC_TRACE_EVENT_HANDLERS=1 -DWEBRTC_OPUS_SUPPORT_120MS_PTIME=1 -DWEBRTC_OPUS_VARIABLE_COMPLEXITY=0 -DWEBRTC_POSIX -DWEBRTC_USE_BUILTIN_ISAC_FLOAT -DWEBRTC_USE_H264 -DWEBRTC_USE_PIPEWIRE -DWEBRTC_USE_X11 -DZXCVBN_DETAIL_LEN=100 -D_LARGEFILE64_SOURCE=1 -DCMAKE_INTDIR=\"Release\" -DLANG_KEYS_SUBSET=\"lang_subsets/info/profile/info_profile_music_button.cpp.h\" -I/usr/src/tdesktop/out/Telegram/gen -I/usr/src/tdesktop/Telegram/SourceFiles -I/usr/src/tdesktop/out/Telegram/lib_ui/gen -I/usr/src/tdesktop/Telegram/lib_ui -I/usr/src/tdesktop/Telegram/lib_ui/emoji_suggestions -I/usr/src/tdesktop/Telegram/lib_base -I/usr/src/tdesktop/Telegram/lib_rpl -I/usr/src/tdesktop/Telegram/lib_crl -I/usr/src/tdesktop/out/Telegram/lib_base/gen -I/usr/src/tdesktop/cmake/external/glib/cppgir -I/usr/src/tdesktop/cmake/external/glib/cppgir/override -I/usr/src/tdesktop/cmake/external/glib/cppgir/expected-lite/include -I/usr/src/tdesktop/Telegram/lib_lottie -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls -I/usr/src/tdesktop/Telegram/lib_webview -I/usr/src/tdesktop/out/Telegram/lib_webview/gen -I/usr/src/tdesktop/Telegram/lib_webrtc -I/usr/src/tdesktop/Telegram/lib_spellcheck -I/usr/src/tdesktop/Telegram/SourceFiles/payments -I/usr/src/tdesktop/Telegram/ThirdParty/zxcvbn -isystem /usr/src/tdesktop/Telegram/ThirdParty/GSL/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/TooManyCooks/include -isystem /usr/local/include/QtCore -isystem /usr/local/mkspecs/linux-g++ -isystem /usr/local/include/QtGui -isystem /usr/local/include/QtOpenGL -isystem /usr/local/include/QtWidgets -isystem /usr/local/include/QtOpenGLWidgets -isystem /usr/local/include/QtNetwork -isystem /usr/local/include/QtSvg -isystem /usr/local/include/QtCore/6.12.0 -isystem /usr/local/include/QtCore/6.12.0/QtCore -isystem /usr/local/include/QtGui/6.12.0 -isystem /usr/local/include/QtGui/6.12.0/QtGui -isystem /usr/local/include/QtDBus -isystem /usr/local/include/QtQuick -isystem /usr/local/include/QtQml -isystem /usr/local/include/QtQmlIntegration -isystem /usr/local/include/QtQuickWidgets -isystem /usr/local/include/QtWaylandCompositor -isystem /usr/src/tdesktop/Telegram/ThirdParty/range-v3/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/expected/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/io -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/util -isystem /usr/src/tdesktop/cmake/external/kcoreaddons/headers/public -isystem /usr/src/tdesktop/out/gen -isystem /usr/include/glib-2.0 -isystem /usr/lib64/glib-2.0/include -isystem /usr/include/gio-unix-2.0 -isystem /usr/local/include/AL -isystem /usr/local/include/tg_owt -isystem /usr/local/include/tg_owt/third_party/sframe/src/include -isystem /usr/local/include/tg_owt/third_party/sframe -isystem /usr/local/include/tg_owt/third_party/libyuv/include -isystem /usr/local/include/tg_owt/third_party/abseil-cpp -O3  -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened -O3 -DNDEBUG -std=gnu++20 -fPIC -fno-strict-aliasing -pipe -Wall -Wextra -Wno-unused-parameter -Wno-switch -Wno-maybe-uninitialized -Wno-missing-field-initializers -Wno-sign-compare -Wno-deprecated -Wno-array-bounds -Wno-free-nonheap-object -Wno-stringop-overflow -ffunction-sections -fdata-sections -pthread -Winvalid-pch -include /usr/src/tdesktop/out/Telegram/CMakeFiles/td_ui.dir/Release/cmake_pch.hxx -MD -MT Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_music_button.cpp.o -MF Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_music_button.cpp.o.d -o Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_music_button.cpp.o -c /usr/src/tdesktop/Telegram/SourceFiles/info/profile/info_profile_music_button.cpp
+In file included from /usr/src/tdesktop/Telegram/SourceFiles/info/profile/info_profile_music_button.cpp:8:
+/usr/src/tdesktop/Telegram/SourceFiles/info/profile/info_profile_music_button.h:38:9: error: ‘FullMsgId’ does not name a type
+   38 |         FullMsgId msgId;
+      |         ^~~~~~~~~
+[1377/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/profile/info_profile_text.cpp.o
+[1378/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/history/view/controls/history_view_voice_record_button.cpp.o
+[1379/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/info_flexible_scroll.cpp.o
+[1380/3134] Building CXX object Telegram/CMakeFiles/td_ui.dir/Release/SourceFiles/info/userpic/info_userpic_bubble_wrap.cpp.o
+[1381/3134] Building CXX object Telegram/CMakeFiles/td_scheme.dir/Release/gen/scheme.cpp.o
+ninja: build stopped: subcommand failed.
