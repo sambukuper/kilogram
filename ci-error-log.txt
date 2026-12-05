@@ -1,232 +1,118 @@
-workflow: Windows. ref: refs/heads/dev sha: c4b8f7164802d0c7455f19dd734f737034d0a94c run: 47482906495
+workflow: Linux. ref: refs/heads/dev sha: c4b8f7164802d0c7455f19dd734f737034d0a94c run: 47482906473
 === first errors ===
-727:C:\Users\runneradmin\TBuild\kilogram\out\Telegram\gen\styles\style_share_box.cpp(19,10): error C1083: Cannot open include file: 'styles/style_peer_picker_cell.h': No such file or directory [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-875:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(809,33): error C2039: 'ColoredMiniStars': is not a member of 'Ui::Premium' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-880:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(809,33): error C2061: syntax error: identifier 'ColoredMiniStars' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-883:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(810,55): error C2065: 'MiniStars': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-886:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(810,44): error C2672: 'rpl::lifetime::make_state': no matching overloaded function found [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-893:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(810,13): error C2737: 'ministars': const object must be initialized [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-896:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(813,2): error C3536: 'ministars': cannot be used before it is initialized [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-=== log lines 687-847 ===
-  VideoCameraCapturer.cpp
-  json11.cpp
-  BroadcastAudioClock.cpp
-  BroadcastAudioCore.cpp
-  BroadcastAudioLevels.cpp
-  BroadcastListenerAudio.cpp
-  BroadcastMediaIO.cpp
-  Building Custom Rule C:/Users/runneradmin/TBuild/kilogram/Telegram/CMakeLists.txt
-  qrc_highlighting_Release.cpp
-  lib_tgcalls.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Release\lib_tgcalls.lib
-  lib_spellcheck.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_spellcheck\Release\lib_spellcheck.lib
-  zxcvbn.c
-  lib_zxcvbn.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Release\lib_zxcvbn.lib
-  Building Custom Rule C:/Users/runneradmin/TBuild/kilogram/Telegram/CMakeLists.txt
-  cmake_pch.cxx
-  style_ayu_icons.cpp
-  style_ayu_styles.cpp
-  style_ayu_settings.cpp
-  style_td_common.cpp
-  style_filter_icons.cpp
-  style_menu_icons.cpp
-  style_chat.cpp
-  style_chat_style.cpp
-  style_history_view_about_view.cpp
-  style_credits.cpp
-  style_premium.cpp
-  style_premium_limits.cpp
-  style_color_indices.cpp
-  style_ttl_media.cpp
-  style_userpic_button.cpp
-  style_boxes.cpp
-  style_api_chat_invite.cpp
-  style_add_contact_box.cpp
-  style_background_preview_box.cpp
-  style_moderate_messages_box.cpp
-  style_passcode_box.cpp
-  style_peer_list_section_index.cpp
-  style_edit_peer_members.cpp
-  style_share_box.cpp
-  style_stickers_box.cpp
-C:\Users\runneradmin\TBuild\kilogram\out\Telegram\gen\styles\style_share_box.cpp(19,10): error C1083: Cannot open include file: 'styles/style_peer_picker_cell.h': No such file or directory [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file 'gen/styles/style_share_box.cpp')
-  
-  style_url_auth_box_content.cpp
-  style_keys_legend.cpp
-  style_info_community_requests_widget.cpp
-  style_settings_notifications.cpp
-  style_calendar_box.cpp
-  style_choose_date_time.cpp
-  style_collectible_info_box.cpp
-  style_country_select_box.cpp
-  style_labeled_emoji_tabs.cpp
-  style_color_editor.cpp
-  style_marquee_label.cpp
-  style_passcode_strength_meter.cpp
-  style_window_lock_widgets.cpp
-  style_compose_ai_box.cpp
-  style_connection_box.cpp
-  style_polls.cpp
-  style_dialogs.cpp
-  style_dialogs_widget.cpp
-  style_dialogs_layout.cpp
-  style_chat_helpers.cpp
-  style_emoji_picker_overlay.cpp
-  style_history_view_voice_record_bar.cpp
-  style_location_picker.cpp
-  style_calls.cpp
-  style_export.cpp
-  style_info.cpp
-  style_info_profile_actions.cpp
-  style_info_profile_top_bar.cpp
-  style_giveaway.cpp
-  style_channel_earn.cpp
-  style_info_levels.cpp
-  style_info_userpic_builder.cpp
-  style_intro.cpp
-  style_iv.cpp
-  style_media_player.cpp
-  style_media_stories.cpp
-  style_passport.cpp
-  style_payments.cpp
-  style_profile.cpp
-  style_settings.cpp
-  style_settings_local_storage.cpp
-  style_settings_active_sessions.cpp
-  style_settings_premium.cpp
-  style_filter_link_header.cpp
-  style_media_view.cpp
-  style_overview.cpp
-  style_wallet.cpp
-  style_window.cpp
-  style_window_main_menu.cpp
-  style_editor.cpp
-  style_statistics.cpp
-  edit_peer_history_visibility_box.cpp
-  toggle_topics_box.cpp
-  url_auth_box_content.cpp
-  translate_box_content.cpp
-  calls_group_recording_box.cpp
-  calls_group_scheduled_labels.cpp
-  calls_group_stars_coloring.cpp
-  desktop_capture_choose_source.cpp
-  calls_device_menu.cpp
-  field_characters_count_manager.cpp
-  stickers_emoji_image_loader.cpp
-  current_geo_location.cpp
-  file_location.cpp
-  mime_type.cpp
-  countries_instance.cpp
-  raw_countries_bounds.cpp
-  data_birthday.cpp
-  data_passkey_deserialize.cpp
-  data_statistics_chart.cpp
-  chat_search_empty.cpp
-  chat_search_in.cpp
-  dialogs_pill.cpp
-  dialogs_stories_list.cpp
-  dialogs_top_bar_suggestion_content.cpp
-  posts_search_intro.cpp
-  restore_windows_offer.cpp
-  top_peers_strip.cpp
-  undo_controller.cpp
-  editor_audio_disc_button.cpp
-  editor_audio_menu.cpp
-  editor_crop.cpp
-  editor_link_pill.cpp
-  editor_layer_widget.cpp
-  editor_trim_timeline.cpp
-  photo_editor_common.cpp
-  scene.cpp
-  scene_item_animated.cpp
-  scene_item_base.cpp
-  scene_item_canvas.cpp
-  scene_item_image.cpp
-  scene_item_line.cpp
-  scene_item_link.cpp
-  scene_item_shape.cpp
-  scene_item_text.cpp
-  scene_emoji_document.cpp
-  scene_text_editing.cpp
-  about_cocoon_box.cpp
-  history_view_top_toast.cpp
-  history_view_characters_limit.cpp
-  history_view_voice_record_button.cpp
-  info_flexible_scroll.cpp
-  info_profile_icon.cpp
-  info_profile_text.cpp
-  info_profile_top_bar_action_button.cpp
-  info_userpic_bubble_wrap.cpp
-  info_userpic_color_circle_button.cpp
-  info_userpic_emoji_builder_layer.cpp
-  boost_badge.cpp
-  giveaway_type_row.cpp
-  select_countries_box.cpp
-  earn_format.cpp
-  earn_icons.cpp
-  intro_code_input.cpp
-  abstract_layout_item.cpp
-  layout_mosaic.cpp
-  layout_position.cpp
-  layout_selection.cpp
+1863:FAILED: [code=1] Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_controller.cpp.o 
+1865:/usr/src/tdesktop/Telegram/SourceFiles/iv/iv_controller.cpp:39:10: fatal error: ada.h: No such file or directory
+=== log lines 1823-1983 ===
+[1111/3097] Building CXX object Telegram/CMakeFiles/lib_stripe.dir/Release/SourceFiles/payments/smartglocal/smartglocal_error.cpp.o
+[1112/3097] Building CXX object Telegram/CMakeFiles/lib_stripe.dir/Release/SourceFiles/payments/smartglocal/smartglocal_api_client.cpp.o
+[1113/3097] Building CXX object Telegram/CMakeFiles/lib_ffmpeg.dir/Release/SourceFiles/ffmpeg/ffmpeg_frame_generator.cpp.o
+[1114/3097] Building CXX object Telegram/CMakeFiles/lib_ffmpeg.dir/Release/SourceFiles/ffmpeg/ffmpeg_utility.cpp.o
+[1115/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/export_settings.cpp.o
+[1116/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_abstract.cpp.o
+[1117/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_file.cpp.o
+[1118/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_html_and_json.cpp.o
+[1119/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_html_gift_offer.cpp.o
+[1120/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/export_controller.cpp.o
+[1121/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_stats.cpp.o
+[1122/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_account.cpp.o
+[1123/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_emulate.cpp.o
+[1124/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_nft.cpp.o
+[1125/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_rates.cpp.o
+[1126/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_request.cpp.o
+[1127/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_stream.cpp.o
+[1128/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/gram_boc.cpp.o
+[1129/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_article_style.cpp.o
+[1130/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/export_api_wrap.cpp.o
+[1131/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_auto_pair.cpp.o
+[1132/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_json.cpp.o
+[1133/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_html.cpp.o
+[1134/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_commands.cpp.o
+[1135/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_clipboard.cpp.o
+[1136/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_clipboard_import.cpp.o
+[1137/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/data/export_data_types.cpp.o
+[1138/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_insert_suggestions.cpp.o
+[1139/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_blocks.cpp.o
+[1140/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_list.cpp.o
+[1141/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_media.cpp.o
+[1142/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_path.cpp.o
+[1143/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_table_grid.cpp.o
+[1144/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_math_box.cpp.o
+[1145/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_prepared_selection.cpp.o
+[1146/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_table_remove.cpp.o
+[1147/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_structure_menu.cpp.o
+[1148/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_box.cpp.o
+[1149/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_text_entities.cpp.o
+[1150/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_controller.cpp.o
+FAILED: [code=1] Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_controller.cpp.o 
+/usr/bin/ccache  g++ -DCRL_USE_TMC -DGI_INLINE -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_56 -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_56 -DKCOREADDONS_EXPORT="" -DOPENSSL_SUPPRESS_DEPRECATED -DQT_CORE_LIB -DQT_DBUS_LIB -DQT_DEPRECATED_WARNINGS_SINCE=0x051500 -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_DEBUG -DQT_NO_KEYWORDS -DQT_OPENGLWIDGETS_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_SVG_LIB -DQT_WAYLANDCOMPOSITOR_LIB -DQT_WIDGETS_LIB -DTMC_WORK_ITEM=FUNCORO -DCMAKE_INTDIR=\"Release\" -DLANG_KEYS_SUBSET=\"lang_subsets/iv/iv_controller.cpp.h\" -I/usr/src/tdesktop/Telegram/SourceFiles -I/usr/local/include/tmath -I/usr/src/tdesktop/Telegram/lib_spellcheck -I/usr/src/tdesktop/out/Telegram/lib_ui/gen -I/usr/src/tdesktop/Telegram/lib_ui -I/usr/src/tdesktop/Telegram/lib_ui/emoji_suggestions -I/usr/src/tdesktop/Telegram/lib_base -I/usr/src/tdesktop/Telegram/lib_rpl -I/usr/src/tdesktop/Telegram/lib_crl -I/usr/src/tdesktop/out/Telegram/lib_base/gen -I/usr/src/tdesktop/cmake/external/glib/cppgir -I/usr/src/tdesktop/cmake/external/glib/cppgir/override -I/usr/src/tdesktop/cmake/external/glib/cppgir/expected-lite/include -I/usr/src/tdesktop/out/Telegram/gen -I/usr/src/tdesktop/Telegram/lib_tl -I/usr/src/tdesktop/Telegram/lib_webview -I/usr/src/tdesktop/out/Telegram/lib_webview/gen -I/usr/src/tdesktop/Telegram/lib_storage -I/usr/src/tdesktop/Telegram/lib_lottie -isystem /usr/local/include/tmarkdown -isystem /usr/local/include/QtCore -isystem /usr/local/mkspecs/linux-g++ -isystem /usr/local/include/QtGui -isystem /usr/local/include/QtOpenGL -isystem /usr/local/include/QtWidgets -isystem /usr/local/include/QtOpenGLWidgets -isystem /usr/local/include/QtNetwork -isystem /usr/local/include/QtSvg -isystem /usr/local/include/QtCore/6.12.0 -isystem /usr/local/include/QtCore/6.12.0/QtCore -isystem /usr/local/include/QtGui/6.12.0 -isystem /usr/local/include/QtGui/6.12.0/QtGui -isystem /usr/local/include/QtDBus -isystem /usr/local/include/QtQuick -isystem /usr/local/include/QtQml -isystem /usr/local/include/QtQmlIntegration -isystem /usr/local/include/QtQuickWidgets -isystem /usr/local/include/QtWaylandCompositor -isystem /usr/src/tdesktop/Telegram/ThirdParty/GSL/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/TooManyCooks/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/range-v3/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/expected/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/io -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/util -isystem /usr/src/tdesktop/cmake/external/kcoreaddons/headers/public -isystem /usr/src/tdesktop/out/gen -isystem /usr/include/glib-2.0 -isystem /usr/lib64/glib-2.0/include -isystem /usr/include/gio-unix-2.0 -O3  -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened -O3 -DNDEBUG -std=gnu++20 -fPIC -fno-strict-aliasing -pipe -Wall -Wextra -Wno-unused-parameter -Wno-switch -Wno-maybe-uninitialized -Wno-missing-field-initializers -Wno-sign-compare -Wno-deprecated -Wno-array-bounds -Wno-free-nonheap-object -Wno-stringop-overflow -ffunction-sections -fdata-sections -Wno-reorder -pthread -Winvalid-pch -include /usr/src/tdesktop/out/Telegram/CMakeFiles/td_iv.dir/Release/cmake_pch.hxx -MD -MT Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_controller.cpp.o -MF Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_controller.cpp.o.d -o Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_controller.cpp.o -c /usr/src/tdesktop/Telegram/SourceFiles/iv/iv_controller.cpp
+/usr/src/tdesktop/Telegram/SourceFiles/iv/iv_controller.cpp:39:10: fatal error: ada.h: No such file or directory
+   39 | #include <ada.h>
+      |          ^~~~~~~
+compilation terminated.
+[1151/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_toolbar_pill.cpp.o
+[1152/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_data.cpp.o
+[1153/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_window.cpp.o
+[1154/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_state.cpp.o
+[1155/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_widget.cpp.o
+ninja: build stopped: subcommand failed.
 === last 60 lines ===
-  premium_top_bar.cpp
-  round_checkbox.cpp
-  scroll_content_shadow.cpp
-  skeleton_animation.cpp
-  shake_animation.cpp
-  snowflakes.cpp
-  star_burst.cpp
-  toggle_arrow.cpp
-  ttl_icon.cpp
-  unique_gift_message_bubble.cpp
-  upload_progress_overlay.cpp
-  search_field_controller.cpp
-  format_song_name.cpp
-  format_values.cpp
-  text_lottie_custom_emoji.cpp
-  text_options.cpp
-  svg_preview.cpp
-  special_fields.cpp
-  time_part_input_with_placeholder.cpp
-  chat_filters_tabs_slider.cpp
-  chat_filters_tabs_slider_reorder.cpp
-  cross_fade_label.cpp
-  color_editor.cpp
-  continuous_sliders.cpp
-  discrete_sliders.cpp
-  glare_tooltip.cpp
-  gradient_round_button.cpp
-  horizontal_fit_container.cpp
-  level_meter.cpp
-  marquee_label.cpp
-  middle_click_autoscroll.cpp
-  multi_select.cpp
-  passcode_strength_meter.cpp
-  selecting_scroll.cpp
-  sent_code_field.cpp
-  participants_check_view.cpp
-  sliding_tabs.cpp
-  vertical_drum_picker.cpp
-  cached_round_corners.cpp
-  color_contrast.cpp
-  color_int_conversion.cpp
-  empty_userpic.cpp
-  grouped_layout.cpp
-  grouped_layout_geometry.cpp
-  new_badges.cpp
-  passcode_strength.cpp
-  passcode_strength_translit.cpp
-  color_sample.cpp
-  power_saving.cpp
-  vertical_list.cpp
-  unread_badge_paint.cpp
-  unread_counter_format.cpp
-  userpic_view.cpp
-  webview_helpers.cpp
-  window_palette.cpp
-  wallet_card_angle.cpp
-  wallet_card_gradient.cpp
-  wallet_card_tint.cpp
-  wallet_sending_effects.cpp
-  window_slide_animation.cpp
+[1103/3097] Building CXX object Telegram/CMakeFiles/lib_stripe.dir/Release/SourceFiles/payments/stripe/stripe_token.cpp.o
+[1104/3097] Building CXX object Telegram/CMakeFiles/lib_stripe.dir/Release/SourceFiles/payments/stripe/stripe_form_encoder.cpp.o
+[1105/3097] Building CXX object Telegram/CMakeFiles/lib_stripe.dir/Release/SourceFiles/payments/smartglocal/smartglocal_card.cpp.o
+[1106/3097] Linking CXX static library Telegram/Release/liblib_tgcalls.a
+[1107/3097] Linking C static library Telegram/Release/liblib_fido2.a
+[1108/3097] Linking C static library Telegram/Release/liblib_zxcvbn.a
+[1109/3097] Linking CXX static library Telegram/Release/liblib_widget_renderer_platform.a
+[1110/3097] Building CXX object Telegram/CMakeFiles/lib_stripe.dir/Release/SourceFiles/payments/smartglocal/smartglocal_token.cpp.o
+[1111/3097] Building CXX object Telegram/CMakeFiles/lib_stripe.dir/Release/SourceFiles/payments/smartglocal/smartglocal_error.cpp.o
+[1112/3097] Building CXX object Telegram/CMakeFiles/lib_stripe.dir/Release/SourceFiles/payments/smartglocal/smartglocal_api_client.cpp.o
+[1113/3097] Building CXX object Telegram/CMakeFiles/lib_ffmpeg.dir/Release/SourceFiles/ffmpeg/ffmpeg_frame_generator.cpp.o
+[1114/3097] Building CXX object Telegram/CMakeFiles/lib_ffmpeg.dir/Release/SourceFiles/ffmpeg/ffmpeg_utility.cpp.o
+[1115/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/export_settings.cpp.o
+[1116/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_abstract.cpp.o
+[1117/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_file.cpp.o
+[1118/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_html_and_json.cpp.o
+[1119/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_html_gift_offer.cpp.o
+[1120/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/export_controller.cpp.o
+[1121/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_stats.cpp.o
+[1122/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_account.cpp.o
+[1123/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_emulate.cpp.o
+[1124/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_nft.cpp.o
+[1125/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_rates.cpp.o
+[1126/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_request.cpp.o
+[1127/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/api/gram_api_stream.cpp.o
+[1128/3097] Building CXX object Telegram/CMakeFiles/td_gram.dir/Release/SourceFiles/gram/gram_boc.cpp.o
+[1129/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_article_style.cpp.o
+[1130/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/export_api_wrap.cpp.o
+[1131/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_auto_pair.cpp.o
+[1132/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_json.cpp.o
+[1133/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/output/export_output_html.cpp.o
+[1134/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_commands.cpp.o
+[1135/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_clipboard.cpp.o
+[1136/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_clipboard_import.cpp.o
+[1137/3097] Building CXX object Telegram/CMakeFiles/td_export.dir/Release/SourceFiles/export/data/export_data_types.cpp.o
+[1138/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_insert_suggestions.cpp.o
+[1139/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_blocks.cpp.o
+[1140/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_list.cpp.o
+[1141/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_media.cpp.o
+[1142/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_path.cpp.o
+[1143/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_table_grid.cpp.o
+[1144/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_math_box.cpp.o
+[1145/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_prepared_selection.cpp.o
+[1146/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_page_table_remove.cpp.o
+[1147/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_structure_menu.cpp.o
+[1148/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_box.cpp.o
+[1149/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_text_entities.cpp.o
+[1150/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_controller.cpp.o
+FAILED: [code=1] Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_controller.cpp.o 
+/usr/bin/ccache  g++ -DCRL_USE_TMC -DGI_INLINE -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_56 -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_56 -DKCOREADDONS_EXPORT="" -DOPENSSL_SUPPRESS_DEPRECATED -DQT_CORE_LIB -DQT_DBUS_LIB -DQT_DEPRECATED_WARNINGS_SINCE=0x051500 -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_DEBUG -DQT_NO_KEYWORDS -DQT_OPENGLWIDGETS_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_SVG_LIB -DQT_WAYLANDCOMPOSITOR_LIB -DQT_WIDGETS_LIB -DTMC_WORK_ITEM=FUNCORO -DCMAKE_INTDIR=\"Release\" -DLANG_KEYS_SUBSET=\"lang_subsets/iv/iv_controller.cpp.h\" -I/usr/src/tdesktop/Telegram/SourceFiles -I/usr/local/include/tmath -I/usr/src/tdesktop/Telegram/lib_spellcheck -I/usr/src/tdesktop/out/Telegram/lib_ui/gen -I/usr/src/tdesktop/Telegram/lib_ui -I/usr/src/tdesktop/Telegram/lib_ui/emoji_suggestions -I/usr/src/tdesktop/Telegram/lib_base -I/usr/src/tdesktop/Telegram/lib_rpl -I/usr/src/tdesktop/Telegram/lib_crl -I/usr/src/tdesktop/out/Telegram/lib_base/gen -I/usr/src/tdesktop/cmake/external/glib/cppgir -I/usr/src/tdesktop/cmake/external/glib/cppgir/override -I/usr/src/tdesktop/cmake/external/glib/cppgir/expected-lite/include -I/usr/src/tdesktop/out/Telegram/gen -I/usr/src/tdesktop/Telegram/lib_tl -I/usr/src/tdesktop/Telegram/lib_webview -I/usr/src/tdesktop/out/Telegram/lib_webview/gen -I/usr/src/tdesktop/Telegram/lib_storage -I/usr/src/tdesktop/Telegram/lib_lottie -isystem /usr/local/include/tmarkdown -isystem /usr/local/include/QtCore -isystem /usr/local/mkspecs/linux-g++ -isystem /usr/local/include/QtGui -isystem /usr/local/include/QtOpenGL -isystem /usr/local/include/QtWidgets -isystem /usr/local/include/QtOpenGLWidgets -isystem /usr/local/include/QtNetwork -isystem /usr/local/include/QtSvg -isystem /usr/local/include/QtCore/6.12.0 -isystem /usr/local/include/QtCore/6.12.0/QtCore -isystem /usr/local/include/QtGui/6.12.0 -isystem /usr/local/include/QtGui/6.12.0/QtGui -isystem /usr/local/include/QtDBus -isystem /usr/local/include/QtQuick -isystem /usr/local/include/QtQml -isystem /usr/local/include/QtQmlIntegration -isystem /usr/local/include/QtQuickWidgets -isystem /usr/local/include/QtWaylandCompositor -isystem /usr/src/tdesktop/Telegram/ThirdParty/GSL/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/TooManyCooks/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/range-v3/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/expected/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/io -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/util -isystem /usr/src/tdesktop/cmake/external/kcoreaddons/headers/public -isystem /usr/src/tdesktop/out/gen -isystem /usr/include/glib-2.0 -isystem /usr/lib64/glib-2.0/include -isystem /usr/include/gio-unix-2.0 -O3  -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened -O3 -DNDEBUG -std=gnu++20 -fPIC -fno-strict-aliasing -pipe -Wall -Wextra -Wno-unused-parameter -Wno-switch -Wno-maybe-uninitialized -Wno-missing-field-initializers -Wno-sign-compare -Wno-deprecated -Wno-array-bounds -Wno-free-nonheap-object -Wno-stringop-overflow -ffunction-sections -fdata-sections -Wno-reorder -pthread -Winvalid-pch -include /usr/src/tdesktop/out/Telegram/CMakeFiles/td_iv.dir/Release/cmake_pch.hxx -MD -MT Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_controller.cpp.o -MF Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_controller.cpp.o.d -o Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_controller.cpp.o -c /usr/src/tdesktop/Telegram/SourceFiles/iv/iv_controller.cpp
+/usr/src/tdesktop/Telegram/SourceFiles/iv/iv_controller.cpp:39:10: fatal error: ada.h: No such file or directory
+   39 | #include <ada.h>
+      |          ^~~~~~~
+compilation terminated.
+[1151/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_toolbar_pill.cpp.o
+[1152/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/iv_data.cpp.o
+[1153/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_window.cpp.o
+[1154/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_state.cpp.o
+[1155/3097] Building CXX object Telegram/CMakeFiles/td_iv.dir/Release/SourceFiles/iv/editor/iv_editor_widget.cpp.o
+ninja: build stopped: subcommand failed.
