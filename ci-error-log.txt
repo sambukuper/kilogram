@@ -1,27 +1,7 @@
-workflow: Windows. ref: refs/heads/dev sha: d6133db0a7f41cbbe99c35e7416d1ba58497ae5d run: 47528631126
+workflow: Windows. ref: refs/heads/dev sha: 5f385cd0feebd8161123c557c6ab8779c6143dd7 run: 47544860995
 === first errors ===
-857:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,23): error C2061: syntax error: identifier 'MTPlong' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-864:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,2): error C2535: 'ChatIdType<Shift>::ChatIdType(void) noexcept': member function already defined or declared [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-869:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,54): error C3861: 'value': identifier not found [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-872:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,54): error C2065: 'value': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-875:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,2): error C2535: 'ChatIdType<0>::ChatIdType(void) noexcept': member function already defined or declared [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-880:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,2): error C2535: 'ChatIdType<1>::ChatIdType(void) noexcept': member function already defined or declared [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-885:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,2): error C2535: 'ChatIdType<2>::ChatIdType(void) noexcept': member function already defined or declared [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-890:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(191,2): error C2440: 'return': cannot convert from 'UserId' to 'PeerId' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-895:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(195,2): error C2440: 'return': cannot convert from 'ChatId' to 'PeerId' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-900:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(200,2): error C2440: 'return': cannot convert from 'ChannelId' to 'PeerId' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-905:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(203,39): error C2365: 'peerFromUser': redefinition; previous definition was 'function' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-910:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(203,52): error C2065: 'MTPlong': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-913:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(203,60): error C2146: syntax error: missing ')' before identifier 'userId' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-916:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(203,77): error C2143: syntax error: missing ';' before '{' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-919:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(203,77): error C2447: '{': missing function header (old-style formal list?) [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-922:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(207,39): error C2365: 'peerFromChat': redefinition; previous definition was 'function' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-927:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(207,52): error C2065: 'MTPint': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-930:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(207,59): error C2146: syntax error: missing ')' before identifier 'chatId' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-933:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(207,76): error C2143: syntax error: missing ';' before '{' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-936:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(207,76): error C2447: '{': missing function header (old-style formal list?) [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-=== log lines 817-977 ===
-  restore_windows_offer.cpp
+858:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\mtproto\core_types.h(16,10): error C1083: Cannot open include file: 'tl/tl_basic_types.h': No such file or directory [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
+=== log lines 818-978 ===
   top_peers_strip.cpp
   undo_controller.cpp
   editor_audio_disc_button.cpp
@@ -61,127 +41,128 @@ workflow: Windows. ref: refs/heads/dev sha: d6133db0a7f41cbbe99c35e7416d1ba58497
   info_flexible_scroll.cpp
   info_profile_icon.cpp
   info_profile_music_button.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,23): error C2061: syntax error: identifier 'MTPlong' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,23):
-      the template instantiation context (the oldest one first) is
-          C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(17,8):
-          while compiling class template 'ChatIdType'
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,2): error C2535: 'ChatIdType<Shift>::ChatIdType(void) noexcept': member function already defined or declared [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(24,2):
-      see declaration of 'ChatIdType<Shift>::ChatIdType'
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,54): error C3861: 'value': identifier not found [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
+  info_profile_text.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\mtproto\core_types.h(16,10): error C1083: Cannot open include file: 'tl/tl_basic_types.h': No such file or directory [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
   (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
   
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,54): error C2065: 'value': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,2): error C2535: 'ChatIdType<0>::ChatIdType(void) noexcept': member function already defined or declared [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(24,2):
-      see declaration of 'ChatIdType<0>::ChatIdType'
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,2): error C2535: 'ChatIdType<1>::ChatIdType(void) noexcept': member function already defined or declared [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(24,2):
-      see declaration of 'ChatIdType<1>::ChatIdType'
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(29,2): error C2535: 'ChatIdType<2>::ChatIdType(void) noexcept': member function already defined or declared [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(24,2):
-      see declaration of 'ChatIdType<2>::ChatIdType'
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(191,2): error C2440: 'return': cannot convert from 'UserId' to 'PeerId' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(191,2):
-      No user-defined-conversion operator available that can perform this conversion, or the operator cannot be called
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(195,2): error C2440: 'return': cannot convert from 'ChatId' to 'PeerId' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(195,2):
-      No user-defined-conversion operator available that can perform this conversion, or the operator cannot be called
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(200,2): error C2440: 'return': cannot convert from 'ChannelId' to 'PeerId' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(200,2):
-      No user-defined-conversion operator available that can perform this conversion, or the operator cannot be called
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(203,39): error C2365: 'peerFromUser': redefinition; previous definition was 'function' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(190,39):
-      see declaration of 'peerFromUser'
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(203,52): error C2065: 'MTPlong': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(203,60): error C2146: syntax error: missing ')' before identifier 'userId' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(203,77): error C2143: syntax error: missing ';' before '{' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(203,77): error C2447: '{': missing function header (old-style formal list?) [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(207,39): error C2365: 'peerFromChat': redefinition; previous definition was 'function' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(194,39):
-      see declaration of 'peerFromChat'
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(207,52): error C2065: 'MTPint': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(207,59): error C2146: syntax error: missing ')' before identifier 'chatId' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(207,76): error C2143: syntax error: missing ';' before '{' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(207,76): error C2447: '{': missing function header (old-style formal list?) [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(211,39): error C2365: 'peerFromChannel': redefinition; previous definition was 'function' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(198,39):
-      see declaration of 'peerFromChannel'
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(212,3): error C2065: 'MTPint': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(212,10): error C2146: syntax error: missing ')' before identifier 'channelId' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(212,30): error C2143: syntax error: missing ';' before '{' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(212,30): error C2447: '{': missing function header (old-style formal list?) [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(217,12): error C2672: 'PeerId::to': no matching overloaded function found [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(132,41):
-      could be 'SomeChatIdType PeerId::to(void) noexcept const'
-          C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(217,12):
-          Failed to specialize function template 'SomeChatIdType PeerId::to(void) noexcept const'
-              C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(217,12):
-              With the following template arguments:
-                  C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(217,12):
-                  'SomeChatIdType=UserId'
-                  C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(217,12):
-                  '__formal=0'
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(216,39): error C3615: constexpr function 'peerToUser' cannot result in a constant expression [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(216,39):
-      failure was caused by control reaching the end of a constexpr function
-  
-C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(221,12): error C2672: 'PeerId::to': no matching overloaded function found [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
-  (compiling source file '../../Telegram/SourceFiles/info/profile/info_profile_music_button.cpp')
-      C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\data\data_peer_id.h(132,41):
-      could be 'SomeChatIdType PeerId::to(void) noexcept const'
+  info_profile_top_bar_action_button.cpp
+  info_userpic_bubble_wrap.cpp
+  info_userpic_color_circle_button.cpp
+  info_userpic_emoji_builder_layer.cpp
+  boost_badge.cpp
+  giveaway_type_row.cpp
+  select_countries_box.cpp
+  earn_format.cpp
+  earn_icons.cpp
+  intro_code_input.cpp
+  abstract_layout_item.cpp
+  layout_mosaic.cpp
+  layout_position.cpp
+  layout_selection.cpp
+  media_clip_check_streaming.cpp
+  media_clip_ffmpeg.cpp
+  media_clip_implementation.cpp
+  media_clip_reader.cpp
+  media_player_button.cpp
+  media_player_dropdown.cpp
+  media_audio_waveform.cpp
+  media_video_canvas.cpp
+  media_video_encode.cpp
+  media_stories_discard_prompt.cpp
+  gift_resale_filter.cpp
+  menu_action_with_thumbnail.cpp
+  menu_checked_action.cpp
+  menu_check_item.cpp
+  menu_item_rate_transcribe.cpp
+  menu_timecode_action.cpp
+  menu_ttl.cpp
+  passport_details_row.cpp
+  passport_form_row.cpp
+  payments_edit_card.cpp
+  payments_edit_information.cpp
+  payments_form_summary.cpp
+  payments_field.cpp
+  payments_panel.cpp
+  payments_reaction_box.cpp
+  current_geo_location_win.cpp
+  profile_back_button.cpp
+  settings_silent_send.cpp
+  settings_common.cpp
+  settings_key_navigation.cpp
+  settings_cloud_password_common.cpp
+  chart_lines_filter_controller.cpp
+  chart_rulers_data.cpp
+  chart_widget.cpp
+  segment_tree.cpp
+  statistics_data_deserialize.cpp
+  statistics_format_values.cpp
+  statistics_graphics.cpp
+  statistics_sheets.cpp
+  statistics_xlsx.cpp
+  abstract_chart_view.cpp
+  bar_chart_view.cpp
+  chart_rulers_view.cpp
+  chart_view_factory.cpp
+  linear_chart_view.cpp
+  stack_chart_common.cpp
+  stack_linear_chart_common.cpp
+  stack_linear_chart_view.cpp
+  chart_header_widget.cpp
+  chart_lines_filter_widget.cpp
+  point_details_widget.cpp
+  boost_box.cpp
+  calendar_box.cpp
+  choose_date_time.cpp
+  choose_font_box.cpp
+  choose_language_box.cpp
+  choose_time.cpp
+  collectible_info_box.cpp
+  confirm_box.cpp
+  confirm_phone_box.cpp
+  country_select_box.cpp
+  edit_birthday_box.cpp
+  edit_factcheck_box.cpp
+  edit_invite_link.cpp
+  rate_call_box.cpp
+  report_box_graphics.cpp
+  show_or_premium_box.cpp
+  single_choice_box.cpp
+  time_picker_box.cpp
+  attach_abstract_single_file_preview.cpp
+  attach_abstract_single_media_preview.cpp
+  attach_album_preview.cpp
+  attach_album_thumbnail.cpp
+  attach_bot_downloads.cpp
+  attach_bot_webview.cpp
+  standalone_layer_stack.cpp
+  attach_controls.cpp
+  attach_extensions.cpp
+  attach_prepare.cpp
+  attach_send_files_way.cpp
+  attach_single_file_preview.cpp
+  attach_single_media_preview.cpp
+  chat_style.cpp
+  chat_style_radius.cpp
+  chat_theme.cpp
+  chat_theme_readability.cpp
+  chats_filter_tag.cpp
+  forward_options_box.cpp
+  group_call_bar.cpp
+  group_call_userpics.cpp
+  message_bar.cpp
+  message_bubble.cpp
+  more_chats_bar.cpp
+  pinned_bar.cpp
+  requests_bar.cpp
+  torn_edge.cpp
+  unsupported_notice.cpp
+  menu_volume_item.cpp
+  button_busy.cpp
+  button_context_menu.cpp
+  audio_disc_button.cpp
+  button_labels.cpp
+  call_button.cpp
+  call_mute_button.cpp
 === last 60 lines ===
   scroll_content_shadow.cpp
   skeleton_animation.cpp
