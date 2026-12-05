@@ -1,63 +1,224 @@
-workflow: Windows. ref: refs/heads/dev sha: 1754cbc5a2f6faff2e116c32e36735ce9c70a9bd run: 47431593652
+workflow: Windows. ref: refs/heads/dev sha: d5fbb596724cb8296cb2419602cba17ce60748dc run: 47453528554
 === first errors ===
+412:C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_ui\ui\rhi\rhi_surface.cpp(177,18): error C2220: the following warning is treated as an error [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_ui\lib_ui.vcxproj]
+432:C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_ui\ui\platform\win\ui_window_win.cpp(851,18): error C2220: the following warning is treated as an error [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_ui\lib_ui.vcxproj]
+=== log lines 372-532 ===
+  palette.cpp
+  style_basic.cpp
+  style_layers.cpp
+  style_widgets.cpp
+  emoji.cpp
+  emoji_suggestions_data.cpp
+  ayu_ui_settings.cpp
+  ui_accessible_factory.cpp
+  ui_accessible_item.cpp
+  ui_accessible_widget.cpp
+  dpr_icon.cpp
+  animation_value.cpp
+  animations.cpp
+  cross_animation.cpp
+  cross_line.cpp
+  fade_animation.cpp
+  frame_generator.cpp
+  gradient.cpp
+  numbers_animation.cpp
+  panel_animation.cpp
+  path_shift_gradient.cpp
+  radial_animation.cpp
+  ripple_animation.cpp
+  round_area_with_shadow.cpp
+  show_animation.cpp
+  slide_animation.cpp
+  spoiler_mess.cpp
+  gl_detection.cpp
+  gl_image.cpp
+  gl_math.cpp
+  gl_primitives.cpp
+  gl_shader.cpp
+  gl_surface.cpp
+  gl_window.cpp
+  rhi_image.cpp
+  rhi_shader.cpp
+  rhi_surface.cpp
+  image_prepare.cpp
+  svg_safety.cpp
+  box_content.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_ui\ui\rhi\rhi_surface.cpp(177,18): error C2220: the following warning is treated as an error [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_ui\lib_ui.vcxproj]
+  (compiling source file '../../../Telegram/lib_ui/ui/rhi/rhi_surface.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_ui\ui\rhi\rhi_surface.cpp(177,18): warning C4996: 'QSurface::RasterGLSurface': Use RasterSurface instead [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_ui\lib_ui.vcxproj]
+  (compiling source file '../../../Telegram/lib_ui/ui/rhi/rhi_surface.cpp')
+  
+  box_layer_widget.cpp
+  generic_box.cpp
+  layer_manager.cpp
+  layer_widget.cpp
+  show.cpp
+  arcs.cpp
+  blob.cpp
+  blobs.cpp
+  blobs_linear.cpp
+  ui_window_shadow_win.cpp
+  ui_window_title_win.cpp
+  ui_window_win.cpp
+  ui_windows_direct_manipulation.cpp
+  ui_windows_native_event_filter.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_ui\ui\platform\win\ui_window_win.cpp(851,18): error C2220: the following warning is treated as an error [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_ui\lib_ui.vcxproj]
+  (compiling source file '../../../Telegram/lib_ui/ui/platform/win/ui_window_win.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_ui\ui\platform\win\ui_window_win.cpp(851,18): warning C4996: 'QSurface::RasterGLSurface': Use RasterSurface instead [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_ui\lib_ui.vcxproj]
+  (compiling source file '../../../Telegram/lib_ui/ui/platform/win/ui_window_win.cpp')
+  
+  ui_utility_win.cpp
+  ui_platform_window_title.cpp
+  td_export.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_export.dir\Release\td_export.lib
+  ui_platform_window.cpp
+  style_core.cpp
+  style_core_color.cpp
+  style_core_direction.cpp
+  style_core_font.cpp
+  style_core_icon.cpp
+  style_core_palette.cpp
+  style_core_scale.cpp
+  style_core_types.cpp
+  style_palette_colorizer.cpp
+  custom_emoji_helper.cpp
+  custom_emoji_instance.cpp
+  custom_emoji_text_badge.cpp
+  text.cpp
+  text_block.cpp
+  text_block_parser.cpp
+  text_custom_emoji.cpp
+  text_entity.cpp
+  text_extended_data.cpp
+  text_html_tags.cpp
+  text_renderer.cpp
+  text_shaper_qt.cpp
+  text_stack_engine.cpp
+  text_utilities.cpp
+  text_variant.cpp
+  text_word_parser.cpp
+  toast.cpp
+  toast_manager.cpp
+  toast_widget.cpp
+  box_content_divider.cpp
+  buttons.cpp
+  checkbox.cpp
+  dropdown_menu.cpp
+  icon_button_with_text.cpp
+  inner_dropdown.cpp
+  custom_field_object.cpp
+  input_field.cpp
+  masked_input_field.cpp
+  number_input.cpp
+  password_input.cpp
+  time_part_input.cpp
+  labels.cpp
+  menu.cpp
+  menu_action.cpp
+  menu_add_action_callback.cpp
+  menu_add_action_callback_factory.cpp
+  menu_common.cpp
+  menu_item_base.cpp
+  menu_multiline_action.cpp
+  menu_separator.cpp
+  menu_toggle.cpp
+  elastic_scroll.cpp
+  kinetic_scroller.cpp
+  pill_tabs.cpp
+  popup_menu.cpp
+  rp_window.cpp
+  separate_panel.cpp
+  scroll_area.cpp
+  side_bar_button.cpp
+  shadow.cpp
+  time_input.cpp
+  tooltip.cpp
+  fade_wrap.cpp
+  follow_slide_wrap.cpp
+  padding_wrap.cpp
+  slide_wrap.cpp
+  table_layout.cpp
+  vertical_layout.cpp
+  vertical_layout_reorder.cpp
+  abstract_button.cpp
+  animated_icon.cpp
+  basic_click_handlers.cpp
+  cached_special_layer_shadow_corners.cpp
+  click_handler.cpp
+  delayed_activation.cpp
+  dragging_scroll_manager.cpp
+  emoji_config.cpp
+  inactive_press.cpp
+  integration.cpp
+  main_queue_processor.cpp
+  ph.cpp
+  round_rect.cpp
+  rp_widget.cpp
+  screen_reader_mode.cpp
+  ui_touch_forward.cpp
+  ui_utility.cpp
+  emoji_suggestions.cpp
+  qrc_fonts_Release.cpp
+  qrc_win_Release.cpp
 === last 60 lines ===
-Added package 'Microsoft.Web.WebView2.1.0.1901.177' to folder 'C:\Users\runneradmin\TBuild\kilogram\out\packages'
-Successfully installed 'Microsoft.Web.WebView2 1.0.1901.177' to C:\Users\runneradmin\TBuild\kilogram\out\packages
-Executing nuget actions took 1.7 sec
--- Looking for include file endian.h
--- Looking for include file endian.h - not found
--- Looking for include file err.h
--- Looking for include file err.h - not found
--- Looking for include file signal.h
--- Looking for include file signal.h - found
--- Looking for include file sys/random.h
--- Looking for include file sys/random.h - not found
--- Looking for include file unistd.h
--- Looking for include file unistd.h - not found
--- Looking for arc4random_buf
--- Looking for arc4random_buf - not found
--- Looking for asprintf
--- Looking for asprintf - not found
--- Looking for clock_gettime
--- Looking for clock_gettime - not found
--- Looking for explicit_bzero
--- Looking for explicit_bzero - not found
--- Looking for freezero
--- Looking for freezero - not found
--- Looking for getline
--- Looking for getline - not found
--- Looking for getpagesize
--- Looking for getpagesize - not found
--- Looking for getrandom
--- Looking for getrandom - not found
--- Looking for memset_s
--- Looking for memset_s - not found
--- Looking for recallocarray
--- Looking for recallocarray - not found
--- Looking for strlcat
--- Looking for strlcat - not found
--- Looking for strlcpy
--- Looking for strlcpy - not found
--- Looking for strsep
--- Looking for strsep - not found
--- Looking for sysconf
--- Looking for sysconf - not found
--- Looking for timespecsub
--- Looking for timespecsub - not found
--- Looking for timingsafe_bcmp
--- Looking for timingsafe_bcmp - not found
--- QSB: found C:/Users/runneradmin/TBuild/Libraries/win64/Qt-6.12.0/bin/qsb.exe, will compile C:/Users/runneradmin/TBuild/kilogram/Telegram/shaders/*.vert/*.frag/*.comp
--- Models: will bake C:/Users/runneradmin/TBuild/kilogram/Telegram/Resources/art/**/*.obj -> .binobj
--- Configuring done (36.0s)
-CMake Error at cmake/nice_target_sources.cmake:53 (target_sources):
-  Cannot find source file:
-
-    C:/Users/runneradmin/TBuild/kilogram/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceNetworking.cpp
-Call Stack (most recent call first):
-  Telegram/cmake/lib_tgcalls.cmake:21 (nice_target_sources)
-  Telegram/CMakeLists.txt:39 (include)
-
-
--- Generating done (3.4s)
-CMake Generate step failed.  Build files cannot be regenerated correctly.
-FAILED
+  box_content_divider.cpp
+  buttons.cpp
+  checkbox.cpp
+  dropdown_menu.cpp
+  icon_button_with_text.cpp
+  inner_dropdown.cpp
+  custom_field_object.cpp
+  input_field.cpp
+  masked_input_field.cpp
+  number_input.cpp
+  password_input.cpp
+  time_part_input.cpp
+  labels.cpp
+  menu.cpp
+  menu_action.cpp
+  menu_add_action_callback.cpp
+  menu_add_action_callback_factory.cpp
+  menu_common.cpp
+  menu_item_base.cpp
+  menu_multiline_action.cpp
+  menu_separator.cpp
+  menu_toggle.cpp
+  elastic_scroll.cpp
+  kinetic_scroller.cpp
+  pill_tabs.cpp
+  popup_menu.cpp
+  rp_window.cpp
+  separate_panel.cpp
+  scroll_area.cpp
+  side_bar_button.cpp
+  shadow.cpp
+  time_input.cpp
+  tooltip.cpp
+  fade_wrap.cpp
+  follow_slide_wrap.cpp
+  padding_wrap.cpp
+  slide_wrap.cpp
+  table_layout.cpp
+  vertical_layout.cpp
+  vertical_layout_reorder.cpp
+  abstract_button.cpp
+  animated_icon.cpp
+  basic_click_handlers.cpp
+  cached_special_layer_shadow_corners.cpp
+  click_handler.cpp
+  delayed_activation.cpp
+  dragging_scroll_manager.cpp
+  emoji_config.cpp
+  inactive_press.cpp
+  integration.cpp
+  main_queue_processor.cpp
+  ph.cpp
+  round_rect.cpp
+  rp_widget.cpp
+  screen_reader_mode.cpp
+  ui_touch_forward.cpp
+  ui_utility.cpp
+  emoji_suggestions.cpp
+  qrc_fonts_Release.cpp
+  qrc_win_Release.cpp
