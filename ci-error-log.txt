@@ -1,199 +1,231 @@
-workflow: Windows. ref: refs/heads/dev sha: 41ab2497ecc47a8a1a88e77323464bbf5f08f150 run: 47470138908
+workflow: Linux. ref: refs/heads/dev sha: 41ab2497ecc47a8a1a88e77323464bbf5f08f150 run: 47470138765
 === first errors ===
-645:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(222,13): error C2653: 'cricket': is not a class or namespace name [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-646:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(222,22): error C2065: 'AudioOptions': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-647:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(222,35): error C2146: syntax error: missing ';' before identifier 'options' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-648:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(222,35): error C2065: 'options': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-649:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(223,13): error C2065: 'options': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-650:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(224,13): error C2065: 'options': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-651:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(225,84): error C2065: 'options': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-652:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2276,5): error C2653: 'rtc': is not a class or namespace name [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-653:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2276,10): error C7568: argument list missing after assumed function template 'scoped_refptr' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-654:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2276,10): error C2062: type '<error type>' unexpected [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-655:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2276,65): error C2238: unexpected token(s) preceding ';' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-656:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1169,9): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-657:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1170,41): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-658:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1171,30): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-659:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1172,13): error C3536: 'apmConfig': cannot be used before it is initialized [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-660:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1173,13): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-661:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1175,100): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-664:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2127,13): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-665:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2128,27): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-666:C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2129,13): error C3536: 'config': cannot be used before it is initialized [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-=== log lines 605-765 ===
-  ChannelManager.cpp
-  CodecSelectHelper.cpp
-  external_kcoreaddons_bundled.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\cmake\external\kcoreaddons\Release\external_kcoreaddons_bundled.lib
-  CryptoHelper.cpp
-  lib_prisma.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Release\lib_prisma.lib
-  EncryptedConnection.cpp
-  Building Custom Rule C:/Users/runneradmin/TBuild/kilogram/Telegram/lib_webview/CMakeLists.txt
-  FakeAudioDeviceModule.cpp
-  webview_data_stream_memory.cpp
-  webview_dialog.cpp
-  webview_embed.cpp
-  webview_win.cpp
-  FieldTrialsConfig.cpp
-  LogSinkImpl.cpp
-  webview_windows_data_stream.cpp
-  Message.cpp
-  webview_windows_edge_chromium.cpp
-  SctpDataChannelProviderInterfaceImpl.cpp
-  StaticThreads.cpp
-  webview_windows_edge_html.cpp
-  TurnCustomizerImpl.cpp
-  webview_windows_temporary_storage.cpp
-  VideoCaptureInterface.cpp
-  VideoCaptureInterfaceImpl.cpp
-  1>Automatic RCC for highlighting/highlighting.qrc
-  gzip.cpp
-  ContentNegotiation.cpp
-  Building Custom Rule C:/Users/runneradmin/TBuild/kilogram/Telegram/lib_spellcheck/CMakeLists.txt
-  CustomDcSctpSocket.cpp
-  ExternalSignalingConnection.cpp
-  InstanceNetworking.cpp
-  InstanceV2ReferenceImpl.cpp
-  Building Custom Rule C:/Users/runneradmin/TBuild/kilogram/Telegram/CMakeLists.txt
-  InstanceV2Impl.cpp
-  dict-generate.cpp
-  MtProtoDtlsTransport.cpp
-  NativeNetworkingImpl.cpp
-  zxcvbn_dictgen.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Release\zxcvbn_dictgen.exe
-  lib_webview.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_webview\Release\lib_webview.lib
-  Building Custom Rule C:/Users/runneradmin/TBuild/kilogram/Telegram/CMakeLists.txt
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(222,13): error C2653: 'cricket': is not a class or namespace name [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(222,22): error C2065: 'AudioOptions': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(222,35): error C2146: syntax error: missing ';' before identifier 'options' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(222,35): error C2065: 'options': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(223,13): error C2065: 'options': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(224,13): error C2065: 'options': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(225,84): error C2065: 'options': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2276,5): error C2653: 'rtc': is not a class or namespace name [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2276,10): error C7568: argument list missing after assumed function template 'scoped_refptr' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2276,10): error C2062: type '<error type>' unexpected [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2276,65): error C2238: unexpected token(s) preceding ';' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1169,9): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1170,41): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1171,30): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1172,13): error C3536: 'apmConfig': cannot be used before it is initialized [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1173,13): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1175,100): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-  zxcvbn_translit.cpp
-  passcode_strength_translit.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2127,13): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2128,27): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2129,13): error C3536: 'config': cannot be used before it is initialized [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2130,13): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-  RawTcpSocket.cpp
-  ReflectorPort.cpp
-  cmake_pch.cxx
-  ReflectorRelayPortFactory.cpp
-  zxcvbn_translit.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Release\zxcvbn_translit.exe
-  Signaling.cpp
-  SignalingConnection.cpp
-  spellcheck_win.cpp
-  platform_spellcheck_async.cpp
-  language_cld3.cpp
-  hunspell_controller.cpp
-  SignalingEncryption.cpp
-  SignalingSctpConnection.cpp
-  VideoStatsLog.cpp
-  spellcheck_highlight_syntax.cpp
-  spellcheck_utils.cpp
-  DesktopCaptureSource.cpp
-  DesktopCaptureSourceHelper.cpp
-  DesktopCaptureSourceManager.cpp
-  spellcheck_value.cpp
-  spelling_highlighter.cpp
-  spelling_highlighter_helper.cpp
-  GroupAudioCapturePostProcessor.cpp
-  1>Transliterating zxcvbn ru_50k.txt
-  2>Transliterating zxcvbn uk_50k.txt
-  GroupAv1Decision.cpp
-  Generating zxcvbn dict-src.h
-  GroupExternalAudio.cpp
-  GroupFrameTransformer.cpp
-  GroupInstanceCustomImpl.cpp
-  GroupInstanceReferenceImpl.cpp
-  GroupJoinPayloadInternal.cpp
-  GroupNetworkManager.cpp
-  qrc_highlighting_Release.cpp
-  GroupOpusDred.cpp
-  lib_spellcheck.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_spellcheck\Release\lib_spellcheck.lib
-  GroupReferenceFieldTrials.cpp
-  GroupVideoPayloadTypes.cpp
-  ScreencastSendParameters.cpp
-  DesktopInterface.cpp
-  VideoCapturerInterfaceImpl.cpp
-  VideoCapturerTrackSource.cpp
-  VideoCameraCapturer.cpp
-  json11.cpp
-  BroadcastAudioClock.cpp
-  BroadcastAudioCore.cpp
-  BroadcastAudioLevels.cpp
-  BroadcastListenerAudio.cpp
-  BroadcastMediaIO.cpp
-  Building Custom Rule C:/Users/runneradmin/TBuild/kilogram/Telegram/CMakeLists.txt
-  zxcvbn.c
-  lib_zxcvbn.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Release\lib_zxcvbn.lib
+812:FAILED: [code=1] Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o 
+815:/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:222:13: error: ‘cricket’ has not been declared
+818:/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:223:13: error: ‘options’ was not declared in this scope; did you mean ‘optind’?
+823:/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:2276:5: error: ‘rtc’ does not name a type
+827:/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:1169:9: error: ‘_audioProcessing’ was not declared in this scope; did you mean ‘audioProcessingBuilder’?
+832:/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:2127:13: error: ‘_audioProcessing’ was not declared in this scope
+=== log lines 772-932 ===
+[450/3097] Generating lang subsets (td_lang)
+[451/3097] Building CXX object Telegram/lib_ui/CMakeFiles/lib_ui.dir/Release/ui/rp_widget.cpp.o
+[452/3097] Generating GIR (td_webauthn_Bluez)
+/opt/rh/gcc-toolset-15/root/usr/lib/gcc/x86_64-redhat-linux/15/include/stddef.h:465: syntax error, unexpected identifier, expecting ',' or ';' in '# 465 "/opt/rh/gcc-toolset-15/root/usr/lib/gcc/x86_64-redhat-linux/15/include/stddef.h" 3 4' at 'nullptr_t'
+[453/3097] Linking CXX static library Telegram/lib_ui/Release/liblib_ui.a
+[454/3097] Automatic RCC for highlighting/highlighting.qrc
+[455/3097] Building CXX object Telegram/CMakeFiles/lib_widget_sandbox_host.dir/Release/ThirdParty/widget-sandbox/packages/desktop/sandbox/src/sandbox_engine_client.cpp.o
+[456/3097] Generating C++ wrapper for /usr/src/tdesktop/out/Telegram/lib_webview/gen/lib_webview_Webview.gir (lib_webview_Webview)
+[457/3097] Building CXX object Telegram/CMakeFiles/lib_widget_sandbox_host.dir/Release/ThirdParty/widget-sandbox/packages/desktop/sandbox/src/widget_host.cpp.o
+[458/3097] Building CXX object cmake/external/qr_code_generator/CMakeFiles/external_qr_code_generator_bundled.dir/Release/__/__/__/Telegram/ThirdParty/QR/cpp/qrcodegen.cpp.o
+[459/3097] Building CXX object cmake/external/tmath/CMakeFiles/external_tmath.dir/Release/external_tmath_autogen/DZ4Z5ZCWBP/qrc_tmath_fonts.cpp.o
+[460/3097] Building CXX object cmake/external/tmath/CMakeFiles/external_tmath.dir/Release/usr/local/include/tmath/tmath_replay.cpp.o
+[461/3097] Generating styles (td_ui)
+[462/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/Instance.cpp.o
+[463/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/AudioDeviceHelper.cpp.o
+[464/3097] Building CXX object Telegram/CMakeFiles/lib_stripe.dir/Release/cmake_pch.hxx.gch
+[465/3097] Building CXX object Telegram/lib_spellcheck/CMakeFiles/lib_spellcheck.dir/Release/cmake_pch.hxx.gch
+[466/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/CryptoHelper.cpp.o
+[467/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/ChannelManager.cpp.o
+[468/3097] Building CXX object cmake/external/wallet_engine/CMakeFiles/external_wallet_engine.dir/Release/usr/local/include/wallet_engine/wallet_engine.cpp.o
+[469/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/CodecSelectHelper.cpp.o
+[470/3097] Generating zxcvbn dict-src.h
+[471/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/FieldTrialsConfig.cpp.o
+[472/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/FakeAudioDeviceModule.cpp.o
+[473/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/LogSinkImpl.cpp.o
+[474/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/EncryptedConnection.cpp.o
+[475/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/TurnCustomizerImpl.cpp.o
+[476/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/VideoCaptureInterface.cpp.o
+[477/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/StaticThreads.cpp.o
+[478/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/SctpDataChannelProviderInterfaceImpl.cpp.o
+[479/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/utils/gzip.cpp.o
+[480/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/Message.cpp.o
+[481/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/ExternalSignalingConnection.cpp.o
+[482/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/VideoCaptureInterfaceImpl.cpp.o
+[483/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/CustomDcSctpSocket.cpp.o
+[484/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceNetworking.cpp.o
+[485/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/MtProtoDtlsTransport.cpp.o
+[486/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/ContentNegotiation.cpp.o
+[487/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/RawTcpSocket.cpp.o
+[488/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o
+FAILED: [code=1] Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o 
+/usr/bin/ccache  g++ -DBWE_TEST_LOGGING_COMPILE_TIME_ENABLE=0 -DHAVE_WEBRTC_VIDEO -DNDEBUG -DNO_MAIN_THREAD_WRAPPING -DOPENSSL_SUPPRESS_DEPRECATED -DQT_DEPRECATED_WARNINGS_SINCE=0x051500 -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_KEYWORDS -DRTC_DISABLE_TRACE_EVENTS -DRTC_ENABLE_H265 -DRTC_ENABLE_VP9 -DTGCALLS_ENABLE_OPUS_DRED -DTGCALLS_USE_STD_OPTIONAL -DWEBRTC_APM_DEBUG_DUMP=0 -DWEBRTC_APP_TDESKTOP -DWEBRTC_DUMMY_AUDIO_BUILD -DWEBRTC_ENABLE_PROTOBUF=0 -DWEBRTC_EXCLUDE_BUILT_IN_SSL_ROOT_CERTS -DWEBRTC_HAVE_DCSCTP -DWEBRTC_HAVE_SCTP -DWEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE -DWEBRTC_LIBRARY_IMPL -DWEBRTC_LINUX -DWEBRTC_NON_STATIC_TRACE_EVENT_HANDLERS=1 -DWEBRTC_OPUS_SUPPORT_120MS_PTIME=1 -DWEBRTC_OPUS_VARIABLE_COMPLEXITY=0 -DWEBRTC_POSIX -DWEBRTC_USE_BUILTIN_ISAC_FLOAT -DWEBRTC_USE_H264 -DWEBRTC_USE_PIPEWIRE -DWEBRTC_USE_X11 -DCMAKE_INTDIR=\"Release\" -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/macos/Sources/BroadcastAudio -isystem /usr/local/include/tg_owt -isystem /usr/local/include/tg_owt/third_party/sframe/src/include -isystem /usr/local/include/tg_owt/third_party/sframe -isystem /usr/local/include/tg_owt/third_party/libyuv/include -isystem /usr/local/include/tg_owt/third_party/abseil-cpp -isystem /usr/local/include/opus -O3  -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened -O3 -DNDEBUG -std=gnu++20 -Wno-deprecated-volatile -Wno-ambiguous-reversed-operator -Wno-deprecated-declarations -Wno-unqualified-std-cast-call -Wno-unused-function -fPIC -fno-strict-aliasing -pipe -Wall -Wextra -Wno-unused-parameter -Wno-switch -Wno-maybe-uninitialized -Wno-missing-field-initializers -Wno-sign-compare -Wno-deprecated -Wno-array-bounds -Wno-free-nonheap-object -Wno-stringop-overflow -MD -MT Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o -MF Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o.d -o Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o -c /usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp
+/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp: In lambda function:
+/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:222:13: error: ‘cricket’ has not been declared
+  222 |             cricket::AudioOptions options;
+      |             ^~~~~~~
+/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:223:13: error: ‘options’ was not declared in this scope; did you mean ‘optind’?
+  223 |             options.echo_cancellation = true;
+      |             ^~~~~~~
+      |             optind
+/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp: At global scope:
+/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:2276:5: error: ‘rtc’ does not name a type
+ 2276 |     rtc::scoped_refptr<webrtc::AudioProcessing> _audioProcessing;
+      |     ^~~
+/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp: In member function ‘void tgcalls::InstanceV2ImplInternal::start()’:
+/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:1169:9: error: ‘_audioProcessing’ was not declared in this scope; did you mean ‘audioProcessingBuilder’?
+ 1169 |         _audioProcessing = audioProcessingBuilder.Build(_webrtcEnvironment);
+      |         ^~~~~~~~~~~~~~~~
+      |         audioProcessingBuilder
+/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp: In member function ‘void tgcalls::InstanceV2ImplInternal::setIsNoiseSuppressionEnabled(bool)’:
+/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:2127:13: error: ‘_audioProcessing’ was not declared in this scope
+ 2127 |         if (_audioProcessing) {
+      |             ^~~~~~~~~~~~~~~~
+At global scope:
+cc1plus: note: unrecognized command-line option ‘-Wno-unqualified-std-cast-call’ may have been intended to silence earlier diagnostics
+cc1plus: note: unrecognized command-line option ‘-Wno-ambiguous-reversed-operator’ may have been intended to silence earlier diagnostics
+cc1plus: note: unrecognized command-line option ‘-Wno-deprecated-volatile’ may have been intended to silence earlier diagnostics
+[489/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/ReflectorRelayPortFactory.cpp.o
+[490/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/ReflectorPort.cpp.o
+[491/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/NativeNetworkingImpl.cpp.o
+[492/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp.o
+[493/3097] Building the widget helper's Rust serving
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded autocfg v1.5.1
+  Downloaded phf v0.13.1
+  Downloaded phf_shared v0.13.1
+  Downloaded proc-macro2 v1.0.107
+  Downloaded num-integer v0.1.47
+  Downloaded siphasher v1.0.4
+  Downloaded xsum v0.1.6
+  Downloaded seq-macro v0.3.6
+  Downloaded unicode-ident v1.0.27
+  Downloaded serde_core v1.0.229
+  Downloaded serde v1.0.229
+  Downloaded tinyvec v1.13.3
+  Downloaded rustc-hash v2.1.3
+  Downloaded quote v1.0.47
+  Downloaded syn v2.0.119
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling siphasher v1.0.4
+   Compiling rustc-hash v2.1.3
+   Compiling phf_shared v0.13.1
+   Compiling oxc_data_structures v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_data_structures)
+   Compiling oxc_estree v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_estree)
+   Compiling twidget_json v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/json)
+   Compiling oxc_allocator v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_allocator)
+   Compiling phf v0.13.1
+   Compiling oxc_diagnostics v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_diagnostics)
+   Compiling oxc_str v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_str)
+   Compiling unicode-id-start v1.5.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/vendor/unicode-id-start)
+   Compiling bitflags v2.13.2 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/vendor/bitflags)
+   Compiling autocfg v1.5.1
+   Compiling oxc_index v4.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_index)
+   Compiling syn v2.0.119
+   Compiling cow-utils v0.1.3 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/vendor/cow-utils)
+   Compiling twidget_wire v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/wire)
+   Compiling num-traits v0.2.19 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/num-traits)
+   Compiling twidget_cstd v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/cstd)
+   Compiling wtf8 v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/wtf8)
+   Compiling small_string v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/small_string)
+   Compiling nova_vm v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm)
+   Compiling twidget_css v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/css)
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.5.1 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/num-bigint)
+   Compiling tinyvec v1.13.3
+   Compiling seq-macro v0.3.6
+   Compiling unicode-normalization v0.1.26 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/unicode-normalization)
+   Compiling regress v0.12.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/regress)
+   Compiling xsum v0.1.6
+   Compiling twidget_paint v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/paint)
+   Compiling twidget_base64 v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/base64)
+   Compiling twidget_canvas v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/canvas)
+   Compiling oxc_ast_macros v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_ast_macros)
+   Compiling oxc_span v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_span)
+   Compiling oxc_syntax v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_syntax)
+   Compiling oxc_regular_expression v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_regular_expression)
+   Compiling nova_vm_derive v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm_derive)
+   Compiling twidget_animations v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/animations)
+   Compiling oxc_ast v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_ast)
+   Compiling nova_meter v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_meter)
+   Compiling twidget_bundle_stamp v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/bundle_stamp)
+   Compiling twidget_sdk_policy v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/sdk_policy)
+   Compiling twidget_shadow v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/shadow)
+   Compiling twidget_remote v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/remote)
+   Compiling oxc_ecmascript v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_ecmascript)
+   Compiling oxc_ast_visit v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_ast_visit)
+   Compiling oxc_semantic v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_semantic)
+   Compiling oxc_parser v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_parser)
+   Compiling twidget_cpu_budget v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/cpu_budget)
+   Compiling twidget_gesture v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/gesture)
+   Compiling twidget_events v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/events)
+   Compiling twidget_ends v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/ends)
+   Compiling twidget_compositor v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/compositor)
+   Compiling twidget_litehtml v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/litehtml)
+   Compiling twidget_stream v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/stream)
+   Compiling twidget_renderer v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/renderer)
+warning: unused import: `for_normal_typed_array`
+   --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/ecmascript/builtins/typed_array/normal_typed_array.rs:480:16
+    |
+480 | pub(crate) use for_normal_typed_array;
+    |                ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling twidget_computed_style v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/computed_style)
+   Compiling twidget_document v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/document)
+warning: unreachable pattern
+   --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/ecmascript/builtins/array_buffer.rs:475:21
 === last 60 lines ===
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1173,13): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(1175,100): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-  zxcvbn_translit.cpp
-  passcode_strength_translit.cpp
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2127,13): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2128,27): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2129,13): error C3536: 'config': cannot be used before it is initialized [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-C:\Users\runneradmin\TBuild\kilogram\Telegram\ThirdParty\tgcalls\tgcalls\v2\InstanceV2Impl.cpp(2130,13): error C2065: '_audioProcessing': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_tgcalls.vcxproj]
-  RawTcpSocket.cpp
-  ReflectorPort.cpp
-  cmake_pch.cxx
-  ReflectorRelayPortFactory.cpp
-  zxcvbn_translit.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Release\zxcvbn_translit.exe
-  Signaling.cpp
-  SignalingConnection.cpp
-  spellcheck_win.cpp
-  platform_spellcheck_async.cpp
-  language_cld3.cpp
-  hunspell_controller.cpp
-  SignalingEncryption.cpp
-  SignalingSctpConnection.cpp
-  VideoStatsLog.cpp
-  spellcheck_highlight_syntax.cpp
-  spellcheck_utils.cpp
-  DesktopCaptureSource.cpp
-  DesktopCaptureSourceHelper.cpp
-  DesktopCaptureSourceManager.cpp
-  spellcheck_value.cpp
-  spelling_highlighter.cpp
-  spelling_highlighter_helper.cpp
-  GroupAudioCapturePostProcessor.cpp
-  1>Transliterating zxcvbn ru_50k.txt
-  2>Transliterating zxcvbn uk_50k.txt
-  GroupAv1Decision.cpp
-  Generating zxcvbn dict-src.h
-  GroupExternalAudio.cpp
-  GroupFrameTransformer.cpp
-  GroupInstanceCustomImpl.cpp
-  GroupInstanceReferenceImpl.cpp
-  GroupJoinPayloadInternal.cpp
-  GroupNetworkManager.cpp
-  qrc_highlighting_Release.cpp
-  GroupOpusDred.cpp
-  lib_spellcheck.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_spellcheck\Release\lib_spellcheck.lib
-  GroupReferenceFieldTrials.cpp
-  GroupVideoPayloadTypes.cpp
-  ScreencastSendParameters.cpp
-  DesktopInterface.cpp
-  VideoCapturerInterfaceImpl.cpp
-  VideoCapturerTrackSource.cpp
-  VideoCameraCapturer.cpp
-  json11.cpp
-  BroadcastAudioClock.cpp
-  BroadcastAudioCore.cpp
-  BroadcastAudioLevels.cpp
-  BroadcastListenerAudio.cpp
-  BroadcastMediaIO.cpp
-  Building Custom Rule C:/Users/runneradmin/TBuild/kilogram/Telegram/CMakeLists.txt
-  zxcvbn.c
-  lib_zxcvbn.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Release\lib_zxcvbn.lib
+1101 | pub(crate) trait Viewable:
+     |                  -------- methods in this trait
+...
+1211 |     fn neg(self) -> Self;
+     |        ^^^
+1212 |     fn add(self, other: Self) -> Self;
+     |        ^^^
+1213 |     fn and(self, other: Self) -> Self;
+     |        ^^^
+1214 |     fn swap(self, other: Self) -> Self;
+     |        ^^^^
+1215 |     fn or(self, other: Self) -> Self;
+     |        ^^
+1216 |     fn sub(self, other: Self) -> Self;
+     |        ^^^
+1217 |     fn xor(self, other: Self) -> Self;
+     |        ^^^
+
+warning: function `compile_create_iterator_result_object` is never used
+    --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/engine/bytecode/bytecode_compiler.rs:3423:4
+     |
+3423 | fn compile_create_iterator_result_object(ctx: &mut CompileContext, done: bool) {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `is_runtime_strict` is never used
+   --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/engine/bytecode/bytecode_compiler/compile_context.rs:241:19
+    |
+164 | impl<'agent, 'script, 'gc, 'scope> CompileContext<'agent, 'script, 'gc, 'scope> {
+    | ------------------------------------------------------------------------------- method in this implementation
+...
+241 |     pub(crate) fn is_runtime_strict(&self) -> bool {
+    |                   ^^^^^^^^^^^^^^^^^
+
+warning: method `or_insert` is never used
+    --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/heap/element_array.rs:5521:23
+     |
+5510 |     impl<'a> DescriptorEntry<'a> {
+     |     ---------------------------- method in this implementation
+...
+5521 |         pub(crate) fn or_insert(
+     |                       ^^^^^^^^^
+
+warning: this lint expectation is unfulfilled
+    --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/ecmascript/execution/environments.rs:1911:14
+     |
+1911 |     #[expect(dead_code)]
+     |              ^^^^^^^^^
+     |
+     = note: `#[warn(unfulfilled_lint_expectations)]` on by default
+
+   Compiling nova_embed v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_embed)
+   Compiling twidget_js v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/js)
+   Compiling twidget_engine v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/engine)
+   Compiling twidget_server v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/server)
+   Compiling twidget_host v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/host)
+   Compiling twidget_helper v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/helper)
+warning: `nova_vm` (lib) generated 11 warnings (run `cargo fix --lib -p nova_vm` to apply 1 suggestion)
+   Compiling twidget_helper_ffi v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/helper_ffi)
+    Finished `release` profile [optimized] target(s) in 2m 29s
+ninja: build stopped: subcommand failed.
