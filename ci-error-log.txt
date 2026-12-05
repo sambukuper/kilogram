@@ -1,231 +1,232 @@
-workflow: Linux. ref: refs/heads/dev sha: 41ab2497ecc47a8a1a88e77323464bbf5f08f150 run: 47470138765
+workflow: Windows. ref: refs/heads/dev sha: c4b8f7164802d0c7455f19dd734f737034d0a94c run: 47482906495
 === first errors ===
-812:FAILED: [code=1] Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o 
-815:/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:222:13: error: ‘cricket’ has not been declared
-818:/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:223:13: error: ‘options’ was not declared in this scope; did you mean ‘optind’?
-823:/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:2276:5: error: ‘rtc’ does not name a type
-827:/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:1169:9: error: ‘_audioProcessing’ was not declared in this scope; did you mean ‘audioProcessingBuilder’?
-832:/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:2127:13: error: ‘_audioProcessing’ was not declared in this scope
-=== log lines 772-932 ===
-[450/3097] Generating lang subsets (td_lang)
-[451/3097] Building CXX object Telegram/lib_ui/CMakeFiles/lib_ui.dir/Release/ui/rp_widget.cpp.o
-[452/3097] Generating GIR (td_webauthn_Bluez)
-/opt/rh/gcc-toolset-15/root/usr/lib/gcc/x86_64-redhat-linux/15/include/stddef.h:465: syntax error, unexpected identifier, expecting ',' or ';' in '# 465 "/opt/rh/gcc-toolset-15/root/usr/lib/gcc/x86_64-redhat-linux/15/include/stddef.h" 3 4' at 'nullptr_t'
-[453/3097] Linking CXX static library Telegram/lib_ui/Release/liblib_ui.a
-[454/3097] Automatic RCC for highlighting/highlighting.qrc
-[455/3097] Building CXX object Telegram/CMakeFiles/lib_widget_sandbox_host.dir/Release/ThirdParty/widget-sandbox/packages/desktop/sandbox/src/sandbox_engine_client.cpp.o
-[456/3097] Generating C++ wrapper for /usr/src/tdesktop/out/Telegram/lib_webview/gen/lib_webview_Webview.gir (lib_webview_Webview)
-[457/3097] Building CXX object Telegram/CMakeFiles/lib_widget_sandbox_host.dir/Release/ThirdParty/widget-sandbox/packages/desktop/sandbox/src/widget_host.cpp.o
-[458/3097] Building CXX object cmake/external/qr_code_generator/CMakeFiles/external_qr_code_generator_bundled.dir/Release/__/__/__/Telegram/ThirdParty/QR/cpp/qrcodegen.cpp.o
-[459/3097] Building CXX object cmake/external/tmath/CMakeFiles/external_tmath.dir/Release/external_tmath_autogen/DZ4Z5ZCWBP/qrc_tmath_fonts.cpp.o
-[460/3097] Building CXX object cmake/external/tmath/CMakeFiles/external_tmath.dir/Release/usr/local/include/tmath/tmath_replay.cpp.o
-[461/3097] Generating styles (td_ui)
-[462/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/Instance.cpp.o
-[463/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/AudioDeviceHelper.cpp.o
-[464/3097] Building CXX object Telegram/CMakeFiles/lib_stripe.dir/Release/cmake_pch.hxx.gch
-[465/3097] Building CXX object Telegram/lib_spellcheck/CMakeFiles/lib_spellcheck.dir/Release/cmake_pch.hxx.gch
-[466/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/CryptoHelper.cpp.o
-[467/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/ChannelManager.cpp.o
-[468/3097] Building CXX object cmake/external/wallet_engine/CMakeFiles/external_wallet_engine.dir/Release/usr/local/include/wallet_engine/wallet_engine.cpp.o
-[469/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/CodecSelectHelper.cpp.o
-[470/3097] Generating zxcvbn dict-src.h
-[471/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/FieldTrialsConfig.cpp.o
-[472/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/FakeAudioDeviceModule.cpp.o
-[473/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/LogSinkImpl.cpp.o
-[474/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/EncryptedConnection.cpp.o
-[475/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/TurnCustomizerImpl.cpp.o
-[476/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/VideoCaptureInterface.cpp.o
-[477/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/StaticThreads.cpp.o
-[478/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/SctpDataChannelProviderInterfaceImpl.cpp.o
-[479/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/utils/gzip.cpp.o
-[480/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/Message.cpp.o
-[481/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/ExternalSignalingConnection.cpp.o
-[482/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/VideoCaptureInterfaceImpl.cpp.o
-[483/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/CustomDcSctpSocket.cpp.o
-[484/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceNetworking.cpp.o
-[485/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/MtProtoDtlsTransport.cpp.o
-[486/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/ContentNegotiation.cpp.o
-[487/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/RawTcpSocket.cpp.o
-[488/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o
-FAILED: [code=1] Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o 
-/usr/bin/ccache  g++ -DBWE_TEST_LOGGING_COMPILE_TIME_ENABLE=0 -DHAVE_WEBRTC_VIDEO -DNDEBUG -DNO_MAIN_THREAD_WRAPPING -DOPENSSL_SUPPRESS_DEPRECATED -DQT_DEPRECATED_WARNINGS_SINCE=0x051500 -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_KEYWORDS -DRTC_DISABLE_TRACE_EVENTS -DRTC_ENABLE_H265 -DRTC_ENABLE_VP9 -DTGCALLS_ENABLE_OPUS_DRED -DTGCALLS_USE_STD_OPTIONAL -DWEBRTC_APM_DEBUG_DUMP=0 -DWEBRTC_APP_TDESKTOP -DWEBRTC_DUMMY_AUDIO_BUILD -DWEBRTC_ENABLE_PROTOBUF=0 -DWEBRTC_EXCLUDE_BUILT_IN_SSL_ROOT_CERTS -DWEBRTC_HAVE_DCSCTP -DWEBRTC_HAVE_SCTP -DWEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE -DWEBRTC_LIBRARY_IMPL -DWEBRTC_LINUX -DWEBRTC_NON_STATIC_TRACE_EVENT_HANDLERS=1 -DWEBRTC_OPUS_SUPPORT_120MS_PTIME=1 -DWEBRTC_OPUS_VARIABLE_COMPLEXITY=0 -DWEBRTC_POSIX -DWEBRTC_USE_BUILTIN_ISAC_FLOAT -DWEBRTC_USE_H264 -DWEBRTC_USE_PIPEWIRE -DWEBRTC_USE_X11 -DCMAKE_INTDIR=\"Release\" -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/macos/Sources/BroadcastAudio -isystem /usr/local/include/tg_owt -isystem /usr/local/include/tg_owt/third_party/sframe/src/include -isystem /usr/local/include/tg_owt/third_party/sframe -isystem /usr/local/include/tg_owt/third_party/libyuv/include -isystem /usr/local/include/tg_owt/third_party/abseil-cpp -isystem /usr/local/include/opus -O3  -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened -O3 -DNDEBUG -std=gnu++20 -Wno-deprecated-volatile -Wno-ambiguous-reversed-operator -Wno-deprecated-declarations -Wno-unqualified-std-cast-call -Wno-unused-function -fPIC -fno-strict-aliasing -pipe -Wall -Wextra -Wno-unused-parameter -Wno-switch -Wno-maybe-uninitialized -Wno-missing-field-initializers -Wno-sign-compare -Wno-deprecated -Wno-array-bounds -Wno-free-nonheap-object -Wno-stringop-overflow -MD -MT Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o -MF Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o.d -o Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp.o -c /usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp
-/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp: In lambda function:
-/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:222:13: error: ‘cricket’ has not been declared
-  222 |             cricket::AudioOptions options;
-      |             ^~~~~~~
-/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:223:13: error: ‘options’ was not declared in this scope; did you mean ‘optind’?
-  223 |             options.echo_cancellation = true;
-      |             ^~~~~~~
-      |             optind
-/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp: At global scope:
-/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:2276:5: error: ‘rtc’ does not name a type
- 2276 |     rtc::scoped_refptr<webrtc::AudioProcessing> _audioProcessing;
-      |     ^~~
-/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp: In member function ‘void tgcalls::InstanceV2ImplInternal::start()’:
-/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:1169:9: error: ‘_audioProcessing’ was not declared in this scope; did you mean ‘audioProcessingBuilder’?
- 1169 |         _audioProcessing = audioProcessingBuilder.Build(_webrtcEnvironment);
-      |         ^~~~~~~~~~~~~~~~
-      |         audioProcessingBuilder
-/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp: In member function ‘void tgcalls::InstanceV2ImplInternal::setIsNoiseSuppressionEnabled(bool)’:
-/usr/src/tdesktop/Telegram/ThirdParty/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:2127:13: error: ‘_audioProcessing’ was not declared in this scope
- 2127 |         if (_audioProcessing) {
-      |             ^~~~~~~~~~~~~~~~
-At global scope:
-cc1plus: note: unrecognized command-line option ‘-Wno-unqualified-std-cast-call’ may have been intended to silence earlier diagnostics
-cc1plus: note: unrecognized command-line option ‘-Wno-ambiguous-reversed-operator’ may have been intended to silence earlier diagnostics
-cc1plus: note: unrecognized command-line option ‘-Wno-deprecated-volatile’ may have been intended to silence earlier diagnostics
-[489/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/ReflectorRelayPortFactory.cpp.o
-[490/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/ReflectorPort.cpp.o
-[491/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/NativeNetworkingImpl.cpp.o
-[492/3097] Building CXX object Telegram/CMakeFiles/lib_tgcalls.dir/Release/ThirdParty/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp.o
-[493/3097] Building the widget helper's Rust serving
-    Updating crates.io index
- Downloading crates ...
-  Downloaded autocfg v1.5.1
-  Downloaded phf v0.13.1
-  Downloaded phf_shared v0.13.1
-  Downloaded proc-macro2 v1.0.107
-  Downloaded num-integer v0.1.47
-  Downloaded siphasher v1.0.4
-  Downloaded xsum v0.1.6
-  Downloaded seq-macro v0.3.6
-  Downloaded unicode-ident v1.0.27
-  Downloaded serde_core v1.0.229
-  Downloaded serde v1.0.229
-  Downloaded tinyvec v1.13.3
-  Downloaded rustc-hash v2.1.3
-  Downloaded quote v1.0.47
-  Downloaded syn v2.0.119
-   Compiling proc-macro2 v1.0.107
-   Compiling unicode-ident v1.0.27
-   Compiling quote v1.0.47
-   Compiling siphasher v1.0.4
-   Compiling rustc-hash v2.1.3
-   Compiling phf_shared v0.13.1
-   Compiling oxc_data_structures v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_data_structures)
-   Compiling oxc_estree v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_estree)
-   Compiling twidget_json v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/json)
-   Compiling oxc_allocator v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_allocator)
-   Compiling phf v0.13.1
-   Compiling oxc_diagnostics v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_diagnostics)
-   Compiling oxc_str v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_str)
-   Compiling unicode-id-start v1.5.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/vendor/unicode-id-start)
-   Compiling bitflags v2.13.2 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/vendor/bitflags)
-   Compiling autocfg v1.5.1
-   Compiling oxc_index v4.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_index)
-   Compiling syn v2.0.119
-   Compiling cow-utils v0.1.3 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/vendor/cow-utils)
-   Compiling twidget_wire v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/wire)
-   Compiling num-traits v0.2.19 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/num-traits)
-   Compiling twidget_cstd v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/cstd)
-   Compiling wtf8 v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/wtf8)
-   Compiling small_string v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/small_string)
-   Compiling nova_vm v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm)
-   Compiling twidget_css v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/css)
-   Compiling num-integer v0.1.47
-   Compiling num-bigint v0.5.1 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/num-bigint)
-   Compiling tinyvec v1.13.3
-   Compiling seq-macro v0.3.6
-   Compiling unicode-normalization v0.1.26 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/unicode-normalization)
-   Compiling regress v0.12.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/regress)
-   Compiling xsum v0.1.6
-   Compiling twidget_paint v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/paint)
-   Compiling twidget_base64 v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/base64)
-   Compiling twidget_canvas v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/canvas)
-   Compiling oxc_ast_macros v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_ast_macros)
-   Compiling oxc_span v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_span)
-   Compiling oxc_syntax v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_syntax)
-   Compiling oxc_regular_expression v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_regular_expression)
-   Compiling nova_vm_derive v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm_derive)
-   Compiling twidget_animations v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/animations)
-   Compiling oxc_ast v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_ast)
-   Compiling nova_meter v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_meter)
-   Compiling twidget_bundle_stamp v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/bundle_stamp)
-   Compiling twidget_sdk_policy v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/sdk_policy)
-   Compiling twidget_shadow v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/shadow)
-   Compiling twidget_remote v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/remote)
-   Compiling oxc_ecmascript v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_ecmascript)
-   Compiling oxc_ast_visit v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_ast_visit)
-   Compiling oxc_semantic v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_semantic)
-   Compiling oxc_parser v0.124.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/oxc/crates/oxc_parser)
-   Compiling twidget_cpu_budget v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/cpu_budget)
-   Compiling twidget_gesture v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/gesture)
-   Compiling twidget_events v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/events)
-   Compiling twidget_ends v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/ends)
-   Compiling twidget_compositor v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/compositor)
-   Compiling twidget_litehtml v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/litehtml)
-   Compiling twidget_stream v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/stream)
-   Compiling twidget_renderer v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/renderer)
-warning: unused import: `for_normal_typed_array`
-   --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/ecmascript/builtins/typed_array/normal_typed_array.rs:480:16
-    |
-480 | pub(crate) use for_normal_typed_array;
-    |                ^^^^^^^^^^^^^^^^^^^^^^
-    |
-    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-   Compiling twidget_computed_style v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/computed_style)
-   Compiling twidget_document v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/document)
-warning: unreachable pattern
-   --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/ecmascript/builtins/array_buffer.rs:475:21
+727:C:\Users\runneradmin\TBuild\kilogram\out\Telegram\gen\styles\style_share_box.cpp(19,10): error C1083: Cannot open include file: 'styles/style_peer_picker_cell.h': No such file or directory [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
+875:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(809,33): error C2039: 'ColoredMiniStars': is not a member of 'Ui::Premium' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
+880:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(809,33): error C2061: syntax error: identifier 'ColoredMiniStars' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
+883:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(810,55): error C2065: 'MiniStars': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
+886:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(810,44): error C2672: 'rpl::lifetime::make_state': no matching overloaded function found [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
+893:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(810,13): error C2737: 'ministars': const object must be initialized [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
+896:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_common.cpp(813,2): error C3536: 'ministars': cannot be used before it is initialized [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
+=== log lines 687-847 ===
+  VideoCameraCapturer.cpp
+  json11.cpp
+  BroadcastAudioClock.cpp
+  BroadcastAudioCore.cpp
+  BroadcastAudioLevels.cpp
+  BroadcastListenerAudio.cpp
+  BroadcastMediaIO.cpp
+  Building Custom Rule C:/Users/runneradmin/TBuild/kilogram/Telegram/CMakeLists.txt
+  qrc_highlighting_Release.cpp
+  lib_tgcalls.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Release\lib_tgcalls.lib
+  lib_spellcheck.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\lib_spellcheck\Release\lib_spellcheck.lib
+  zxcvbn.c
+  lib_zxcvbn.vcxproj -> C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Release\lib_zxcvbn.lib
+  Building Custom Rule C:/Users/runneradmin/TBuild/kilogram/Telegram/CMakeLists.txt
+  cmake_pch.cxx
+  style_ayu_icons.cpp
+  style_ayu_styles.cpp
+  style_ayu_settings.cpp
+  style_td_common.cpp
+  style_filter_icons.cpp
+  style_menu_icons.cpp
+  style_chat.cpp
+  style_chat_style.cpp
+  style_history_view_about_view.cpp
+  style_credits.cpp
+  style_premium.cpp
+  style_premium_limits.cpp
+  style_color_indices.cpp
+  style_ttl_media.cpp
+  style_userpic_button.cpp
+  style_boxes.cpp
+  style_api_chat_invite.cpp
+  style_add_contact_box.cpp
+  style_background_preview_box.cpp
+  style_moderate_messages_box.cpp
+  style_passcode_box.cpp
+  style_peer_list_section_index.cpp
+  style_edit_peer_members.cpp
+  style_share_box.cpp
+  style_stickers_box.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\gen\styles\style_share_box.cpp(19,10): error C1083: Cannot open include file: 'styles/style_peer_picker_cell.h': No such file or directory [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\td_ui.vcxproj]
+  (compiling source file 'gen/styles/style_share_box.cpp')
+  
+  style_url_auth_box_content.cpp
+  style_keys_legend.cpp
+  style_info_community_requests_widget.cpp
+  style_settings_notifications.cpp
+  style_calendar_box.cpp
+  style_choose_date_time.cpp
+  style_collectible_info_box.cpp
+  style_country_select_box.cpp
+  style_labeled_emoji_tabs.cpp
+  style_color_editor.cpp
+  style_marquee_label.cpp
+  style_passcode_strength_meter.cpp
+  style_window_lock_widgets.cpp
+  style_compose_ai_box.cpp
+  style_connection_box.cpp
+  style_polls.cpp
+  style_dialogs.cpp
+  style_dialogs_widget.cpp
+  style_dialogs_layout.cpp
+  style_chat_helpers.cpp
+  style_emoji_picker_overlay.cpp
+  style_history_view_voice_record_bar.cpp
+  style_location_picker.cpp
+  style_calls.cpp
+  style_export.cpp
+  style_info.cpp
+  style_info_profile_actions.cpp
+  style_info_profile_top_bar.cpp
+  style_giveaway.cpp
+  style_channel_earn.cpp
+  style_info_levels.cpp
+  style_info_userpic_builder.cpp
+  style_intro.cpp
+  style_iv.cpp
+  style_media_player.cpp
+  style_media_stories.cpp
+  style_passport.cpp
+  style_payments.cpp
+  style_profile.cpp
+  style_settings.cpp
+  style_settings_local_storage.cpp
+  style_settings_active_sessions.cpp
+  style_settings_premium.cpp
+  style_filter_link_header.cpp
+  style_media_view.cpp
+  style_overview.cpp
+  style_wallet.cpp
+  style_window.cpp
+  style_window_main_menu.cpp
+  style_editor.cpp
+  style_statistics.cpp
+  edit_peer_history_visibility_box.cpp
+  toggle_topics_box.cpp
+  url_auth_box_content.cpp
+  translate_box_content.cpp
+  calls_group_recording_box.cpp
+  calls_group_scheduled_labels.cpp
+  calls_group_stars_coloring.cpp
+  desktop_capture_choose_source.cpp
+  calls_device_menu.cpp
+  field_characters_count_manager.cpp
+  stickers_emoji_image_loader.cpp
+  current_geo_location.cpp
+  file_location.cpp
+  mime_type.cpp
+  countries_instance.cpp
+  raw_countries_bounds.cpp
+  data_birthday.cpp
+  data_passkey_deserialize.cpp
+  data_statistics_chart.cpp
+  chat_search_empty.cpp
+  chat_search_in.cpp
+  dialogs_pill.cpp
+  dialogs_stories_list.cpp
+  dialogs_top_bar_suggestion_content.cpp
+  posts_search_intro.cpp
+  restore_windows_offer.cpp
+  top_peers_strip.cpp
+  undo_controller.cpp
+  editor_audio_disc_button.cpp
+  editor_audio_menu.cpp
+  editor_crop.cpp
+  editor_link_pill.cpp
+  editor_layer_widget.cpp
+  editor_trim_timeline.cpp
+  photo_editor_common.cpp
+  scene.cpp
+  scene_item_animated.cpp
+  scene_item_base.cpp
+  scene_item_canvas.cpp
+  scene_item_image.cpp
+  scene_item_line.cpp
+  scene_item_link.cpp
+  scene_item_shape.cpp
+  scene_item_text.cpp
+  scene_emoji_document.cpp
+  scene_text_editing.cpp
+  about_cocoon_box.cpp
+  history_view_top_toast.cpp
+  history_view_characters_limit.cpp
+  history_view_voice_record_button.cpp
+  info_flexible_scroll.cpp
+  info_profile_icon.cpp
+  info_profile_text.cpp
+  info_profile_top_bar_action_button.cpp
+  info_userpic_bubble_wrap.cpp
+  info_userpic_color_circle_button.cpp
+  info_userpic_emoji_builder_layer.cpp
+  boost_badge.cpp
+  giveaway_type_row.cpp
+  select_countries_box.cpp
+  earn_format.cpp
+  earn_icons.cpp
+  intro_code_input.cpp
+  abstract_layout_item.cpp
+  layout_mosaic.cpp
+  layout_position.cpp
+  layout_selection.cpp
 === last 60 lines ===
-1101 | pub(crate) trait Viewable:
-     |                  -------- methods in this trait
-...
-1211 |     fn neg(self) -> Self;
-     |        ^^^
-1212 |     fn add(self, other: Self) -> Self;
-     |        ^^^
-1213 |     fn and(self, other: Self) -> Self;
-     |        ^^^
-1214 |     fn swap(self, other: Self) -> Self;
-     |        ^^^^
-1215 |     fn or(self, other: Self) -> Self;
-     |        ^^
-1216 |     fn sub(self, other: Self) -> Self;
-     |        ^^^
-1217 |     fn xor(self, other: Self) -> Self;
-     |        ^^^
-
-warning: function `compile_create_iterator_result_object` is never used
-    --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/engine/bytecode/bytecode_compiler.rs:3423:4
-     |
-3423 | fn compile_create_iterator_result_object(ctx: &mut CompileContext, done: bool) {
-     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: method `is_runtime_strict` is never used
-   --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/engine/bytecode/bytecode_compiler/compile_context.rs:241:19
-    |
-164 | impl<'agent, 'script, 'gc, 'scope> CompileContext<'agent, 'script, 'gc, 'scope> {
-    | ------------------------------------------------------------------------------- method in this implementation
-...
-241 |     pub(crate) fn is_runtime_strict(&self) -> bool {
-    |                   ^^^^^^^^^^^^^^^^^
-
-warning: method `or_insert` is never used
-    --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/heap/element_array.rs:5521:23
-     |
-5510 |     impl<'a> DescriptorEntry<'a> {
-     |     ---------------------------- method in this implementation
-...
-5521 |         pub(crate) fn or_insert(
-     |                       ^^^^^^^^^
-
-warning: this lint expectation is unfulfilled
-    --> /usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_vm/src/ecmascript/execution/environments.rs:1911:14
-     |
-1911 |     #[expect(dead_code)]
-     |              ^^^^^^^^^
-     |
-     = note: `#[warn(unfulfilled_lint_expectations)]` on by default
-
-   Compiling nova_embed v1.0.0 (/usr/src/tdesktop/Telegram/ThirdParty/nova-safe/nova_embed)
-   Compiling twidget_js v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/js)
-   Compiling twidget_engine v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/engine)
-   Compiling twidget_server v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/server)
-   Compiling twidget_host v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/rust/crates/host)
-   Compiling twidget_helper v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/helper)
-warning: `nova_vm` (lib) generated 11 warnings (run `cargo fix --lib -p nova_vm` to apply 1 suggestion)
-   Compiling twidget_helper_ffi v0.1.0 (/usr/src/tdesktop/Telegram/ThirdParty/twidget/rust/crates/helper_ffi)
-    Finished `release` profile [optimized] target(s) in 2m 29s
-ninja: build stopped: subcommand failed.
+  premium_top_bar.cpp
+  round_checkbox.cpp
+  scroll_content_shadow.cpp
+  skeleton_animation.cpp
+  shake_animation.cpp
+  snowflakes.cpp
+  star_burst.cpp
+  toggle_arrow.cpp
+  ttl_icon.cpp
+  unique_gift_message_bubble.cpp
+  upload_progress_overlay.cpp
+  search_field_controller.cpp
+  format_song_name.cpp
+  format_values.cpp
+  text_lottie_custom_emoji.cpp
+  text_options.cpp
+  svg_preview.cpp
+  special_fields.cpp
+  time_part_input_with_placeholder.cpp
+  chat_filters_tabs_slider.cpp
+  chat_filters_tabs_slider_reorder.cpp
+  cross_fade_label.cpp
+  color_editor.cpp
+  continuous_sliders.cpp
+  discrete_sliders.cpp
+  glare_tooltip.cpp
+  gradient_round_button.cpp
+  horizontal_fit_container.cpp
+  level_meter.cpp
+  marquee_label.cpp
+  middle_click_autoscroll.cpp
+  multi_select.cpp
+  passcode_strength_meter.cpp
+  selecting_scroll.cpp
+  sent_code_field.cpp
+  participants_check_view.cpp
+  sliding_tabs.cpp
+  vertical_drum_picker.cpp
+  cached_round_corners.cpp
+  color_contrast.cpp
+  color_int_conversion.cpp
+  empty_userpic.cpp
+  grouped_layout.cpp
+  grouped_layout_geometry.cpp
+  new_badges.cpp
+  passcode_strength.cpp
+  passcode_strength_translit.cpp
+  color_sample.cpp
+  power_saving.cpp
+  vertical_list.cpp
+  unread_badge_paint.cpp
+  unread_counter_format.cpp
+  userpic_view.cpp
+  webview_helpers.cpp
+  window_palette.cpp
+  wallet_card_angle.cpp
+  wallet_card_gradient.cpp
+  wallet_card_tint.cpp
+  wallet_sending_effects.cpp
+  window_slide_animation.cpp
