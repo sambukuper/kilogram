@@ -16,7 +16,7 @@ RUN --mount=type=cache,target=/var/cache/dnf <<EOF
 dnf -y upgrade
 dnf -y install epel-release
 dnf config-manager --set-enabled powertools
-dnf -y install cmake autoconf automake libtool pkgconfig make patch git \
+dnf -y install --nobest cmake autoconf automake libtool pkgconfig make patch git \
 	python3.11-pip python3.11-devel gperf flex bison clang-tools-extra \
 	lld ccache nasm file which wget perl-open perl-XML-Parser perl-IPC-Cmd \
 	perl-Time-Piece \

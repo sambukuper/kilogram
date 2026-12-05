@@ -7,15 +7,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #pragma once
 
-#include "mtproto/core_types.h"
-#include "data/data_msg_id.h"
 #include "ui/text/format_song_name.h"
 #include "ui/text/text.h"
 #include "ui/abstract_button.h"
-
-namespace Data {
-class DocumentMedia;
-}
 
 namespace Info::Profile {
 
@@ -35,10 +29,6 @@ void PaintPillBackground(
 
 struct MusicButtonData {
 	Ui::Text::FormatSongName name;
-	QString title;
-	QString performer;
-	FullMsgId msgId;
-	std::shared_ptr<Data::DocumentMedia> mediaView;
 };
 
 class MusicButton final : public Ui::AbstractButton {
