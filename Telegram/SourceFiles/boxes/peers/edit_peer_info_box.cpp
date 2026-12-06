@@ -921,13 +921,11 @@ void Controller::fillStickersButton() {
 		},
 		{ &st::menuIconStickers });
 
-	Ui::AddSkip(container, bottomSkip);
+	Ui::AddSkip(container, skip);
 
 	Ui::AddDividerText(
 		container,
 		tr::lng_group_stickers_description());
-
-	return result;
 }
 
 bool Controller::canEditInformation() const {
@@ -1825,7 +1823,7 @@ void Controller::fillManageSection() {
 				: tr::lng_profile_delete_channel)(),
 			[=]{ deleteWithConfirmation(); }
 		);
-		::AddSkip(_controls.buttonsLayout);
+		Ui::AddSkip(_controls.buttonsLayout);
 	}
 }
 
