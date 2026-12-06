@@ -1,132 +1,245 @@
-workflow: Linux. ref: refs/heads/dev sha: 462f594acef87e5eea4e9e04638ead8bd65c0dee run: 47590722610
+workflow: Windows. ref: refs/heads/dev sha: 0028048d69566647e05fb62c641404ab18f60dd4 run: 47601644002
 === first errors ===
-2665:FAILED: [code=1] Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_info_box.cpp.o 
-2668:/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp:924:32: error: ‘bottomSkip’ was not declared in this scope
-2671:/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp:930:16: error: ‘result’ was not declared in this scope
-2675:/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp:1828:19: error: ‘::AddSkip’ has not been declared; did you mean ‘Ui::AddSkip’?
-=== log lines 2625-2785 ===
-[1860/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_sending.cpp.o
-[1861/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_stickers_creator.cpp.o
-[1862/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_statistics.cpp.o
-[1863/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_text_entities.cpp.o
-[1864/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_rich_tasks.cpp.o
-[1865/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_todo_lists.cpp.o
-[1866/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_toggling_media.cpp.o
-[1867/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_suggest_post.cpp.o
-[1868/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_transcribes.cpp.o
-[1869/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_unread_things.cpp.o
-[1870/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_stories.cpp.o
-[1871/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_user_names.cpp.o
-[1872/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_user_privacy.cpp.o
-[1873/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_websites.cpp.o
-[1874/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_views.cpp.o
-[1875/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/filters/edit_filter_chats_preview.cpp.o
-[1876/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/filters/edit_filter_chats_list.cpp.o
-[1877/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_who_reacted.cpp.o
-[1878/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_updates.cpp.o
-[1879/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/add_bot_to_chat_box.cpp.o
-[1880/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/bot_info_emoji_panel.cpp.o
-[1881/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/filters/edit_filter_box.cpp.o
-[1882/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/filters/edit_filter_links.cpp.o
-[1883/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/bot_intro_preview.cpp.o
-[1884/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/add_to_community_box.cpp.o
-[1885/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/channel_ownership_transfer.cpp.o
-[1886/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/community_pending_requests_box.cpp.o
-[1887/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/add_participants_box.cpp.o
-[1888/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/choose_peer_box.cpp.o
-[1889/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_bot_info_box.cpp.o
-[1890/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/create_managed_bot_box.cpp.o
-[1891/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_members_visible.cpp.o
-[1892/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/community_box.cpp.o
-[1893/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_discussion_link_box.cpp.o
-[1894/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_forum_topic_box.cpp.o
-[1895/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_contact_box.cpp.o
-[1896/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/manage_community_box.cpp.o
-[1897/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_tag_control.cpp.o
-[1898/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_participant_box.cpp.o
-[1899/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_info_box.cpp.o
-FAILED: [code=1] Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_info_box.cpp.o 
-/usr/bin/ccache  g++ -DAL_LIBTYPE_STATIC -DBWE_TEST_LOGGING_COMPILE_TIME_ENABLE=0 -DCRL_USE_TMC -DGI_INLINE -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_56 -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_56 -DG_LOG_DOMAIN=\"Telegram\" -DHAVE_WEBRTC_VIDEO -DKCOREADDONS_EXPORT="" -DNDEBUG -DNO_MAIN_THREAD_WRAPPING -DOPENSSL_SUPPRESS_DEPRECATED -DQT_CORE_LIB -DQT_DBUS_LIB -DQT_DEPRECATED_WARNINGS_SINCE=0x051500 -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_DEBUG -DQT_NO_KEYWORDS -DQT_OPENGLWIDGETS_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_SVG_LIB -DQT_WAYLANDCOMPOSITOR_LIB -DQT_WIDGETS_LIB -DRTC_DISABLE_TRACE_EVENTS -DRTC_ENABLE_H265 -DRTC_ENABLE_VP9 -DTDESKTOP_API_HASH=f3470487a29e5114ec45fcd617efce2d -DTDESKTOP_API_ID=30531516 -DTDESKTOP_CANARY_COUNTER=0 -DTDESKTOP_CANARY_METADATA_MSG_ID=0 -DTDESKTOP_CANARY_PRIVATE_CHANNEL_ID=0 -DTDESKTOP_DISABLE_AUTOUPDATE -DTDESKTOP_DISABLE_CRASH_REPORTS -DTDESKTOP_UPDATE_CHANNEL=0 -DTDESKTOP_USE_PACKAGED -DTGCALLS_USE_STD_OPTIONAL -DTMC_WORK_ITEM=FUNCORO -DUSE_FILE32API=1 -DU_STATIC_IMPLEMENTATION=1 -DWEBRTC_APM_DEBUG_DUMP=0 -DWEBRTC_DUMMY_AUDIO_BUILD -DWEBRTC_ENABLE_PROTOBUF=0 -DWEBRTC_EXCLUDE_BUILT_IN_SSL_ROOT_CERTS -DWEBRTC_HAVE_DCSCTP -DWEBRTC_HAVE_SCTP -DWEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE -DWEBRTC_LIBRARY_IMPL -DWEBRTC_LINUX -DWEBRTC_NON_STATIC_TRACE_EVENT_HANDLERS=1 -DWEBRTC_OPUS_SUPPORT_120MS_PTIME=1 -DWEBRTC_OPUS_VARIABLE_COMPLEXITY=0 -DWEBRTC_POSIX -DWEBRTC_USE_BUILTIN_ISAC_FLOAT -DWEBRTC_USE_H264 -DWEBRTC_USE_PIPEWIRE -DWEBRTC_USE_X11 -DXXH_INLINE_ALL -D_LARGEFILE64_SOURCE=1 -DCMAKE_INTDIR=\"Release\" -DLANG_KEYS_SUBSET=\"lang_subsets/boxes/peers/edit_peer_info_box.cpp.h\" -I/usr/src/tdesktop/out/Telegram/Telegram_autogen/include_Release -I/usr/src/tdesktop/out/Telegram/gen -I/usr/src/tdesktop/Telegram/SourceFiles -I/usr/src/tdesktop/Telegram/ThirdParty/libcbor/src -I/usr/src/tdesktop/out/Telegram/fido2_gen -I/usr/src/tdesktop/Telegram/ThirdParty/twidget -I/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/desktop/sandbox/include -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls -I/usr/src/tdesktop/Telegram/lib_base -I/usr/src/tdesktop/Telegram/lib_rpl -I/usr/src/tdesktop/Telegram/lib_crl -I/usr/src/tdesktop/out/Telegram/lib_base/gen -I/usr/src/tdesktop/cmake/external/glib/cppgir -I/usr/src/tdesktop/cmake/external/glib/cppgir/override -I/usr/src/tdesktop/cmake/external/glib/cppgir/expected-lite/include -I/usr/src/tdesktop/Telegram/lib_tl -I/usr/src/tdesktop/out/Telegram/lib_ui/gen -I/usr/src/tdesktop/Telegram/lib_ui -I/usr/src/tdesktop/Telegram/lib_ui/emoji_suggestions -I/usr/src/tdesktop/Telegram/lib_lottie -I/usr/src/tdesktop/Telegram/lib_webrtc -I/usr/src/tdesktop/Telegram/lib_spellcheck -I/usr/src/tdesktop/Telegram/lib_storage -I/usr/src/tdesktop/Telegram/lib_qr -I/usr/src/tdesktop/Telegram/ThirdParty/QR/cpp -I/usr/src/tdesktop/Telegram/lib_translate -I/usr/src/tdesktop/Telegram/lib_webview -I/usr/src/tdesktop/out/Telegram/lib_webview/gen -I/usr/src/tdesktop/Telegram/SourceFiles/payments -I/usr/local/include/wallet_engine -I/usr/src/tdesktop/Telegram/lib_icu/icu_source/common -I/usr/src/tdesktop/Telegram/lib_icu/icu_source/i18n -isystem /usr/src/tdesktop/Telegram/ThirdParty/GSL/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/TooManyCooks/include -isystem /usr/local/include/QtCore -isystem /usr/local/mkspecs/linux-g++ -isystem /usr/local/include/QtGui -isystem /usr/local/include/QtOpenGL -isystem /usr/local/include/QtWidgets -isystem /usr/local/include/QtOpenGLWidgets -isystem /usr/local/include/QtNetwork -isystem /usr/local/include/QtSvg -isystem /usr/local/include/QtCore/6.12.0 -isystem /usr/local/include/QtCore/6.12.0/QtCore -isystem /usr/local/include/QtGui/6.12.0 -isystem /usr/local/include/QtGui/6.12.0/QtGui -isystem /usr/local/include/QtDBus -isystem /usr/local/include/QtQuick -isystem /usr/local/include/QtQml -isystem /usr/local/include/QtQmlIntegration -isystem /usr/local/include/QtQuickWidgets -isystem /usr/local/include/QtWaylandCompositor -isystem /usr/src/tdesktop/Telegram/ThirdParty/range-v3/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/expected/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/io -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/util -isystem /usr/src/tdesktop/cmake/external/kcoreaddons/headers/public -isystem /usr/src/tdesktop/out/gen -isystem /usr/include/glib-2.0 -isystem /usr/lib64/glib-2.0/include -isystem /usr/include/gio-unix-2.0 -isystem /usr/local/include/AL -isystem /usr/local/include/tg_owt -isystem /usr/local/include/tg_owt/third_party/sframe/src/include -isystem /usr/local/include/tg_owt/third_party/sframe -isystem /usr/local/include/tg_owt/third_party/libyuv/include -isystem /usr/local/include/tg_owt/third_party/abseil-cpp -isystem /usr/local/include/tinyasr -isystem /usr/local/include/tinylid -isystem /usr/src/tdesktop/Telegram/ThirdParty/xxHash -O3  -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened -O3 -DNDEBUG -std=gnu++20 -fPIC -fno-strict-aliasing -pipe -Wall -Wextra -Wno-unused-parameter -Wno-switch -Wno-maybe-uninitialized -Wno-missing-field-initializers -Wno-sign-compare -Wno-deprecated -Wno-array-bounds -Wno-free-nonheap-object -Wno-stringop-overflow -ffunction-sections -fdata-sections -pthread -Winvalid-pch -include /usr/src/tdesktop/out/Telegram/CMakeFiles/Telegram.dir/Release/cmake_pch.hxx -MD -MT Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_info_box.cpp.o -MF Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_info_box.cpp.o.d -o Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_info_box.cpp.o -c /usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp
-/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp: In member function ‘void {anonymous}::Controller::fillStickersButton()’:
-/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp:924:32: error: ‘bottomSkip’ was not declared in this scope
-  924 |         Ui::AddSkip(container, bottomSkip);
-      |                                ^~~~~~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp:930:16: error: ‘result’ was not declared in this scope
-  930 |         return result;
-      |                ^~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp: In member function ‘void {anonymous}::Controller::fillManageSection()’:
-/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp:1828:19: error: ‘::AddSkip’ has not been declared; did you mean ‘Ui::AddSkip’?
- 1828 |                 ::AddSkip(_controls.buttonsLayout);
-      |                   ^~~~~~~
-      |                   Ui::AddSkip
-In file included from /usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp:92:
-/usr/src/tdesktop/Telegram/SourceFiles/ui/vertical_list.h:30:6: note: ‘Ui::AddSkip’ declared here
-   30 | void AddSkip(not_null<Ui::VerticalLayout*> container, int skip);
-      |      ^~~~~~~
-[1900/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_invite_links.cpp.o
-[1901/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_participants_box.cpp.o
-[1902/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_invite_link.cpp.o
-[1903/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_color_box.cpp.o
-[1904/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_permissions_box.cpp.o
-ninja: build stopped: subcommand failed.
+2204:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\libs\sqlite\sqlite_orm.h(13015,43): error C2220: the following warning is treated as an error [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+2461:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\calls\calls_panel.cpp(1420,6): error C2065: '_peerVolumeSlider': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+2464:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\calls\calls_panel.cpp(1425,3): error C2065: '_peerVolumeSlider': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+2467:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\calls\calls_panel.cpp(1426,3): error C2065: '_peerVolumeSlider': undeclared identifier [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3178:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\sections\settings_blocked_peers.cpp(336,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3183:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\sections\settings_calls.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3191:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\sections\settings_calls.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3195:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_codes.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3202:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_codes.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3206:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\detailed_settings_button.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3213:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\detailed_settings_button.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3217:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\sections\settings_credits.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3224:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\sections\settings_credits.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3228:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_credits_graphics.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3235:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_credits_graphics.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3239:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\sections\settings_dictation.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3246:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\sections\settings_dictation.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3250:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\sections\settings_dictation_header.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3257:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\sections\settings_dictation_header.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3261:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\settings\settings_experimental.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+=== log lines 2164-2324 ===
+  context_menu.cpp
+  menu_item_subtext.cpp
+  history_inner.cpp
+  history_section.cpp
+  edit_mark_box.cpp
+  font_selector.cpp
+  import_filters_box.cpp
+  theme_selector_box.cpp
+  message_shot_box.cpp
+  donate_qr_box.cpp
+  donate_info_box.cpp
+  plugin_info_box.cpp
+  image_view.cpp
+  icon_picker.cpp
+  mascot_widget.cpp
+  avatar_corners_preview.cpp
+  message_preview.cpp
+  streamer_mode_win.cpp
+  streamer_mode.cpp
+  message_shot.cpp
+  call_hotkey.cpp
+  fork_updater.cpp
+  reminders.cpp
+  auto_reply.cpp
+  message_shot_theme_state.cpp
+  ayu_forward.cpp
+  ayu_forward_rich.cpp
+  ayu_sync.cpp
+  ayu_translator.cpp
+  ayu_translate_provider.cpp
+  html_parser.cpp
+  google.cpp
+  yandex.cpp
+  base.cpp
+  filters_controller.cpp
+  filters_cache_controller.cpp
+  filters_utils.cpp
+  messages_storage.cpp
+  ayu_database.cpp
+  api_attached_stickers.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\libs\sqlite\sqlite_orm.h(13015,43): error C2220: the following warning is treated as an error [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/ayu/data/ayu_database.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\libs\sqlite\sqlite_orm.h(13015,43): warning C4996: 'std::codecvt_utf8_utf16<wchar_t,1114111,(std::codecvt_mode)0>': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning. [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/ayu/data/ayu_database.cpp')
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\codecvt(442,39):
+      see declaration of 'std::codecvt_utf8_utf16'
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\libs\sqlite\sqlite_orm.h(13015,22): warning C4996: 'std::wstring_convert<std::codecvt_utf8_utf16<wchar_t,1114111,(std::codecvt_mode)0>,wchar_t,std::allocator<wchar_t>,std::allocator<char>>': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning. [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/ayu/data/ayu_database.cpp')
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xlocbuf(303,39):
+      see declaration of 'std::wstring_convert'
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\libs\sqlite\sqlite_orm.h(13015,72): warning C4996: 'std::wstring_convert<std::codecvt_utf8_utf16<wchar_t,1114111,(std::codecvt_mode)0>,wchar_t,std::allocator<wchar_t>,std::allocator<char>>::wstring_convert': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning. [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/ayu/data/ayu_database.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\libs\sqlite\sqlite_orm.h(13016,34): warning C4996: 'std::wstring_convert<std::codecvt_utf8_utf16<wchar_t,1114111,(std::codecvt_mode)0>,wchar_t,std::allocator<wchar_t>,std::allocator<char>>::from_bytes': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning. [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/ayu/data/ayu_database.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\libs\sqlite\sqlite_orm.h(13025,43): warning C4996: 'std::codecvt_utf8_utf16<wchar_t,1114111,(std::codecvt_mode)0>': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning. [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/ayu/data/ayu_database.cpp')
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\codecvt(442,39):
+      see declaration of 'std::codecvt_utf8_utf16'
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\libs\sqlite\sqlite_orm.h(13025,22): warning C4996: 'std::wstring_convert<std::codecvt_utf8_utf16<wchar_t,1114111,(std::codecvt_mode)0>,wchar_t,std::allocator<wchar_t>,std::allocator<char>>': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning. [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/ayu/data/ayu_database.cpp')
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\xlocbuf(303,39):
+      see declaration of 'std::wstring_convert'
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\libs\sqlite\sqlite_orm.h(13025,72): warning C4996: 'std::wstring_convert<std::codecvt_utf8_utf16<wchar_t,1114111,(std::codecvt_mode)0>,wchar_t,std::allocator<wchar_t>,std::allocator<char>>::wstring_convert': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning. [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/ayu/data/ayu_database.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\ayu\libs\sqlite\sqlite_orm.h(13026,34): warning C4996: 'std::wstring_convert<std::codecvt_utf8_utf16<wchar_t,1114111,(std::codecvt_mode)0>,wchar_t,std::allocator<wchar_t>,std::allocator<char>>::from_bytes': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning. [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/ayu/data/ayu_database.cpp')
+  
+  api_authorizations.cpp
+  api_blocked_peers.cpp
+  api_bot.cpp
+  api_bot_info.cpp
+  api_bot_media_preview_upload.cpp
+  api_bot_media_previews.cpp
+  api_chat_filters.cpp
+  api_chat_filters_remove_manager.cpp
+  api_chat_invite.cpp
+  api_chat_links.cpp
+  api_chat_participants.cpp
+  api_cloud_password.cpp
+  api_communities.cpp
+  data_search_calendar.cpp
+  api_common.cpp
+  api_confirm_phone.cpp
+  api_compose_with_ai.cpp
+  api_credits.cpp
+  api_credits_history_entry.cpp
+  api_earn.cpp
+  api_editing.cpp
+  api_feed_events.cpp
+  api_forward_reply.cpp
+  api_global_privacy.cpp
+  api_hash.cpp
+  api_invite_links.cpp
+  api_media.cpp
+  api_messages_search.cpp
+  api_messages_search_merged.cpp
+  api_news_feed.cpp
+  api_news_interests.cpp
+  api_peer_colors.cpp
+  api_peer_photo.cpp
+  api_peer_search.cpp
+  api_polls.cpp
+  api_premium.cpp
+  api_premium_option.cpp
+  api_reactions_notify_settings.cpp
+  api_read_metrics.cpp
+  api_report.cpp
+  api_ringtones.cpp
+  api_self_destruct.cpp
+  api_send_progress.cpp
+  api_sending.cpp
+  api_sensitive_content.cpp
+  api_share_themes.cpp
+  api_single_message_search.cpp
+  api_statistics.cpp
+  api_statistics_data_deserialize.cpp
+  api_statistics_sender.cpp
+  api_stickers_creator.cpp
+  api_stories.cpp
+  api_suggest_post.cpp
+  api_text_entities.cpp
+  api_rich_tasks.cpp
+  api_todo_lists.cpp
+  api_toggling_media.cpp
+  api_transcribes.cpp
+  api_unread_things.cpp
+  api_updates.cpp
+  api_user_names.cpp
+  api_user_privacy.cpp
+  api_views.cpp
+  api_websites.cpp
+  api_who_reacted.cpp
+  edit_filter_box.cpp
+  edit_filter_chats_list.cpp
+  edit_filter_chats_preview.cpp
+  edit_filter_links.cpp
+  add_bot_to_chat_box.cpp
+  add_participants_box.cpp
+  add_to_community_box.cpp
+  bot_info_emoji_panel.cpp
+  bot_intro_preview.cpp
+  channel_ownership_transfer.cpp
+  choose_peer_box.cpp
+  community_box.cpp
+  community_pending_requests_box.cpp
+  create_managed_bot_box.cpp
+  edit_bot_info_box.cpp
+  edit_contact_box.cpp
+  edit_forum_topic_box.cpp
+  edit_discussion_link_box.cpp
+  edit_members_visible.cpp
+  manage_community_box.cpp
+  edit_participant_box.cpp
 === last 60 lines ===
-[1864/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_rich_tasks.cpp.o
-[1865/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_todo_lists.cpp.o
-[1866/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_toggling_media.cpp.o
-[1867/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_suggest_post.cpp.o
-[1868/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_transcribes.cpp.o
-[1869/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_unread_things.cpp.o
-[1870/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_stories.cpp.o
-[1871/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_user_names.cpp.o
-[1872/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_user_privacy.cpp.o
-[1873/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_websites.cpp.o
-[1874/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_views.cpp.o
-[1875/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/filters/edit_filter_chats_preview.cpp.o
-[1876/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/filters/edit_filter_chats_list.cpp.o
-[1877/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_who_reacted.cpp.o
-[1878/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/api/api_updates.cpp.o
-[1879/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/add_bot_to_chat_box.cpp.o
-[1880/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/bot_info_emoji_panel.cpp.o
-[1881/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/filters/edit_filter_box.cpp.o
-[1882/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/filters/edit_filter_links.cpp.o
-[1883/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/bot_intro_preview.cpp.o
-[1884/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/add_to_community_box.cpp.o
-[1885/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/channel_ownership_transfer.cpp.o
-[1886/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/community_pending_requests_box.cpp.o
-[1887/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/add_participants_box.cpp.o
-[1888/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/choose_peer_box.cpp.o
-[1889/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_bot_info_box.cpp.o
-[1890/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/create_managed_bot_box.cpp.o
-[1891/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_members_visible.cpp.o
-[1892/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/community_box.cpp.o
-[1893/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_discussion_link_box.cpp.o
-[1894/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_forum_topic_box.cpp.o
-[1895/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_contact_box.cpp.o
-[1896/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/manage_community_box.cpp.o
-[1897/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_tag_control.cpp.o
-[1898/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_participant_box.cpp.o
-[1899/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_info_box.cpp.o
-FAILED: [code=1] Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_info_box.cpp.o 
-/usr/bin/ccache  g++ -DAL_LIBTYPE_STATIC -DBWE_TEST_LOGGING_COMPILE_TIME_ENABLE=0 -DCRL_USE_TMC -DGI_INLINE -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_56 -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_56 -DG_LOG_DOMAIN=\"Telegram\" -DHAVE_WEBRTC_VIDEO -DKCOREADDONS_EXPORT="" -DNDEBUG -DNO_MAIN_THREAD_WRAPPING -DOPENSSL_SUPPRESS_DEPRECATED -DQT_CORE_LIB -DQT_DBUS_LIB -DQT_DEPRECATED_WARNINGS_SINCE=0x051500 -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_CAST_FROM_BYTEARRAY -DQT_NO_DEBUG -DQT_NO_KEYWORDS -DQT_OPENGLWIDGETS_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_SVG_LIB -DQT_WAYLANDCOMPOSITOR_LIB -DQT_WIDGETS_LIB -DRTC_DISABLE_TRACE_EVENTS -DRTC_ENABLE_H265 -DRTC_ENABLE_VP9 -DTDESKTOP_API_HASH=f3470487a29e5114ec45fcd617efce2d -DTDESKTOP_API_ID=30531516 -DTDESKTOP_CANARY_COUNTER=0 -DTDESKTOP_CANARY_METADATA_MSG_ID=0 -DTDESKTOP_CANARY_PRIVATE_CHANNEL_ID=0 -DTDESKTOP_DISABLE_AUTOUPDATE -DTDESKTOP_DISABLE_CRASH_REPORTS -DTDESKTOP_UPDATE_CHANNEL=0 -DTDESKTOP_USE_PACKAGED -DTGCALLS_USE_STD_OPTIONAL -DTMC_WORK_ITEM=FUNCORO -DUSE_FILE32API=1 -DU_STATIC_IMPLEMENTATION=1 -DWEBRTC_APM_DEBUG_DUMP=0 -DWEBRTC_DUMMY_AUDIO_BUILD -DWEBRTC_ENABLE_PROTOBUF=0 -DWEBRTC_EXCLUDE_BUILT_IN_SSL_ROOT_CERTS -DWEBRTC_HAVE_DCSCTP -DWEBRTC_HAVE_SCTP -DWEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE -DWEBRTC_LIBRARY_IMPL -DWEBRTC_LINUX -DWEBRTC_NON_STATIC_TRACE_EVENT_HANDLERS=1 -DWEBRTC_OPUS_SUPPORT_120MS_PTIME=1 -DWEBRTC_OPUS_VARIABLE_COMPLEXITY=0 -DWEBRTC_POSIX -DWEBRTC_USE_BUILTIN_ISAC_FLOAT -DWEBRTC_USE_H264 -DWEBRTC_USE_PIPEWIRE -DWEBRTC_USE_X11 -DXXH_INLINE_ALL -D_LARGEFILE64_SOURCE=1 -DCMAKE_INTDIR=\"Release\" -DLANG_KEYS_SUBSET=\"lang_subsets/boxes/peers/edit_peer_info_box.cpp.h\" -I/usr/src/tdesktop/out/Telegram/Telegram_autogen/include_Release -I/usr/src/tdesktop/out/Telegram/gen -I/usr/src/tdesktop/Telegram/SourceFiles -I/usr/src/tdesktop/Telegram/ThirdParty/libcbor/src -I/usr/src/tdesktop/out/Telegram/fido2_gen -I/usr/src/tdesktop/Telegram/ThirdParty/twidget -I/usr/src/tdesktop/Telegram/ThirdParty/widget-sandbox/packages/desktop/sandbox/include -I/usr/src/tdesktop/Telegram/ThirdParty/tgcalls -I/usr/src/tdesktop/Telegram/lib_base -I/usr/src/tdesktop/Telegram/lib_rpl -I/usr/src/tdesktop/Telegram/lib_crl -I/usr/src/tdesktop/out/Telegram/lib_base/gen -I/usr/src/tdesktop/cmake/external/glib/cppgir -I/usr/src/tdesktop/cmake/external/glib/cppgir/override -I/usr/src/tdesktop/cmake/external/glib/cppgir/expected-lite/include -I/usr/src/tdesktop/Telegram/lib_tl -I/usr/src/tdesktop/out/Telegram/lib_ui/gen -I/usr/src/tdesktop/Telegram/lib_ui -I/usr/src/tdesktop/Telegram/lib_ui/emoji_suggestions -I/usr/src/tdesktop/Telegram/lib_lottie -I/usr/src/tdesktop/Telegram/lib_webrtc -I/usr/src/tdesktop/Telegram/lib_spellcheck -I/usr/src/tdesktop/Telegram/lib_storage -I/usr/src/tdesktop/Telegram/lib_qr -I/usr/src/tdesktop/Telegram/ThirdParty/QR/cpp -I/usr/src/tdesktop/Telegram/lib_translate -I/usr/src/tdesktop/Telegram/lib_webview -I/usr/src/tdesktop/out/Telegram/lib_webview/gen -I/usr/src/tdesktop/Telegram/SourceFiles/payments -I/usr/local/include/wallet_engine -I/usr/src/tdesktop/Telegram/lib_icu/icu_source/common -I/usr/src/tdesktop/Telegram/lib_icu/icu_source/i18n -isystem /usr/src/tdesktop/Telegram/ThirdParty/GSL/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/TooManyCooks/include -isystem /usr/local/include/QtCore -isystem /usr/local/mkspecs/linux-g++ -isystem /usr/local/include/QtGui -isystem /usr/local/include/QtOpenGL -isystem /usr/local/include/QtWidgets -isystem /usr/local/include/QtOpenGLWidgets -isystem /usr/local/include/QtNetwork -isystem /usr/local/include/QtSvg -isystem /usr/local/include/QtCore/6.12.0 -isystem /usr/local/include/QtCore/6.12.0/QtCore -isystem /usr/local/include/QtGui/6.12.0 -isystem /usr/local/include/QtGui/6.12.0/QtGui -isystem /usr/local/include/QtDBus -isystem /usr/local/include/QtQuick -isystem /usr/local/include/QtQml -isystem /usr/local/include/QtQmlIntegration -isystem /usr/local/include/QtQuickWidgets -isystem /usr/local/include/QtWaylandCompositor -isystem /usr/src/tdesktop/Telegram/ThirdParty/range-v3/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/expected/include -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/io -isystem /usr/src/tdesktop/Telegram/ThirdParty/kcoreaddons/src/lib/util -isystem /usr/src/tdesktop/cmake/external/kcoreaddons/headers/public -isystem /usr/src/tdesktop/out/gen -isystem /usr/include/glib-2.0 -isystem /usr/lib64/glib-2.0/include -isystem /usr/include/gio-unix-2.0 -isystem /usr/local/include/AL -isystem /usr/local/include/tg_owt -isystem /usr/local/include/tg_owt/third_party/sframe/src/include -isystem /usr/local/include/tg_owt/third_party/sframe -isystem /usr/local/include/tg_owt/third_party/libyuv/include -isystem /usr/local/include/tg_owt/third_party/abseil-cpp -isystem /usr/local/include/tinyasr -isystem /usr/local/include/tinylid -isystem /usr/src/tdesktop/Telegram/ThirdParty/xxHash -O3  -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened -O3 -DNDEBUG -std=gnu++20 -fPIC -fno-strict-aliasing -pipe -Wall -Wextra -Wno-unused-parameter -Wno-switch -Wno-maybe-uninitialized -Wno-missing-field-initializers -Wno-sign-compare -Wno-deprecated -Wno-array-bounds -Wno-free-nonheap-object -Wno-stringop-overflow -ffunction-sections -fdata-sections -pthread -Winvalid-pch -include /usr/src/tdesktop/out/Telegram/CMakeFiles/Telegram.dir/Release/cmake_pch.hxx -MD -MT Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_info_box.cpp.o -MF Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_info_box.cpp.o.d -o Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_info_box.cpp.o -c /usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp
-/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp: In member function ‘void {anonymous}::Controller::fillStickersButton()’:
-/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp:924:32: error: ‘bottomSkip’ was not declared in this scope
-  924 |         Ui::AddSkip(container, bottomSkip);
-      |                                ^~~~~~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp:930:16: error: ‘result’ was not declared in this scope
-  930 |         return result;
-      |                ^~~~~~
-/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp: In member function ‘void {anonymous}::Controller::fillManageSection()’:
-/usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp:1828:19: error: ‘::AddSkip’ has not been declared; did you mean ‘Ui::AddSkip’?
- 1828 |                 ::AddSkip(_controls.buttonsLayout);
-      |                   ^~~~~~~
-      |                   Ui::AddSkip
-In file included from /usr/src/tdesktop/Telegram/SourceFiles/boxes/peers/edit_peer_info_box.cpp:92:
-/usr/src/tdesktop/Telegram/SourceFiles/ui/vertical_list.h:30:6: note: ‘Ui::AddSkip’ declared here
-   30 | void AddSkip(not_null<Ui::VerticalLayout*> container, int skip);
-      |      ^~~~~~~
-[1900/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_invite_links.cpp.o
-[1901/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_participants_box.cpp.o
-[1902/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_invite_link.cpp.o
-[1903/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_color_box.cpp.o
-[1904/3133] Building CXX object Telegram/CMakeFiles/Telegram.dir/Release/SourceFiles/boxes/peers/edit_peer_permissions_box.cpp.o
-ninja: build stopped: subcommand failed.
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_picker_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_picker_Release.cpp')
+  
+  qrc_telegram_Release.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_telegram_Release.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_telegram_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_telegram_Release.cpp')
+  
+  qrc_sounds_Release.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_sounds_Release.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_sounds_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_sounds_Release.cpp')
+  
+  qrc_tgw_Release.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_tgw_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_tgw_Release.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_tgw_Release.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_tgw_Release.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\PO3CNGJD5B\qrc_tgw_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/PO3CNGJD5B/qrc_tgw_Release.cpp')
+  
+  qrc_shaders_Release.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/J2CBEEI3P5/qrc_shaders_Release.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\J2CBEEI3P5\qrc_shaders_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/J2CBEEI3P5/qrc_shaders_Release.cpp')
+  
+  qrc_models_Release.cpp
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1): error C3859: Failed to create virtual memory for PCH [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/DZDAKFTJRW/qrc_models_Release.cpp')
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1):
+      PCH: Unable to commit memory across file map
+      C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1):
+      please visit https://aka.ms/pch-help for more details
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram_autogen\DZDAKFTJRW\qrc_models_Release.cpp(1,1): error C1076: compiler limit: internal heap limit reached [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file 'Telegram_autogen/DZDAKFTJRW/qrc_models_Release.cpp')
+  
