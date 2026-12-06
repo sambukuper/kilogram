@@ -1417,14 +1417,6 @@ void Panel::updateControlsGeometry() {
 	if (widget()->size().isEmpty()) {
 		return;
 	}
-	if (_peerVolumeSlider) {
-		const auto sliderHeight = 180;
-		const auto sliderWidth = 32;
-		const auto top = (widget()->height() - sliderHeight) / 2;
-		const auto left = widget()->width() - sliderWidth - 12;
-		_peerVolumeSlider->setGeometry(left, top, sliderWidth, sliderHeight);
-		_peerVolumeSlider->raise();
-	}
 	if (_incoming) {
 		refreshIncomingGeometry();
 	}

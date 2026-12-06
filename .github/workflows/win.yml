@@ -134,8 +134,8 @@ jobs:
       - name: Configure pagefile.
         uses: al-cheb/configure-pagefile-action@v1.4
         with:
-          minimum-size: 4GB
-          maximum-size: 16GB
+          minimum-size: 8GB
+          maximum-size: 32GB
           disk-root: 'C:'
 
       - name: NuGet sources.
