@@ -239,6 +239,9 @@ jobs:
             echo "zlibstatic.lib is missing, rebuilding zlib."
             %TBUILD%\%REPO_NAME%\Telegram\build\prepare\win.bat silent zlib
             if errorlevel 1 exit /b 1
+            rem The zlib stage names its output libzs.lib, not zlibstatic.lib, so place the built library under the name the linker wants.
+            if exist "%LibrariesPath%\zlib\Release\libzs.lib" copy /y "%LibrariesPath%\zlib\Release\libzs.lib" "%LibrariesPath%\zlib\Release\zlibstatic.lib"
+            if exist "%LibrariesPath%\zlib\Debug\libzsd.lib" copy /y "%LibrariesPath%\zlib\Debug\libzsd.lib" "%LibrariesPath%\zlib\Debug\zlibstatic.lib"
             if not exist "%LibrariesPath%\zlib\Release\zlibstatic.lib" (
               echo "zlib rebuild did not produce zlibstatic.lib"
               exit /b 1
