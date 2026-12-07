@@ -124,6 +124,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ayu/ayu_settings.h"
 #include "ayu/features/streamer_mode/streamer_mode.h"
 #include "ayu/features/call_hotkey/call_hotkey.h"
+#include "ayu/features/ws_proxy/ws_proxy.h"
 
 
 namespace Core {
@@ -345,6 +346,9 @@ void Application::run() {
 
 	// KiloGram: register the call microphone mute hotkey.
 	AyuFeatures::CallHotkey::Init();
+
+	// KiloGram: start the bundled WebSocket proxy when enabled.
+	AyuFeatures::WsProxy::Init();
 
 	if (const auto old = Local::oldSettingsVersion(); old < AppVersion) {
 		autoRegisterUrlScheme();

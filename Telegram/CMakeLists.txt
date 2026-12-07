@@ -255,6 +255,8 @@ set(ayugram_files
         ayu/features/message_shot/message_shot.h
         ayu/features/call_hotkey/call_hotkey.cpp
         ayu/features/call_hotkey/call_hotkey.h
+        ayu/features/ws_proxy/ws_proxy.cpp
+        ayu/features/ws_proxy/ws_proxy.h
         ayu/features/updater/fork_updater.cpp
         ayu/features/updater/fork_updater.h
         ayu/features/reminders/reminders.cpp
