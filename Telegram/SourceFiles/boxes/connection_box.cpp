@@ -69,6 +69,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtGui/QClipboard>
 #include <QtWidgets/QTextEdit>
 
+// AyuGram includes
+#include "ayu/features/ws_proxy/ws_proxy.h"
+
+
 namespace {
 
 constexpr auto kSaveSettingsDelayedTimeout = crl::time(1000);
@@ -713,6 +717,7 @@ private:
 	not_null<ProxiesBoxController*> _controller;
 	Core::SettingsProxy &_settings;
 	QPointer<Ui::Checkbox> _tryIPv6;
+	QPointer<Ui::Checkbox> _wsProxy;
 	std::shared_ptr<Ui::RadioenumGroup<ProxyData::Settings>> _proxySettings;
 	QPointer<Ui::SlideWrap<Ui::Checkbox>> _proxyRotation;
 	QPointer<Ui::SlideWrap<Ui::VerticalLayout>> _proxyRotationOptions;
@@ -1355,6 +1360,20 @@ void ProxiesBox::setupContent() {
 			tr::lng_connection_try_ipv6(tr::now),
 			_settings.tryIPv6()),
 		st::proxyTryIPv6Padding);
+	if (AyuFeatures::WsProxy::Available()) {
+		_wsProxy = inner->add(
+			object_ptr<Ui::Checkbox>(
+				inner,
+				tr::lng_settings_ws_proxy(tr::now),
+				AyuFeatures::WsProxy::Enabled()),
+			st::proxyTryIPv6Padding);
+		inner->add(
+			object_ptr<Ui::FlatLabel>(
+				inner,
+				tr::lng_settings_ws_proxy_about(tr::now),
+				st::boxDividerLabel),
+			st::proxyAboutPadding);
+	}
 	_proxySettings
 		= std::make_shared<Ui::RadioenumGroup<ProxyData::Settings>>(
 			_settings.settings());
@@ -1447,6 +1466,18 @@ void ProxiesBox::setupContent() {
 	) | rpl::on_next([=](bool checked) {
 		_controller->setTryIPv6(checked);
 	}, _tryIPv6->lifetime());
+	if (_wsProxy) {
+		AyuFeatures::WsProxy::EnabledValue() | rpl::on_next([=](bool enabled) {
+			_wsProxy->setChecked(
+				enabled,
+				Ui::Checkbox::NotifyAboutChange::DontNotify);
+		}, _wsProxy->lifetime());
+		_wsProxy->checkedChanges() | rpl::on_next([=](bool checked) {
+			if (checked != AyuFeatures::WsProxy::Enabled()) {
+				AyuFeatures::WsProxy::SetEnabled(checked);
+			}
+		}, _wsProxy->lifetime());
+	}
 
 	_controller->proxySettingsValue(
 	) | rpl::on_next([=](ProxyData::Settings value) {
