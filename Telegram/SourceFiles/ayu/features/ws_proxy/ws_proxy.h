@@ -12,7 +12,8 @@ namespace AyuFeatures::WsProxy {
 [[nodiscard]] bool Available();
 
 // Call once at application startup, after the app settings are read.
-// Starts the bundled proxy when the toggle was left on.
+// Starts the bundled proxy when the toggle was left on. On the first
+// run it also enables the proxy for users in Russia, once only.
 void Init();
 
 // Current state of the toggle. Off by default; off means a direct

@@ -837,7 +837,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "lng_settings_default_scale" = "Default interface scale";
 "lng_settings_scale" = "Interface scale";
 "lng_settings_connection_type" = "Connection type";
-"lng_settings_ws_proxy" = "Use built-in WebSocket proxy";
+"lng_settings_ws_proxy" = "tg-ws-proxy";
 "lng_settings_ws_proxy_about" = "Routes traffic through the bundled tg-ws-proxy on 127.0.0.1:1443. Switch it off to connect directly.";
 "lng_ws_proxy_failed" = "Could not start the built-in WebSocket proxy.";
 "lng_settings_downloading_update" = "Downloading update {progress}...";

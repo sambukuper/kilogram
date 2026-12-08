@@ -83,10 +83,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include <ksandbox.h>
 
-// AyuGram includes
-#include "ayu/features/ws_proxy/ws_proxy.h"
-
-
 namespace Settings {
 namespace {
 
@@ -98,8 +94,6 @@ using namespace Builder;
 	return result;
 }
 #endif // Q_OS_MACOS && !OS_MAC_STORE
-
-void BindWsProxyCheckbox(not_null<Ui::Checkbox*> checkbox);
 
 void BuildDataStorageSection(SectionBuilder &builder) {
 	const auto controller = builder.controller();
@@ -141,18 +135,6 @@ void BuildDataStorageSection(SectionBuilder &builder) {
 		},
 		.keywords = { u"connection"_q, u"proxy"_q, u"network"_q, u"vpn"_q },
 	});
-
-#ifndef Q_OS_MACOS
-	if (const auto wsProxy = builder.addCheckbox({
-		.id = u"advanced/ws_proxy"_q,
-		.title = tr::lng_settings_ws_proxy(),
-		.checked = AyuFeatures::WsProxy::Enabled(),
-		.keywords = { u"proxy"_q, u"websocket"_q, u"connection"_q },
-	})) {
-		BindWsProxyCheckbox(wsProxy);
-	}
-	builder.addDividerText(tr::lng_settings_ws_proxy_about());
-#endif // Q_OS_MACOS
 
 	const auto showDownloadPath = container
 		? container->lifetime().make_state<rpl::variable<bool>>(
@@ -336,19 +318,6 @@ void BindTitleChatNameCheckbox(not_null<Ui::Checkbox*> checkbox) {
 			updated.hideChatName = !checked;
 			settings->setWindowTitleContent(updated);
 			Core::App().saveSettingsDelayed();
-		}
-	}, checkbox->lifetime());
-}
-
-void BindWsProxyCheckbox(not_null<Ui::Checkbox*> checkbox) {
-	AyuFeatures::WsProxy::EnabledValue() | rpl::on_next([=](bool enabled) {
-		checkbox->setChecked(
-			enabled,
-			Ui::Checkbox::NotifyAboutChange::DontNotify);
-	}, checkbox->lifetime());
-	checkbox->checkedChanges() | rpl::on_next([=](bool checked) {
-		if (checked != AyuFeatures::WsProxy::Enabled()) {
-			AyuFeatures::WsProxy::SetEnabled(checked);
 		}
 	}, checkbox->lifetime());
 }
