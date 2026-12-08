@@ -1,106 +1,154 @@
-workflow: Windows. ref: refs/pull/1/merge sha: c66006ee80e113a10ca351abaf11e3a29fd40163 run: 47862162012
+workflow: Windows. ref: refs/tags/v7.5.1-kg3 sha: 258a724c663b7dd84448698f98f51336f87211b8 run: 48146696663
 === first errors ===
-3528:LINK : fatal error LNK1181: cannot open input file 'C:\Users\runneradmin\TBuild\Libraries\win64\zlib\Release\zlibstatic.lib' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
-=== log lines 3488-3648 ===
-  window_themes_chat.cpp
-  window_themes_cloud_list.cpp
-  window_themes_embedded.cpp
-  window_themes_generate_name.cpp
-  apiwrap.cpp
-  logs.cpp
-  main.cpp
-  mainwidget.cpp
-  mainwindow.cpp
-  settings.cpp
-  tray.cpp
-  tray_accounts_menu_dummy.cpp
-  qrc_ayu_Release.cpp
-  qrc_emoji_1_Release.cpp
-  qrc_emoji_2_Release.cpp
-  qrc_emoji_3_Release.cpp
-  qrc_emoji_4_Release.cpp
-  qrc_emoji_5_Release.cpp
-  qrc_emoji_6_Release.cpp
-  qrc_emoji_7_Release.cpp
-  qrc_emoji_8_Release.cpp
-  qrc_emoji_preview_Release.cpp
-  qrc_animations_Release.cpp
-  qrc_export_Release.cpp
-  qrc_export_rich_Release.cpp
-  qrc_picker_Release.cpp
-  qrc_telegram_Release.cpp
-  qrc_sounds_Release.cpp
-  qrc_tgw_Release.cpp
-  qrc_shaders_Release.cpp
-  qrc_models_Release.cpp
-  windows_quiethours_i.c
-  windows_toastactivator_i.c
-  sqlite3.c
-  settings_main.cpp
-  history_item.cpp
-  keys_legend.cpp
-  history_item.cpp
-  settings_main.cpp
-  keys_legend.cpp
-LINK : fatal error LNK1181: cannot open input file 'C:\Users\runneradmin\TBuild\Libraries\win64\zlib\Release\zlibstatic.lib' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3408:C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\details\callable.h(46,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3411:C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\details\callable.h(43,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3414:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\memory(1820,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3417:C:\Users\runneradmin\TBuild\kilogram\out\Telegram\predefined C++ types (compiler internal)(24,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3425:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_gift_move_presentation.cpp(578,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3429:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_content.cpp(4617,2): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3432:C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_ui\ui\rp_widget.h(170,36): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3435:C:\Users\runneradmin\TBuild\kilogram\out\Telegram\gen\lang_auto_keys.h(11730,25): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3441:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_onramp.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_onramp.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3442:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_palette.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_palette.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3443:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_own_card.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_own_card.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+3444:C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_move_to_gifts.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_move_to_gifts.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+=== log lines 3368-3528 ===
+  expandable_peer_list.cpp
+  chat_filters_tabs_strip.cpp
+  peer_bubble.cpp
+  countryinput.cpp
+  dynamic_thumbnails.cpp
+  filter_icons.cpp
+  filter_icon_panel.cpp
+  filter_title_icon.cpp
+  item_text_options.cpp
+  rows_scroll_cache.cpp
+  top_background_gradient.cpp
+  unread_badge.cpp
+  video_userpic_player.cpp
+  wallet_address.cpp
+  wallet_address_label.cpp
+  wallet_amount_field.cpp
+  wallet_amount_painter.cpp
+  wallet_api.cpp
+  wallet_card_colors.cpp
+  wallet_card_drag.cpp
+  wallet_card_editor.cpp
+  wallet_card_flight.cpp
+  wallet_card_float.cpp
+  wallet_card_foreground.cpp
+  wallet_card_look.cpp
+  wallet_card_space.cpp
+  wallet_card_stickers.cpp
+  wallet_card_transition.cpp
+  wallet_card_view.cpp
+  wallet_card_view_motion.cpp
+  wallet_chat_show.cpp
+  wallet_collectible_media.cpp
+  wallet_collectible_record.cpp
+  wallet_collectibles.cpp
+  wallet_collectibles_hint.cpp
+  wallet_collectibles_viewport.cpp
+  wallet_comment.cpp
+  wallet_content.cpp
+  wallet_custody.cpp
+  wallet_diamond_flight.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\details\callable.h(46,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_card_view.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\details\callable.h(43,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_collectibles_viewport.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\memory(1820,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_collectibles.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\predefined C++ types (compiler internal)(24,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_collectibles_hint.cpp')
+  
+  wallet_engine.cpp
+  wallet_fiat.cpp
+  wallet_gift_move_presentation.cpp
+  wallet_key_protection.cpp
+  wallet_move_to_gifts.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_gift_move_presentation.cpp(578,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_gift_move_presentation.cpp')
+  
+  wallet_onchain_gift_presentation.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_content.cpp(4617,2): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_content.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_ui\ui\rp_widget.h(170,36): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_key_protection.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\gen\lang_auto_keys.h(11730,25): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_onchain_gift_presentation.cpp')
+  
+  wallet_onramp.cpp
+  wallet_own_card.cpp
+  wallet_palette.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_onramp.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_onramp.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_palette.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_palette.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_own_card.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_own_card.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_move_to_gifts.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_move_to_gifts.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+cl : command line  error D8040: error creating or communicating with child process [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
 === last 60 lines ===
-  window_no_paid_token.cpp
-  window_peer_menu.cpp
-  window_peer_menu_contact.cpp
-  window_restore_shell.cpp
-  window_saved_windows.cpp
-  window_separate_id.cpp
-  window_session_media.cpp
-  window_session_controller.cpp
-  window_session_controller_bot_forum.cpp
-  window_session_controller_contact.cpp
-  window_setup_email.cpp
-  window_text_drop.cpp
-  window_unlock_passcode_box.cpp
-  window_theme.cpp
-  window_theme_editor.cpp
-  window_theme_editor_block.cpp
-  window_theme_editor_box.cpp
-  window_theme_preview.cpp
-  window_theme_warning.cpp
-  window_themes_chat.cpp
-  window_themes_cloud_list.cpp
-  window_themes_embedded.cpp
-  window_themes_generate_name.cpp
-  apiwrap.cpp
-  logs.cpp
-  main.cpp
-  mainwidget.cpp
-  mainwindow.cpp
-  settings.cpp
-  tray.cpp
-  tray_accounts_menu_dummy.cpp
-  qrc_ayu_Release.cpp
-  qrc_emoji_1_Release.cpp
-  qrc_emoji_2_Release.cpp
-  qrc_emoji_3_Release.cpp
-  qrc_emoji_4_Release.cpp
-  qrc_emoji_5_Release.cpp
-  qrc_emoji_6_Release.cpp
-  qrc_emoji_7_Release.cpp
-  qrc_emoji_8_Release.cpp
-  qrc_emoji_preview_Release.cpp
-  qrc_animations_Release.cpp
-  qrc_export_Release.cpp
-  qrc_export_rich_Release.cpp
-  qrc_picker_Release.cpp
-  qrc_telegram_Release.cpp
-  qrc_sounds_Release.cpp
-  qrc_tgw_Release.cpp
-  qrc_shaders_Release.cpp
-  qrc_models_Release.cpp
-  windows_quiethours_i.c
-  windows_toastactivator_i.c
-  sqlite3.c
-  settings_main.cpp
-  history_item.cpp
-  keys_legend.cpp
-  history_item.cpp
-  settings_main.cpp
-  keys_legend.cpp
-LINK : fatal error LNK1181: cannot open input file 'C:\Users\runneradmin\TBuild\Libraries\win64\zlib\Release\zlibstatic.lib' [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  wallet_card_colors.cpp
+  wallet_card_drag.cpp
+  wallet_card_editor.cpp
+  wallet_card_flight.cpp
+  wallet_card_float.cpp
+  wallet_card_foreground.cpp
+  wallet_card_look.cpp
+  wallet_card_space.cpp
+  wallet_card_stickers.cpp
+  wallet_card_transition.cpp
+  wallet_card_view.cpp
+  wallet_card_view_motion.cpp
+  wallet_chat_show.cpp
+  wallet_collectible_media.cpp
+  wallet_collectible_record.cpp
+  wallet_collectibles.cpp
+  wallet_collectibles_hint.cpp
+  wallet_collectibles_viewport.cpp
+  wallet_comment.cpp
+  wallet_content.cpp
+  wallet_custody.cpp
+  wallet_diamond_flight.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\details\callable.h(46,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_card_view.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_rpl\rpl\details\callable.h(43,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_collectibles_viewport.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\memory(1820,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_collectibles.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\predefined C++ types (compiler internal)(24,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_collectibles_hint.cpp')
+  
+  wallet_engine.cpp
+  wallet_fiat.cpp
+  wallet_gift_move_presentation.cpp
+  wallet_key_protection.cpp
+  wallet_move_to_gifts.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_gift_move_presentation.cpp(578,1): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_gift_move_presentation.cpp')
+  
+  wallet_onchain_gift_presentation.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_content.cpp(4617,2): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_content.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\Telegram\lib_ui\ui\rp_widget.h(170,36): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_key_protection.cpp')
+  
+C:\Users\runneradmin\TBuild\kilogram\out\Telegram\gen\lang_auto_keys.h(11730,25): error C1060: compiler is out of heap space [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+  (compiling source file '../../Telegram/SourceFiles/wallet/wallet_onchain_gift_presentation.cpp')
+  
+  wallet_onramp.cpp
+  wallet_own_card.cpp
+  wallet_palette.cpp
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_onramp.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_onramp.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_palette.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_palette.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_own_card.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_own_card.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+C:\Users\runneradmin\TBuild\kilogram\Telegram\SourceFiles\wallet\wallet_move_to_gifts.cpp(1,1): error C1085: Cannot write compiler generated file: 'C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.dir\Release\wallet_move_to_gifts.obj': No space left on device [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
+cl : command line  error D8040: error creating or communicating with child process [C:\Users\runneradmin\TBuild\kilogram\out\Telegram\Telegram.vcxproj]
