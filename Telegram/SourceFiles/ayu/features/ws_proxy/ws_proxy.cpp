@@ -18,9 +18,11 @@
 #include <QDataStream>
 #include <QFile>
 #include <QFileInfo>
+#include <QLocale>
 #include <QProcess>
 #include <QRandomGenerator>
 #include <QTcpSocket>
+#include <QTimeZone>
 
 namespace AyuFeatures::WsProxy {
 namespace {
@@ -29,8 +31,48 @@ constexpr auto kProxyPort = 1443;
 constexpr auto kEnabledPref = "ws_proxy_enabled";
 constexpr auto kSecretPref = "ws_proxy_secret";
 constexpr auto kPreviousPref = "ws_proxy_previous";
+constexpr auto kAutoCheckedPref = "ws_proxy_auto_checked";
 constexpr auto kProbeInterval = crl::time(200);
 constexpr auto kMaxProbeAttempts = 30;
+
+[[nodiscard]] bool IsInRussia() {
+	if (QLocale::system().territory() == QLocale::Russia) {
+		return true;
+	}
+	const auto zone = QTimeZone::systemTimeZoneId();
+	for (const auto &russian : {
+		"Europe/Kaliningrad",
+		"Europe/Moscow",
+		"Europe/Samara",
+		"Europe/Volgograd",
+		"Europe/Saratov",
+		"Europe/Ulyanovsk",
+		"Europe/Astrakhan",
+		"Europe/Kirov",
+		"Asia/Yekaterinburg",
+		"Asia/Omsk",
+		"Asia/Novosibirsk",
+		"Asia/Barnaul",
+		"Asia/Tomsk",
+		"Asia/Krasnoyarsk",
+		"Asia/Irkutsk",
+		"Asia/Chita",
+		"Asia/Yakutsk",
+		"Asia/Khandyga",
+		"Asia/Vladivostok",
+		"Asia/Ust-Nera",
+		"Asia/Magadan",
+		"Asia/Sakhalin",
+		"Asia/Srednekolymsk",
+		"Asia/Kamchatka",
+		"Asia/Anadyr",
+	}) {
+		if (zone == russian) {
+			return true;
+		}
+	}
+	return false;
+}
 
 [[nodiscard]] QString BinaryResourcePath() {
 #ifdef Q_OS_WIN
@@ -88,6 +130,18 @@ public:
 			QCoreApplication::instance(),
 			&QCoreApplication::aboutToQuit,
 			[this] { shutdown(); });
+		if (!Core::App().settings().readPref<bool>(
+			kAutoCheckedPref,
+			false)) {
+			Core::App().settings().writePref<bool>(
+				kAutoCheckedPref,
+				true);
+			Local::writeSettings();
+			if (!_enabled.current() && IsInRussia()) {
+				setEnabled(true);
+				return;
+			}
+		}
 		if (_enabled.current()) {
 			start();
 		}
