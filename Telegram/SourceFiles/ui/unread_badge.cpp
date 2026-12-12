@@ -11,7 +11,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "data/data_emoji_statuses.h"
 #include "data/data_peer.h"
 #include "data/data_session.h"
-#include "data/data_user.h"
 #include "lang/lang_keys.h"
 #include "main/main_session.h"
 #include "ui/text/text_custom_emoji.h"
@@ -230,7 +229,7 @@ QSize TextBadgeSize(TextBadgeType type) {
 }
 
 void DrawTextBadge(
-		Painter &p,
+		QPainter &p,
 		QRect rect,
 		int outerWidth,
 		const style::color &color,
@@ -253,7 +252,8 @@ void DrawTextBadge(
 			Qt::AlignCenter,
 			phrase);
 	} else {
-		p.drawTextLeft(
+		Ui::DrawTextLeft(
+			p,
 			rect.x() + st::dialogsScamPadding.left(),
 			rect.y() + st::dialogsScamPadding.top(),
 			outerWidth,
@@ -264,7 +264,7 @@ void DrawTextBadge(
 
 void DrawTextBadge(
 		TextBadgeType type,
-		Painter &p,
+		QPainter &p,
 		QRect rect,
 		int outerWidth,
 		const style::color &color) {
@@ -282,7 +282,7 @@ PeerBadge::PeerBadge() = default;
 
 PeerBadge::~PeerBadge() = default;
 
-int PeerBadge::drawGetWidth(Painter &p, Descriptor &&descriptor) {
+int PeerBadge::drawGetWidth(QPainter &p, Descriptor &&descriptor) {
 	Expects(descriptor.customEmojiRepaint != nullptr);
 
 	const auto &settings = AyuSettings::getInstance();
@@ -413,7 +413,7 @@ int PeerBadge::drawGetWidth(Painter &p, Descriptor &&descriptor) {
 }
 
 int PeerBadge::drawTextBadge(
-		Painter &p,
+		QPainter &p,
 		const Descriptor &descriptor,
 		TextBadgeType type) {
 	const auto phrase = TextBadgeText(type);
@@ -445,7 +445,7 @@ int PeerBadge::drawTextBadge(
 	return st::dialogsScamSkip + width;
 }
 
-int PeerBadge::drawVerifyCheck(Painter &p, const Descriptor &descriptor) {
+int PeerBadge::drawVerifyCheck(QPainter &p, const Descriptor &descriptor) {
 	const auto iconw = descriptor.verified->width();
 	const auto rectForName = descriptor.rectForName;
 	const auto nameWidth = descriptor.nameWidth;
@@ -458,7 +458,7 @@ int PeerBadge::drawVerifyCheck(Painter &p, const Descriptor &descriptor) {
 }
 
 int PeerBadge::drawPremiumEmojiStatus(
-		Painter &p,
+		QPainter &p,
 		const Descriptor &descriptor) {
 	const auto peer = descriptor.peer;
 	const auto id = peer->emojiStatusId();
@@ -500,44 +500,10 @@ int PeerBadge::drawPremiumEmojiStatus(
 	return iconw - 4 * _emojiStatus->skip;
 }
 
-int PeerBadge::drawExteraCustom(
-		Painter &p,
-		const Descriptor &descriptor) {
-	const auto peer = descriptor.peer;
-	const auto id = getCustomBadge(getBareID(peer)).emojiStatusId;
-	const auto rectForName = descriptor.rectForName;
-	const auto iconw = descriptor.premium->width();
-	const auto iconx = rectForName.x()
-		+ qMin(descriptor.nameWidth, rectForName.width() - iconw);
-	const auto icony = rectForName.y();
-	if (!_exteraCustomStatus) {
-		_exteraCustomStatus = std::make_unique<EmojiStatus>();
-		const auto size = st::emojiSize;
-		const auto emoji = Ui::Text::AdjustCustomEmojiSize(size);
-		_exteraCustomStatus->skip = (size - emoji) / 2;
-	}
-	if (_exteraCustomStatus->id != id) {
-		using namespace Ui::Text;
-		auto &manager = peer->session().data().customEmojiManager();
-		_exteraCustomStatus->id = id;
-		_exteraCustomStatus->emoji = std::make_unique<LimitedLoopsEmoji>(
-			manager.create(
-				Data::EmojiStatusCustomId(id),
-				descriptor.customEmojiRepaint),
-			kPlayStatusLimit);
-	}
-	_exteraCustomStatus->emoji->paint(p, {
-		.textColor = (*descriptor.premiumFg)->c,
-		.now = descriptor.now,
-		.position = QPoint(
-			iconx - 2 * _exteraCustomStatus->skip,
-			icony + _exteraCustomStatus->skip),
-		.paused = descriptor.paused || On(PowerSaving::kEmojiStatus),
-	});
-	return iconw - 4 * _exteraCustomStatus->skip;
-}
+// AyuGram includes
+#include "ayu/ui/ayu_userpic.h"
 
-int PeerBadge::drawPremiumStar(Painter &p, const Descriptor &descriptor) {
+#include <QtGui/QPainter>
 	const auto rectForName = descriptor.rectForName;
 	const auto iconw = descriptor.premium->width();
 	const auto iconx = rectForName.x()
