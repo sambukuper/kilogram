@@ -393,7 +393,7 @@ MainMenu::MainMenu(
 
 	_telegram->setMarkedText(tr::link(
 		u"KiloGram"_q,
-		u"https://github.com/sambukuper/kilogram"_q));
+		u"https://github.com/n3vzery/kilogram"_q));
 	_telegram->setLinksTrusted();
 	// The canary version is too long for the "Version {version}" form.
 	_version->setMarkedText(

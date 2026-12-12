@@ -1410,7 +1410,7 @@ bool Application::openInternalUrl(const QString &url, QVariant context) {
 }
 
 QString Application::changelogLink() const {
-	return u"https://github.com/sambukuper/kilogram/releases"_q;
+	return u"https://github.com/n3vzery/kilogram/releases"_q;
 }
 
 bool Application::openCustomUrl(

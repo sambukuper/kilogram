@@ -6,7 +6,7 @@ KiloGram versions follow the Telegram base version with a `-kg<n>` suffix (for e
 
 ## Download
 
-Ready builds for Windows and Linux are published on the [Releases](https://github.com/sambukuper/kilogram/releases) page. Releases are tagged `v<version>`, for example `v7.5.1-kg1`.
+Ready builds for Windows and Linux are published on the [Releases](https://github.com/n3vzery/kilogram/releases) page. Releases are tagged `v<version>`, for example `v7.5.1-kg1`.
 
 ## What KiloGram adds
 
@@ -29,7 +29,7 @@ If KiloGram is useful to you, you can support its development:
 - **Bitcoin (SegWit):** `bc1ql8k70eavvyllcxafxq6jvsgf47zepzl7d3qegu`
 - **Bitcoin (Taproot):** `bc1pdqzfvxfwwrsn63c96dqzcxsekmufe52hrwgskwxmm64uep7mphuqmafdel`
 
-Questions, bug reports and suggestions: [GitHub Issues](https://github.com/sambukuper/kilogram/issues).
+Questions, bug reports and suggestions: [GitHub Issues](https://github.com/n3vzery/kilogram/issues).
 
 ## Building
 

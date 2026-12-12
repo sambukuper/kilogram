@@ -497,7 +497,7 @@ LastCrashedWindow::LastCrashedWindow(
 	connect(&_saveReport, &QPushButton::clicked, [=] { saveReport(); });
 	_getApp.setText(u"GET THE LATEST VERSION OF KILOGRAM"_q);
 	connect(&_getApp, &QPushButton::clicked, [=] {
-		QDesktopServices::openUrl(u"https://github.com/sambukuper/kilogram"_q);
+		QDesktopServices::openUrl(u"https://github.com/n3vzery/kilogram"_q);
 	});
 
 	_send.setText(u"SEND CRASH REPORT"_q);

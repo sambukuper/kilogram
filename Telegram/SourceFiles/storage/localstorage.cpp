@@ -562,7 +562,7 @@ const QString &readAutoupdatePrefixRaw() {
 			return AutoupdatePrefix(value);
 		}
 	}
-	return AutoupdatePrefix("https://raw.githubusercontent.com/sambukuper/kilogram/updates");
+	return AutoupdatePrefix("https://raw.githubusercontent.com/n3vzery/kilogram/updates");
 }
 
 void writeAutoupdatePrefix(const QString &prefix) {
@@ -571,7 +571,7 @@ void writeAutoupdatePrefix(const QString &prefix) {
 	}
 
 	const auto current = readAutoupdatePrefixRaw();
-    const auto fixedPrefix = QString::fromStdString("https://raw.githubusercontent.com/sambukuper/kilogram/updates");
+    const auto fixedPrefix = QString::fromStdString("https://raw.githubusercontent.com/n3vzery/kilogram/updates");
 	if (current != fixedPrefix) {
 		AutoupdatePrefix(fixedPrefix);
 		QFile f(autoupdatePrefixFile());

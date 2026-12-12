@@ -1479,7 +1479,7 @@ bool CanHoldItemNotification(not_null<const HistoryItem*> item) {
 }
 
 [[nodiscard]] TextWithEntities UnsupportedMessageText() {
-	const auto siteLink = u"https://github.com/sambukuper/kilogram/releases"_q;
+	const auto siteLink = u"https://github.com/n3vzery/kilogram/releases"_q;
 	auto result = TextWithEntities{
 		tr::lng_message_unsupported(tr::now, lt_link, siteLink).replace("Telegram", "KiloGram")
 	};

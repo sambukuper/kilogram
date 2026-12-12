@@ -46,11 +46,11 @@ rpl::producer<TextWithEntities> Text() {
 		lt_gpl_link,
 		rpl::single(Ui::Text::Link(
 			"GNU AGPL",
-			"https://github.com/sambukuper/kilogram/blob/dev/LICENSE")),
+			"https://github.com/n3vzery/kilogram/blob/dev/LICENSE")),
 		lt_github_link,
 		rpl::single(Ui::Text::Link(
 			"GitHub",
-			"https://github.com/sambukuper/kilogram")),
+			"https://github.com/n3vzery/kilogram")),
 		tr::marked);
 }
 
@@ -95,7 +95,7 @@ void AboutBox(not_null<Ui::GenericBox*> box, Window::SessionController* controll
 		rpl::single(QString("GitHub")),
 		[box]
 		{
-			File::OpenUrl(u"https://github.com/sambukuper/kilogram"_q);
+			File::OpenUrl(u"https://github.com/n3vzery/kilogram"_q);
 			box->closeBox();
 		});
 
