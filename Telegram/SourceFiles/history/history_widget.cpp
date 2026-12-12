@@ -42,6 +42,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "boxes/star_gift_box.h"
 #include "calls/calls_instance.h"
 #include "chat_helpers/bot_keyboard.h"
+#include "chat_helpers/emoji_pack_source.h"
 #include "chat_helpers/emoji_suggestions_widget.h"
 #include "chat_helpers/field_autocomplete.h"
 #include "chat_helpers/message_field.h"
@@ -96,6 +97,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "history/view/controls/history_view_channel_bar.h"
 #include "history/view/controls/history_view_characters_limit.h"
 #include "history/view/controls/history_view_compose_ai_button.h"
+#include "history/view/controls/history_view_compose_ai_rewrite.h"
 #include "history/view/controls/history_view_compose_ai_tooltip.h"
 #include "history/view/controls/history_view_compose_search.h"
 #include "history/view/controls/history_view_compose_stash.h"
@@ -142,6 +144,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "history/history_streamed_drafts.h"
 #include "history/history_unread_things.h"
 #include "history/history_view_pull_to_next_channel.h"
+#include "history/history_view_timed_video.h"
 #include "info/profile/info_profile_values.h" // SharedMediaCountValue.
 #include "inline_bots/bot_attach_web_view.h"
 #include "inline_bots/inline_bot_result.h"
@@ -383,6 +386,7 @@ HistoryWidget::HistoryWidget(
 	[=] {
 		updateControlsGeometry();
 	}))
+, _aiRewrite(createAiRewrite())
 , _kbScroll(this, st::botKbScroll)
 , _keyboard(_kbScroll->setOwnedWidget(object_ptr<BotKeyboard>(
 	controller,
@@ -482,6 +486,9 @@ HistoryWidget::HistoryWidget(
 		st::ivComposeSendLockBadgePosition,
 		_sendLockBadge.events());
 
+	_mediaEditManager.setViewLookup([=](const HistoryItem *item) {
+		return _list ? _list->viewByItem(item) : nullptr;
+	});
 	_mediaEditManager.updateRequests() | rpl::on_next([this] {
 		updateOverStates(mapFromGlobal(QCursor::pos()));
 		updateField();
@@ -513,6 +520,7 @@ HistoryWidget::HistoryWidget(
 	_muteUnmute->addClickHandler([=] {
 		if (!HistoryView::HandleChannelBarClick(
 				_muteUnmute.data(),
+				_joinChannel.data(),
 				_history,
 				controller->uiShow())) {
 			toggleMuteUnmute();
@@ -1356,6 +1364,7 @@ HistoryWidget::HistoryWidget(
 		} else {
 			fastShowAtEnd(action.history);
 			if (!_justMarkingAsRead
+				&& !action.replyTo.storyId
 				&& cancelReplyOrSuggest(lastKeyboardUsed)
 				&& !action.clearDraft) {
 				saveCloudDraft();
@@ -1830,14 +1839,18 @@ void HistoryWidget::sendTextAsFile(
 			_stash->takeFromBox(std::move(stashed));
 		}));
 	box->setCancelledCallback(crl::guard(this, [=] {
-		_field->setTextWithTags(restoreText);
-		auto cursor = _field->textCursor();
-		cursor.setPosition(restoreAnchor);
-		if (restorePosition != restoreAnchor) {
-			cursor.setPosition(restorePosition, QTextCursor::KeepAnchor);
-		}
-		_field->setTextCursor(cursor);
+		restoreFieldText(
+			restoreText,
+			restoreAnchor,
+			restorePosition,
+			QString());
 	}));
+	box->takeTextWithTagsRequests(
+	) | rpl::on_next(crl::guard(this, [=](TextWithTags &&caption) {
+		const auto joined = JoinDraftTexts(restoreText, caption);
+		const auto length = int(joined.text.size());
+		restoreFieldText(joined, length, length, QString());
+	}), box->lifetime());
 
 	Window::ActivateWindow(controller());
 	controller()->show(std::move(box));
@@ -1968,7 +1981,7 @@ void HistoryWidget::supportShareContact(Support::Contact contact) {
 			.sendAs = prepareSendAction({}).options.sendAs,
 		};
 		auto action = Api::SendAction(history);
-		send(options);
+		send(options, false);
 		options.handleSupportSwitch = Support::HandleSwitch(modifiers);
 		action.options = options;
 		session().api().shareContact(
@@ -2642,9 +2655,6 @@ void HistoryWidget::saveFieldToHistoryLocalDraft() {
 			suggestOptions(true),
 			_preview->draft(),
 			_saveEditMsgRequestId));
-	} else if (shouldShowRichDraftPreview()) {
-		_history->clearLocalDraft(topicRootId, monoforumPeerId);
-		_history->clearLocalEditDraft(topicRootId, monoforumPeerId);
 	} else {
 		const auto suggest = suggestOptions();
 		if (_replyTo || suggest.exists || !_field->empty()) {
@@ -2692,7 +2702,7 @@ bool HistoryWidget::bypassNormalDraftHandling() const {
 }
 
 bool HistoryWidget::localDraftHeld() const {
-	if (_draftHeldByRecording) {
+	if (_draftHeldByRecording || shouldShowRichDraftPreview()) {
 		return true;
 	} else if (!_history || _editMsgId || !_field->empty()) {
 		return false;
@@ -2713,31 +2723,28 @@ void HistoryWidget::clearRichDraft() {
 		return;
 	}
 	const auto reply = _replyTo;
+	const auto discard = Data::PrepareRichDraftDiscard(
+		_history,
+		Data::DraftKey::Local(MsgId(), PeerId()),
+		reply,
+		shouldShowRichDraftPreview());
 	clearFieldText();
-	if (reply.messageId) {
-		_history->setLocalDraft(std::make_unique<Data::Draft>(
-			TextWithTags(),
-			reply,
-			SuggestOptions(),
-			MessageCursor(),
-			Data::WebPageDraft()));
-	} else {
-		_history->clearLocalDraft(MsgId(), PeerId());
+	if (!discard.keepLocal) {
+		if (reply.messageId) {
+			_history->setLocalDraft(
+				std::make_unique<Data::Draft>(discard.cloud));
+		} else {
+			_history->clearLocalDraft(MsgId(), PeerId());
+		}
 	}
 	_history->clearCloudDraft(MsgId(), PeerId());
 	applyDraft(Ui::InputField::HistoryAction::NewEntry);
 	updateControlsVisibility();
 	updateControlsGeometry();
-	auto draft = Data::Draft(
-		TextWithTags(),
-		reply,
-		SuggestOptions(),
-		MessageCursor(),
-		Data::WebPageDraft());
 	if (const auto cloudDraft = _history->createCloudDraft(
 			MsgId(),
 			PeerId(),
-			&draft)) {
+			&discard.cloud)) {
 		session().api().saveDraftToCloud(
 			not_null{ _history },
 			*cloudDraft);
@@ -2767,7 +2774,7 @@ void HistoryWidget::fileChosen(ChatHelpers::FileChosen &&data) {
 					data.document))) {
 			showPremiumToast(data.document);
 		} else if (!_field->isHidden()) {
-			Data::InsertCustomEmoji(_field.data(), data.document);
+			ChatHelpers::InsertEmojiFromPicker(_field.data(), data);
 		}
 	} else if (_history) {
 		if (data.needsCaption) {
@@ -3092,7 +3099,7 @@ void HistoryWidget::setupComposeStash() {
 			return showSendingFilesError(list);
 		},
 		.menuDetails = [=] { return sendMenuDetails(); },
-		.send = [=](Api::SendOptions options) { send(options); },
+		.send = [=](Api::SendOptions options) { send(options, false); },
 	});
 }
 
@@ -3635,6 +3642,7 @@ void HistoryWidget::showHistory(
 
 	_cornerButtons.clearReplyReturns();
 	if (_history) {
+		_aiRewrite->cancel();
 		if (Ui::InFocusChain(this)) {
 			// Removing focus from list clears selected and updates top bar.
 			setFocus();
@@ -3812,6 +3820,7 @@ void HistoryWidget::showHistory(
 
 		_list = _scroll->setOwnedWidget(
 			object_ptr<HistoryInner>(this, _scroll, controller(), _history));
+		_joinChannel->bindVisit(_list.data());
 		_pullToNext->reset(anim::type::instant);
 		_list->sendIntroSticker(
 		) | rpl::on_next([=](not_null<DocumentData*> sticker) {
@@ -3876,6 +3885,7 @@ void HistoryWidget::showHistory(
 			clearFieldText();
 		}
 		checkCharsCount();
+		_aiRewrite->setPeer(_peer);
 		_send->finishAnimating();
 
 		updateControlsGeometry();
@@ -3973,6 +3983,7 @@ void HistoryWidget::setHistory(History *history) {
 	if (_history == history) {
 		return;
 	}
+	_aiRewrite->setPeer(nullptr);
 	_pullToNext->setHistory(history);
 
 	const auto &settings = AyuSettings::getInstance();
@@ -4251,6 +4262,13 @@ bool HistoryWidget::updateReplaceMediaButton() {
 	_replaceMedia->setAccessibleName(_canReplaceMedia
 		? tr::lng_attach_replace(tr::now)
 		: tr::lng_attach(tr::now));
+	if (_canReplaceMedia) {
+		_mediaEditManager.setupReplaceHover(
+			_replaceMedia.data(),
+			this,
+			[=] { return fieldHasSendText(); },
+			controller()->uiShow());
+	}
 	const auto hideDuration = st::historyReplaceMedia.ripple.hideDuration;
 	_replaceMedia->setClickedCallback([=] {
 		base::call_delayed(hideDuration, this, [=] {
@@ -5859,7 +5877,14 @@ void HistoryWidget::setupSendMenu(
 	SetupMenuAndShortcuts(
 		button,
 		controller()->uiShow(),
-		[=] { return sendButtonMenuDetails(); },
+		[=] {
+			auto result = sendButtonMenuDetails();
+			if ((button == _send.get())
+				&& (result.type != SendMenu::Type::Disabled)) {
+				result.aiCompose = _aiRewrite->menuState();
+			}
+			return result;
+		},
 		[=](Action value, Details details) {
 			if (value.type == ActionType::CaptionUp
 				|| value.type == ActionType::CaptionDown
@@ -5868,6 +5893,11 @@ void HistoryWidget::setupSendMenu(
 				|| value.type == ActionType::EditCover
 				|| value.type == ActionType::RemoveCover) {
 				_mediaEditManager.apply(value, controller()->uiShow());
+			} else if (value.type == ActionType::AiCompose) {
+				_aiRewrite->handleMenuAction(
+					details,
+					this,
+					[=] { showAiComposeBox(); });
 			} else {
 				action(value, details);
 			}
@@ -5914,6 +5944,7 @@ void HistoryWidget::showAiComposeBox() {
 		}),
 		.send = std::move(send),
 		.setupMenu = std::move(setupMenu),
+		.chatStylePeer = _peer,
 	});
 }
 
@@ -6009,7 +6040,12 @@ void HistoryWidget::saveEditMessage(Api::SendOptions options) {
 			if (requestId == _saveEditMsgRequestId) {
 				_saveEditMsgRequestId = 0;
 			}
-			if (ranges::contains(Api::kDefaultEditMessagesErrors, error)) {
+			if (error == Api::kAlbumOrderFailed) {
+				controller()->showToast(
+					tr::lng_unconfirmed_auth_review_failed(tr::now));
+			} else if (ranges::contains(
+					Api::kDefaultEditMessagesErrors,
+					error)) {
 				controller()->showToast(tr::lng_edit_error(tr::now));
 			} else if (error == u"MESSAGE_NOT_MODIFIED"_q) {
 				cancelEdit();
@@ -6050,7 +6086,8 @@ void HistoryWidget::saveEditMessage(Api::SendOptions options) {
 		done,
 		fail,
 		_mediaEditManager.spoilered(),
-		_mediaEditManager.videoCover());
+		_mediaEditManager.videoCover(),
+		_mediaEditManager.albumOrder());
 }
 
 void HistoryWidget::hideChildWidgets() {
@@ -6160,14 +6197,14 @@ Api::SendAction HistoryWidget::prepareSendAction(
 }
 
 void HistoryWidget::sendVoice(const VoiceToSend &data) {
-	if (!canWriteMessage() || data.bytes.isEmpty() || !_history) {
+	if (!canWriteMessage()
+		|| data.bytes.isEmpty()
+		|| !_history
+		|| (data.outdated && data.outdated())) {
 		return;
 	}
 
 	const auto withPaymentApproved = [=](int approved) {
-		if (data.outdated && data.outdated()) {
-			return;
-		}
 		auto copy = data;
 		copy.options.starsApproved = approved;
 		sendVoice(copy);
@@ -6194,8 +6231,8 @@ void HistoryWidget::sendVoice(const VoiceToSend &data) {
 	}
 }
 
-void HistoryWidget::send(Api::SendOptions options) {
-	if (!_history) {
+void HistoryWidget::send(Api::SendOptions options, bool withAiStyle) {
+	if (!_history || (withAiStyle && _aiRewrite->cancelActive())) {
 		return;
 	} else if (_editMsgId) {
 		saveEditMessage({});
@@ -6219,6 +6256,10 @@ void HistoryWidget::send(Api::SendOptions options) {
 		return;
 	}
 
+	options.fromStickerSet = ChatHelpers::HasEmojiFromPack(_field.data());
+	if (withAiStyle && interceptSendWithAiStyle(options)) {
+		return;
+	}
 	sendTextWithTags(
 		_field->getTextWithAppliedMarkdown(),
 		true,
@@ -6464,7 +6505,7 @@ void HistoryWidget::sendWithModifiers(Qt::KeyboardModifiers modifiers) {
 }
 
 void HistoryWidget::sendScheduled(Api::SendOptions initialOptions) {
-	if (!_list) {
+	if (!_list || _aiRewrite->cancelActive()) {
 		return;
 	}
 	const auto ignoreSlowmodeCountdown = true;
@@ -6588,6 +6629,7 @@ void HistoryWidget::joinChannel() {
 		updateControlsVisibility();
 		return;
 	} else if (!HistoryView::HandleChannelBarClick(
+			_joinChannel.data(),
 			_joinChannel.data(),
 			_history,
 			controller()->uiShow())) {
@@ -7195,11 +7237,13 @@ bool HistoryWidget::insertBotCommand(const QString &cmd) {
 	return false;
 }
 
-void HistoryWidget::insertTextAtCursor(const QString &text) {
-	if (!_canSendTexts) {
-		return;
+bool HistoryWidget::insertTextAtCursor(const QString &text) {
+	if (shouldShowRichDraftPreview()) {
+		return false;
+	} else if (_canSendTexts) {
+		Menu::InsertTextAtCursor(_field, text);
 	}
-	Menu::InsertTextAtCursor(_field, text);
+	return true;
 }
 
 bool HistoryWidget::eventFilter(QObject *obj, QEvent *e) {
@@ -7350,7 +7394,10 @@ bool HistoryWidget::showStopButton() const {
 void HistoryWidget::updateSendButtonType() {
 	using Type = Ui::SendButton::Type;
 
-	const auto type = showStopButton()
+	const auto rewriting = _aiRewrite->active();
+	const auto type = rewriting
+		? Type::Send
+		: showStopButton()
 		? Type::Stop
 		: computeSendButtonType();
 	const auto forbidden = (type == Type::Record || type == Type::Round)
@@ -7387,13 +7434,15 @@ void HistoryWidget::updateSendButtonType() {
 			.richMessage = richMessage,
 		});
 	const auto stars = perMessage ? (perMessage * messages) : 0;
+	const auto shownDelay = rewriting ? 0 : delay;
 	_send->setState({
-		.type = (delay > 0) ? Type::Slowmode : type,
-		.slowmodeDelay = delay,
+		.type = (shownDelay > 0) ? Type::Slowmode : type,
+		.slowmodeDelay = shownDelay,
 		.starsToSend = stars,
 		.forbidden = forbidden,
 	});
-	_send->setDisabled(disabledBySlowmode
+	_send->setDisabled(!rewriting
+		&& disabledBySlowmode
 		&& (type == Type::Send
 			|| type == Type::Record
 			|| type == Type::Round));
@@ -7401,6 +7450,7 @@ void HistoryWidget::updateSendButtonType() {
 	if (delay != 0) {
 		_slowmodeLabelTimer.callOnce(kRefreshSlowmodeLabelTimeout);
 	}
+	_aiRewrite->refresh();
 }
 
 bool HistoryWidget::updateCmdStartShown() {
@@ -7478,7 +7528,10 @@ bool HistoryWidget::updateCmdStartShown() {
 	}
 	const auto textSmall = _fieldCharsCountManager.count() > kSmallMenuAfter;
 	const auto textChanged = _botMenu
-		&& _botMenu->refresh(bot->botInfo->botMenuButtonText, textSmall);
+		&& _botMenu->refresh(
+			bot->botInfo->botMenuButtonText,
+			textSmall,
+			_field->document());
 	_cmdStartShown = cmdStartShown;
 	return commandsChanged || buttonChanged || textChanged;
 }
@@ -7488,12 +7541,13 @@ bool HistoryWidget::searchInChatEmbedded(
 		Dialogs::Key chat,
 		PeerData *searchFrom) {
 	const auto peer = chat.peer(); // windows todo
-	const auto archiveWindow = (controller()->windowId().type
-		== Window::SeparateType::Archive);
+	const auto type = controller()->windowId().type;
+	const auto archiveOrNews = (type == Window::SeparateType::Archive)
+		|| (type == Window::SeparateType::News);
 	if (!peer
 		|| ((Window::SeparateId(peer) != controller()->windowId())
 			&& !controller()->isPrimary()
-			&& !archiveWindow)) {
+			&& !archiveOrNews)) {
 		return false;
 	} else if (_peer != peer) {
 		const auto weak = base::make_weak(this);
@@ -8450,19 +8504,11 @@ bool HistoryWidget::confirmSendingFiles(
 			_stash->takeFromBox(std::move(stashed));
 		}));
 	box->setCancelledCallback(crl::guard(this, [=] {
-		_field->setTextWithTags(text);
-		auto cursor = _field->textCursor();
-		cursor.setPosition(anchor);
-		if (position != anchor) {
-			cursor.setPosition(position, QTextCursor::KeepAnchor);
-		}
-		_field->setTextCursor(cursor);
-		if (Ui::InsertTextOnImageCancel(insertTextOnCancel)) {
-			_field->textCursor().insertText(insertTextOnCancel);
-		}
+		restoreFieldText(text, anchor, position, insertTextOnCancel);
 	}));
 	box->takeTextWithTagsRequests() | rpl::on_next([=](TextWithTags &&text) {
-		_field->setTextWithTags(std::move(text));
+		const auto length = int(text.text.size());
+		restoreFieldText(text, length, length, QString());
 	}, box->lifetime());
 
 	Window::ActivateWindow(controller());
@@ -9174,18 +9220,11 @@ void HistoryWidget::updateHistoryGeometry(
 	if (initial && _showAtMsgId) {
 		const auto timestamp = base::take(_showAtMsgParams.videoTimestamp);
 		if (timestamp.has_value()) {
-			const auto item = session().data().message(_peer, _showAtMsgId);
-			const auto media = item ? item->media() : nullptr;
-			const auto document = media ? media->document() : nullptr;
-			if (document && document->isVideoFile()) {
-				const auto draw = canWriteMessage();
-				controller()->openDocument(
-					document,
-					true,
-					{ .id = item->fullId(), .showDrawButton = draw },
-					nullptr,
-					timestamp);
-			}
+			HistoryView::OpenTimedVideo(
+				controller(),
+				FullMsgId(_peer->id, _showAtMsgId),
+				canWriteMessage(),
+				*timestamp);
 		}
 	}
 }
@@ -9711,7 +9750,6 @@ void HistoryWidget::mousePressEvent(QMouseEvent *e) {
 		&& (e->button() == Qt::RightButton)) {
 		_mediaEditManager.showMenu(
 			_list,
-			[=] { mouseMoveEvent(nullptr); },
 			fieldHasSendText(),
 			controller()->uiShow());
 	} else if (_inMediaEdit && canEditMediaPreview()) {
@@ -10972,6 +11010,45 @@ void HistoryWidget::clearFieldText(
 	setFieldText(TextWithTags(), events, fieldHistoryAction);
 }
 
+void HistoryWidget::restoreFieldText(
+		const TextWithTags &text,
+		int anchor,
+		int position,
+		const QString &insertTextOnCancel) {
+	const auto pending = _history
+		&& !_editMsgId
+		&& !bypassNormalDraftHandling()
+		&& session().changes().cloudDraftAwaitsField(_history);
+	const auto stored = pending
+		? _history->localDraft(MsgId(), PeerId())
+		: nullptr;
+	const auto reload = (stored != nullptr);
+	const auto arrived = reload
+		? stored->textWithTags
+		: pending
+		? TextWithTags()
+		: _field->getTextWithTags();
+	const auto restored = RestoreFieldText(
+		_field,
+		text,
+		anchor,
+		position,
+		insertTextOnCancel,
+		arrived);
+	if (pending && !reload && !restored) {
+		_field->setTextWithTags({});
+	}
+	if (restored && reload && !localDraftHeld()) {
+		if (const auto draft = _history->localDraft(MsgId(), PeerId())) {
+			draft->textWithTags = _field->getTextWithTags();
+			draft->cursor = MessageCursor(_field);
+		}
+	}
+	if (reload) {
+		applyDraft(FieldHistoryAction::NewEntry);
+	}
+}
+
 void HistoryWidget::replyToMessage(FullReplyTo id) {
 	if (const auto item = session().data().message(id.messageId)) {
 		if (CanSendReply(item) && !base::IsCtrlPressed()) {
@@ -11134,6 +11211,7 @@ void HistoryWidget::editMessage(
 		// Just fix some strange inconsistency.
 		_send->clearState();
 	}
+	_aiRewrite->cancel();
 	if (!_editMsgId && !localDraftHeld()) {
 		const auto suggest = suggestOptions();
 		if (_replyTo || suggest.exists || !_field->empty()) {
@@ -11717,6 +11795,9 @@ void HistoryWidget::updateReplyEditText(not_null<HistoryItem*> item) {
 		.repaint = [=] { updateField(); },
 	});
 	const auto text = [&] {
+		if (!_editMsgId && !item->computeUnavailableReason().isEmpty()) {
+			return item->inReplyText();
+		}
 		const auto media = (_replyTo.todoItemId
 				|| !_replyTo.pollOption.isEmpty())
 			? item->media()
@@ -11850,7 +11931,7 @@ void HistoryWidget::updateField() {
 	rtlupdate(0, fieldAreaTop, width(), height() - fieldAreaTop);
 }
 
-void HistoryWidget::drawField(Painter &p, const QRect &rect) {
+void HistoryWidget::drawField(QPainter &p, const QRect &rect) {
 	_repaintFieldScheduled = false;
 
 	auto backy = _field->y() - st::historySendPadding;
@@ -11866,11 +11947,13 @@ void HistoryWidget::drawField(Painter &p, const QRect &rect) {
 		backy -= st::historyReplyHeight;
 		backh += st::historyReplyHeight;
 	}
-	p.setInactive(
-		controller()->isGifPausedAtLeastFor(Window::GifPauseReason::Any));
+	const auto paused = controller()->isGifPausedAtLeastFor(
+		Window::GifPauseReason::Any);
 	p.fillRect(myrtlrect(0, backy, width(), backh), st::historyReplyBg);
 
-	const auto media = (!_previewDrawPreview && drawMsgText)
+	const auto media = (!_previewDrawPreview
+			&& drawMsgText
+			&& drawMsgText->computeUnavailableReason().isEmpty())
 		? drawMsgText->media()
 		: nullptr;
 	const auto poll = media ? media->poll() : nullptr;
@@ -11926,20 +12009,27 @@ void HistoryWidget::drawField(Painter &p, const QRect &rect) {
 			- _fieldBarCancel->width()
 			- st::msgReplyPadding.right();
 
-		_previewTitle.drawElided(
+		_previewTitle.draw(
 			p,
-			previewLeft,
-			textTop,
-			elidedWidth);
+			{
+				.position = { previewLeft, textTop },
+				.availableWidth = elidedWidth,
+				.paused = paused,
+				.elisionLines = 1,
+			});
 		p.setPen(st::historyComposeAreaFg);
-		_previewDescription.drawElided(
+		_previewDescription.draw(
 			p,
-			previewLeft,
-			textTop + st::msgServiceNameFont->height,
-			elidedWidth);
+			{
+				.position = QPoint(
+					previewLeft,
+					textTop + st::msgServiceNameFont->height),
+				.availableWidth = elidedWidth,
+				.paused = paused,
+				.elisionLines = 1,
+			});
 	} else if (_editMsgId || _replyTo || (!hasForward && _kbReplyTo)) {
 		const auto now = crl::now();
-		const auto paused = p.inactive();
 		const auto pausedSpoiler = paused || On(PowerSaving::kChatSpoiler);
 		auto replyLeft = st::historyReplySkip;
 		if (_suggestOptions) {
@@ -12002,14 +12092,19 @@ void HistoryWidget::drawField(Painter &p, const QRect &rect) {
 				if (_editMsgId) {
 					paintEditHeader(p, rect, replyLeft, backy);
 				} else {
-					_replyToName.drawElided(
+					_replyToName.draw(
 						p,
-						replyLeft,
-						backy + st::msgReplyPadding.top(),
-						width()
-							- replyLeft
-							- _fieldBarCancel->width()
-							- st::msgReplyPadding.right());
+						{
+							.position = QPoint(
+								replyLeft,
+								backy + st::msgReplyPadding.top()),
+							.availableWidth = width()
+								- replyLeft
+								- _fieldBarCancel->width()
+								- st::msgReplyPadding.right(),
+							.paused = paused,
+							.elisionLines = 1,
+						});
 				}
 				p.setPen(st::historyComposeAreaFg);
 				_replyEditMsgText.draw(p, {
@@ -12054,14 +12149,14 @@ void HistoryWidget::drawField(Painter &p, const QRect &rect) {
 			- x
 			- _fieldBarCancel->width()
 			- st::msgReplyPadding.right();
-		_forwardPanel->paint(p, x, backy, available, width());
+		_forwardPanel->paint(p, x, backy, available, width(), paused);
 	} else if (_suggestOptions) {
 		_suggestOptions->paintBar(p, 0, backy, width());
 	}
 }
 
 void HistoryWidget::paintEditHeader(
-		Painter &p,
+		QPainter &p,
 		const QRect &rect,
 		int left,
 		int top) const {
@@ -12071,7 +12166,8 @@ void HistoryWidget::paintEditHeader(
 	}
 
 	p.setFont(st::msgServiceNameFont);
-	p.drawTextLeft(
+	Ui::DrawTextLeft(
+		p,
 		left,
 		top + st::msgReplyPadding.top(),
 		width(),
@@ -12150,7 +12246,7 @@ void HistoryWidget::paintEvent(QPaintEvent *e) {
 		this,
 		e->rect());
 
-	Painter p(this);
+	auto p = QPainter(this);
 	const auto clip = e->rect();
 	if (_list) {
 		const auto restrictionHidden = fieldOrDisabledShown()
@@ -12187,7 +12283,8 @@ void HistoryWidget::paintEvent(QPaintEvent *e) {
 
 		p.setPen(st->msgServiceFg());
 		p.setFont(st::msgServiceFont->f);
-		p.drawTextLeft(
+		Ui::DrawTextLeft(
+			p,
 			tr.left() + st::msgPadding.left(),
 			tr.top() + st::msgServicePadding.top(),
 			width(),
@@ -12231,6 +12328,7 @@ void HistoryWidget::synteticScrollToY(int y) {
 }
 
 HistoryWidget::~HistoryWidget() {
+	_aiRewrite->cancel();
 	if (_history) {
 		// Saving a draft on account switching.
 		saveFieldToHistoryLocalDraft();

@@ -22,7 +22,7 @@
 namespace AyuFeatures::ForkUpdater {
 namespace {
 
-const auto kLatestReleaseUrl = "https://api.github.com/repos/sambukuper/kilogram/releases/latest";
+const auto kLatestReleaseUrl = "https://api.github.com/repos/n3vzery/kilogram/releases/latest";
 
 #ifdef Q_OS_WIN
 const auto kAssetName = "KiloGram.exe";

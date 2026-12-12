@@ -153,7 +153,7 @@ void BuildDonations(SectionBuilder &builder) {
 				tr::ayu_SupportDescription2(
 					lt_item,
 					rpl::single(
-						Ui::Text::Link(tr::ayu_SupportDescription1(tr::now), QString("https://github.com/sambukuper/kilogram/issues"))
+						Ui::Text::Link(tr::ayu_SupportDescription1(tr::now), QString("https://github.com/n3vzery/kilogram/issues"))
 					),
 					tr::marked));
 		}, [&](const SearchContext &sctx) {

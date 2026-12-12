@@ -1,7 +1,7 @@
 #define MyAppShortName "KiloGram"
 #define MyAppName "KiloGram Desktop"
 #define MyAppPublisher "Radolyn Labs"
-#define MyAppURL "https://github.com/sambukuper/kilogram"
+#define MyAppURL "https://github.com/n3vzery/kilogram"
 #define MyAppExeName "KiloGram.exe"
 #define MyAppId "53F49750-6209-4FBF-9CA8-7A333C87D666"
 #define CurrentYear GetDateTimeString('yyyy','','')
